@@ -410,19 +410,109 @@ The collider demonstration shows why the main models do not adjust for gestation
 
 \section{Cause of Death, Recording Bias and Stillbirths}
 \label{sec:res_cause}
+
+The three extra analyses of this section\posthoc{} ask whether the Part~2 associations follow the expected causes of death, survive errors in the recording of the exposures, and hold when stillbirths are included.
+
+\paragraph{Cause of death (E1).} Among the 144{,}501 singleton infant deaths, 21.9\% were due to congenital anomalies, 18.3\% to SUID, 14.3\% to preterm birth and low birth weight, 9.9\% to maternal and placental complications, 7.1\% to infections, and 28.4\% to other causes. Figure~\ref{fig:cause} gives the RR of each exposure for each cause group. Two of the three predictions hold. The diabetes RR is 2.59 (2.41--2.77) for congenital anomalies against 1.64 for all other causes, a ratio of 1.58 (1.45--1.71). The smoking RR is 2.51 (2.43--2.59) for SUID against 1.40 for other causes, a ratio of 1.80 (1.73--1.87). The hypertension prediction fails: its RR for preterm birth and low birth weight, 1.43, is not higher than for the other causes (ratio 0.95, 0.88--1.03); its largest RRs are for infections (1.93) and other causes (1.79). Two null results are also informative: smoking has no association with congenital anomalies (1.03, 0.99--1.08), and neither has the interval under 6 months (1.00, 0.94--1.06). A BMI of 40 or more has its largest RRs for preterm birth (2.23) and maternal and placental causes (1.91).
+
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{extra_cause_specific.png}
-  \caption{\todo{Caption.}}
+  \includegraphics[width=\textwidth]{extra_cause_specific.png}
+  \caption[Risk ratios by cause of death]{Adjusted RR by cause of death (95\% CI, log scale), five main exposure classes. Diabetes is linked most to congenital anomalies and smoking most to SUID, as predicted; hypertension is not linked most to the preterm cause group.}
   \label{fig:cause}
 \end{figure}
-\todo{Write. Tables: reports/extra\_cause\_*.csv, extra\_bias\_analysis.csv, extra\_stillbirth.csv.}
+
+\paragraph{Recording bias (E2).} Table~\ref{tab:bias} gives the RRs after a probabilistic correction for under-recording. If deaths and survivors are recorded equally well, the correction raises every RR: hypertension from 1.50 to 1.75, diabetes from 1.84 to 1.95, and smoking from 1.68 to 2.18. If the exposure is recorded better among the deaths, the RRs of hypertension and diabetes fall slightly (1.36 and 1.70), and that of smoking still rises (1.82). No 95\% simulation interval includes~1, so no result is fragile. For smoking, 81 of the 10{,}000 draws gave impossible corrected counts and were dropped.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Probabilistic bias analysis]{Probabilistic bias analysis for under-recording of the exposure\posthoc: median corrected RR and 95\% simulation interval (10{,}000 draws, including random error). Differential: sensitivity 0.10 higher among deaths. The diabetes values rest on assumed sensitivity and specificity.}
+  \label{tab:bias}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Exposure & Observed RR & Non-differential & Differential \\
+    \midrule
+    Hypertension & 1.50 (1.45--1.54) & 1.75 (1.60--2.14) & 1.36 (1.18--1.66) \\
+    Diabetes & 1.84 (1.74--1.95) & 1.95 (1.81--2.27) & 1.70 (1.52--1.99) \\
+    Smoking, any & 1.68 (1.62--1.74) & 2.18 (1.97--2.57) & 1.82 (1.65--2.15) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Stillbirths (E3).} Table~\ref{tab:stillbirth} compares the RR among live births with the RR for fetal death and for the composite of fetal or infant death. The exposures are linked even more strongly to fetal death than to infant death: the fetal-death RR is 3.24 for diabetes, 2.01 for hypertension and 1.67 for a BMI of 40 or more. When fetal deaths are included, the diabetes RR rises from 1.85 to 2.48, by 35\%, which exceeds the limit of 20\%: the live-birth result for diabetes is biased by selection. Hypertension rises by 16\% (1.50 to 1.74) and the BMI classes change by at most 5\%, within the limit. Smoking falls from 1.72 to 1.60, because its fetal-death RR (1.47) is lower than its infant-death RR. The interval could not be tested, because the fetal death file does not record it.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Stillbirth composite]{Live-birth selection\posthoc: RR among live births, for fetal death ($\geq$20 weeks), and for fetal or infant death, resident singletons 2016--2023 (same confounders without payment). Ratio: composite RR / live-birth RR; biased if outside 0.80--1.25.}
+  \label{tab:stillbirth}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Exposure class & Live births & Fetal death & Fetal or infant death & Ratio \\
+    \midrule
+    Hypertension & 1.50 & 2.01 (1.93--2.09) & 1.74 (1.67--1.81) & 1.16 \\
+    Diabetes & 1.85 & 3.24 (3.09--3.38) & 2.48 (2.37--2.60) & 1.35 \\
+    BMI 30.0--34.9 & 1.22 & 1.33 (1.30--1.37) & 1.27 (1.25--1.28) & 1.04 \\
+    BMI 35.0--39.9 & 1.35 & 1.47 (1.42--1.53) & 1.41 (1.39--1.43) & 1.04 \\
+    BMI $\geq$40 & 1.53 & 1.67 (1.62--1.73) & 1.59 (1.57--1.62) & 1.04 \\
+    Smoking, any & 1.72 & 1.47 (1.39--1.54) & 1.60 (1.54--1.66) & 0.93 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Interpretation.} The cause-specific results support a real effect for diabetes and smoking. Social confounding would raise all causes of death in a similar way; it would not produce a diabetes RR of 2.6 for congenital anomalies with a much lower RR for other causes, or a smoking RR of 2.5 for SUID with no excess for anomalies. These are the routes that the biology predicts: high blood glucose when the organs form, and smoke exposure after birth. The failed prediction for hypertension is probably a problem of the cause codes rather than of the biology. The group ``preterm birth and low birth weight'' contains only the deaths coded to short gestation itself; preterm infants who die of a complication, such as an infection or a respiratory problem, are coded to that complication. The mediation analysis below shows that the hypertension effect does run through earlier delivery. The bias analysis shows that the usual errors of the certificate, which misses many cases, make the Part~2 RRs too low rather than too high, so they are probably conservative; only a much better recording among the deaths would make them too high. The stillbirth analysis shows a second reason why the live-birth RRs under-state the harm: for diabetes in particular, many affected pregnancies end before a live birth, and preconception care for diabetes would prevent stillbirths as well as infant deaths.
 
 \section{Mediation through Gestational Age}
 \label{sec:res_mediation}
-% Audit #1 (06 section 9): report proportions mediated as upper bounds; OE hypertension direct RR 0.92 < 1.
-\todo{Write. Table: reports/extra\_mediation.csv.}
+
+\paragraph{Results.} Table~\ref{tab:mediation} splits the total effect of each exposure into a natural direct effect and a natural indirect effect through gestational age (E4\posthoc). The two pre-set expectations hold: the proportion mediated is 1.03 (0.97--1.09) for hypertension, with a lower limit above 0.5, and 0.36 (0.34--0.37) for smoking, with an upper limit below 0.5. Diabetes has a proportion of 0.67 (0.63--0.72), a BMI of 40 or more 0.51 (0.49--0.54), and the interval under 6 months 0.39 (0.34--0.45). For hypertension the direct-effect RR is 0.98 (0.96--1.02). With the obstetric estimate of gestational age, it falls to 0.92 (0.90--0.95), below~1, and the proportion mediated rises to 1.16 (1.10--1.22) for hypertension and to 0.88 (0.85--0.93) for diabetes; for smoking it stays at 0.36.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Mediation through gestational age]{Mediation through gestational age (seven classes), infant death\posthoc. RRs of the total effect (TE), natural direct effect (NDE) and natural indirect effect (NIE); proportion mediated with 95\% bootstrap interval. OE: with the obstetric estimate of gestational age. The proportions are upper bounds (see text).}
+  \label{tab:mediation}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Exposure class & TE & NDE (95\% CI) & NIE & Proportion mediated & OE proportion \\
+    \midrule
+    Hypertension & 1.51 & 0.98 (0.96--1.02) & 1.53 & 1.03 (0.97--1.09) & 1.16 (1.10--1.22) \\
+    Diabetes & 1.81 & 1.26 (1.21--1.31) & 1.43 & 0.67 (0.63--0.72) & 0.88 (0.85--0.93) \\
+    BMI $\geq$40 & 1.60 & 1.29 (1.27--1.32) & 1.24 & 0.51 (0.49--0.54) & -- \\
+    Smoking, any & 1.68 & 1.43 (1.41--1.46) & 1.17 & 0.36 (0.34--0.37) & 0.36 (0.34--0.37) \\
+    Interval $<$6 months & 1.21 & 1.13 (1.10--1.16) & 1.07 & 0.39 (0.34--0.45) & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Interpretation.} Taken at face value, the hypertension effect runs entirely through earlier delivery, most of the diabetes effect does, half of the effect of severe obesity does, and only about a third of the smoking effect does. The ranking fits the cause-specific results: smoking acts largely after birth, through SUID. The absolute values, however, are upper bounds. The mediation formula assumes that no unmeasured factor affects both gestational age and death, and the collider demonstration (Section~\ref{sec:res_negcontrol}) shows that such factors exist. A direct-effect RR below~1, as for hypertension with the obstetric estimate, would mean that hypertension protects the infant at a fixed gestational age, which has no biological basis; it is the signature of the same bias. The practical message is still clear: for hypertension and diabetes, preventing early delivery, or preventing the disease before pregnancy, is the main lever, while for smoking the period after birth matters as well.
 
 \section{Comparison with Published Studies}
 \label{sec:res_literature}
-\todo{Write.}
+
+\paragraph{Part~1.} The ROC-AUC of 0.72--0.74 of the models in this thesis lies inside the range of 0.63--0.76 that Koivu et al.\ reported for stillbirth and preterm birth from maternal items on U.S. data~\citep{koivu2020}, and far below the 0.97 of the São Paulo model for neonatal death~\citep{batista2021}. The difference to the latter is the information used, not the method: that model used birth weight, gestational age and the Apgar score. The strict models of this thesis show how sensitive such comparisons are to timing leakage: three items that depend partly on the length of the pregnancy were enough to raise the PR-AUC by about a quarter, from 0.030 to 0.038. Unlike most published models, the results here are reported with PR-AUC, calibration, a split by time and decision curves, which together give a more modest but more realistic picture of what is known before delivery.
+
+\paragraph{Part~2.} Table~\ref{tab:compare} sets the Part~2 results beside the published estimates of Table~\ref{tab:literature}. Where the outcome and the design are close, the estimates agree closely. Smoking and SUID give an RR of 2.51 here and an adjusted odds ratio of 2.44 in the U.S. cohort files 2007--2011~\citep{anderson2019}; the odds ratio approximates the RR for a rare outcome. The agreement suggests that smoking before pregnancy, the cleaner exposure in time, captures much of the risk that is usually attributed to smoking during pregnancy. The short interval and death from preterm birth give 1.39 here, and the odds ratio for preterm birth in the meta-analysis of Conde-Agudelo et al.\ is 1.40~\citep{condeagudelo2006}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Comparison with published estimates]{Part~2 results beside the published estimates of Table~\ref{tab:literature}, with the closest comparable result of this thesis.}
+  \label{tab:compare}
+  \begin{tabular}{@{}L{2.4cm}L{5.4cm}L{6.2cm}@{}}
+    \toprule
+    Factor & Published estimate & This thesis \\
+    \midrule
+    Hypertension & Perinatal death RR 4.2 vs U.S. population, clinical cohorts~\citep{bramham2014} & Infant death 1.50; fetal death 2.01; fetal or infant death 1.74; 1.75 after correction for under-recording \\
+    Diabetes & Perinatal mortality OR 4.18; anomalies OR 1.76, type~2 diabetes~\citep{clement2025} & Infant death 1.84; fetal death 3.24; fetal or infant death 2.48; death from anomalies 2.59 \\
+    BMI & Infant death RR 1.18 per 5 units~\citep{aune2014}; IMR 7.07 vs 4.57~\citep{ely2020} & 1.22, 1.36, 1.53 for the three obesity classes; rates per class reproduced within 1.1\% \\
+    Smoking & SUID aOR 2.44, smoking during pregnancy~\citep{anderson2019} & SUID 2.51, smoking before pregnancy; infant death 1.68 \\
+    Interval & Preterm birth OR 1.40 for $<$6 months~\citep{condeagudelo2006}; composite RR 1.42 at 6 vs 18 months~\citep{schummers2018} & Death from preterm birth 1.39; infant death 1.22 for $<$6 and 1.18 for 6--11 months \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Where the designs differ, the differences have clear reasons. For hypertension and diabetes, the published estimates are much larger (4.2 and 4.18). They refer to perinatal death, which includes stillbirths, they come from clinical cohorts with more severe disease, and they are compared with an unadjusted general population (hypertension) or are limited to type~2 diabetes. Each step from this thesis toward that design raises the estimate: including fetal deaths raises the RRs to 1.74 and 2.48, the fetal-death RRs alone are 2.01 and 3.24, and correcting for the under-recording of hypertension on the certificate raises its RR to 1.75. For BMI, the meta-analysis of Aune et al.\ implies an RR of roughly 1.4 for a BMI of 32.5 against 22.5 and roughly 1.9 for 42.5, if the per-5-unit RR of 1.18 is applied; the RRs here, 1.22 and 1.53, are lower. That meta-analysis pooled only four studies for infant death, and the crude rates here, 7.4 against 3.9 per 1{,}000 for the highest class, show how much of the crude difference the adjustment removes. For the interval, the Canadian composite RR of 1.42 is higher than the RRs here for infant death; it includes fetal deaths and other adverse outcomes, and it is adjusted for a different set of covariates. In addition, the negative control of this thesis suggests that the interval RRs, like the published ones, contain residual social confounding.
+
+\paragraph{Interpretation.} The comparison supports the validity of the Part~2 estimates: they reproduce published values where the question is the same, and they move toward the published values when the design is changed to match. It also shows what the national cohort files add. They measure all five factors in one population, with one outcome, one set of explicit causal assumptions and the same checks, so the RRs can be compared with each other. On this common scale, diabetes before pregnancy has the largest RR, smoking the largest number of excess deaths, and hypertension, diabetes and severe obesity the cleanest evidence against confounding.
