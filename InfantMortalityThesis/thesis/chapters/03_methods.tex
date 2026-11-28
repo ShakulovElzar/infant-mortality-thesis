@@ -102,7 +102,7 @@ The results are given in Section~\ref{sec:res_validation}. In short, all death c
 \end{enumerate}
 Analyses of the third group are marked with \posthoc{} in the text and tables. They never replace a pre-registered result; they are reported next to it.
 
-\paragraph{Limits of the plan.} The plan was registered only in the project's own repository, not with a public registry, and Git timestamps can in principle be changed by the author. The plan was also written by the author alone; the causal diagrams still need an outside review by the supervisor. The plan is therefore a tool for transparency, not a guarantee: it lets the reader see which analyses were planned and which were added, and judge the results accordingly.
+\paragraph{Limits of the plan.} The plan was registered in the project's public Git repository, not with a study registry, and Git timestamps can in principle be changed by the author. The plan was also written by the author alone; the causal diagrams still need an outside review by the supervisor. The plan is therefore a tool for transparency, not a guarantee: it lets the reader see which analyses were planned and which were added, and judge the results accordingly.
 
 \section{Part 1: Prediction}
 \label{sec:methods_part1}
@@ -190,22 +190,154 @@ Neonatal and postneonatal deaths have different causes (Section~\ref{sec:measuri
 
 \section{Part 2: Association}
 \label{sec:methods_part2}
+
+Part~2 answers RQ2: by how much each of five maternal factors that exist before pregnancy changes the risk of death before age one, after adjustment for confounders. The population is the resident singleton births (Section~\ref{sec:data}).
+
 \subsection{Exposures and Outcomes}
-% Gestational age from COMBGEST (pre-registered); OEGest_Comb sensitivity in 04 section 19 (audit #3): interval robust.
+\label{sec:exposures}
+
+\paragraph{Exposures.} Each exposure is compared with a fixed reference category:
+\begin{itemize}
+  \item \emph{pre-pregnancy hypertension}: yes against no;
+  \item \emph{pre-pregnancy diabetes}: yes against no;
+  \item \emph{pre-pregnancy BMI class}: underweight ($<$18.5), overweight (25.0--29.9), obesity class~I (30.0--34.9), class~II (35.0--39.9) and class~III ($\ge$40) against normal weight (18.5--24.9);
+  \item \emph{smoking before pregnancy}: any cigarettes per day in the three months before pregnancy against none (secondary: 1--5, 6--10, 11--20 and $\ge$21 cigarettes per day);
+  \item \emph{interval since the last pregnancy}: $<$6, 6--11, 12--17, 24--59 and $\ge$60 months against 18--23 months, the reference used in the literature~\citep{condeagudelo2006}, among births with an earlier pregnancy.
+\end{itemize}
+The certificate gives the interval in months from the end of the last pregnancy to the \emph{current birth}, not to the start of the current pregnancy. The interpregnancy interval was therefore computed as the certificate interval minus the length of the current pregnancy (gestational age in weeks $\times 7/30.44$, rounded to months). Births with a negative or unknown interval were excluded from this exposure. Gestational age enters here only to place the start of the pregnancy; it is not used as a covariate.
+
+\paragraph{Outcomes.} The main outcome is death before age one; the secondary outcomes are neonatal death and postneonatal death (the latter among infants alive at day~28). Five exposures and three outcomes give 15 main results, all of which are reported. For an exposure with several classes, the p-value for each outcome is a joint Wald test of all classes; Holm-adjusted p-values are a sensitivity analysis.
+
+\paragraph{Covariates.} Every covariate is categorical: mother's age (six groups), race and Hispanic origin (seven groups), nativity, education (five levels), source of payment (four), birth order (four), and the items specific to the interval below. Unknown codes and items flagged as not reported are missing; the main analysis uses complete cases, and Section~\ref{sec:mi} adds multiple imputation. Marital status and the father's items were not used, because marital status is not released for California from 2017, and a missing father's item is itself linked to marital status.
+
 \subsection{Confounder Selection with DAGs}
+\label{sec:dags}
+
+For each exposure, the confounders were chosen from a causal diagram (Section~\ref{sec:causal}) written before any result, not from the data. The four exposures measured on all births share one diagram; the interval has its own, which adds the obstetric history. Figure~\ref{fig:dag} shows a simplified version for hypertension, and Appendix~C gives all five diagrams. The diagrams were written in the \texttt{dagitty} syntax~\citep{textor2016}, and a script checked with the back-door criterion that each planned adjustment set is valid, and that adding gestational age makes it invalid.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      v/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4pt, text width=3.4cm},
+      adj/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4pt, text width=3.4cm, fill=gray!15},
+      lat/.style={draw, dashed, rounded corners=2pt, align=center, font=\small, inner sep=4pt, text width=4.4cm},
+      arr/.style={-{Stealth[length=2mm]}, thick}]
+    \node[adj, text width=7.2cm] (C) at (0, 0) {Age, race, nativity, education, payment,\\parity, cohort year};
+    \node[adj] (S) at (-3.4, -2.1) {Smoking before\\pregnancy};
+    \node[adj] (B) at (3.4, -2.1) {BMI before\\pregnancy};
+    \node[v, very thick] (H) at (-3.4, -4.6) {Hypertension\\(exposure)};
+    \node[v, very thick] (D) at (3.4, -4.6) {Infant death\\(outcome)};
+    \node[v] (G) at (0, -6.6) {Gestational age};
+    \node[lat] (U) at (5.2, -6.6) {U: unmeasured causes\\of preterm birth};
+    \draw[arr] (C) -- (S);
+    \draw[arr] (C) -- (B);
+    \draw[arr] (C.west) to[bend right=35] (H.west);
+    \draw[arr] (C.east) to[bend left=35] (D.east);
+    \draw[arr] (S) -- (B);
+    \draw[arr] (S) -- (H);
+    \draw[arr] (S) -- (D);
+    \draw[arr] (B) -- (H);
+    \draw[arr] (B) -- (D);
+    \draw[arr] (H) -- (D);
+    \draw[arr] (H) -- (G);
+    \draw[arr] (G) -- (D);
+    \draw[arr, dashed] (U) -- (G);
+    \draw[arr, dashed] (U.north) -- (D.south east);
+  \end{tikzpicture}
+  \caption[Simplified causal diagram for hypertension]{Simplified causal diagram for pre-pregnancy hypertension. Grey boxes form the adjustment set. Gestational age is a mediator and a collider on the path hypertension $\to$ gestational age $\leftarrow$ U $\to$ death, so adjusting for it would bias the estimate. Some arrows (for example from the confounders to gestational age) and birth weight are omitted; the full diagrams are in Appendix~C.}
+  \label{fig:dag}
+\end{figure}
+
+Table~\ref{tab:adjsets} lists the adjustment sets. Three rules shaped them. First, an item that the exposure can change is a mediator and is not adjusted for: diabetes and hypertension for BMI; BMI, diabetes and hypertension for smoking and for the interval. Second, gestational age, birth weight and every item recorded at or after delivery are never adjusted for. Third, the sets are larger than the minimal valid sets (for diabetes, for example, age, race, payment, BMI and cohort year would suffice); the extra variables are valid and were kept for precision.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Adjustment sets in Part 2]{Adjustment sets of Part~2, selected from the causal diagrams. ``Core'' = mother's age, race and Hispanic origin, nativity, education, source of payment and birth order. All models are fitted per cohort, so the cohort year is held constant.}
+  \label{tab:adjsets}
+  \begin{tabular}{@{}L{3.2cm}L{6.4cm}L{4.6cm}@{}}
+    \toprule
+    Exposure & Adjusted for & Not adjusted for (mediators) \\
+    \midrule
+    Hypertension & Core, smoking before pregnancy, BMI class & Gestational age, birth weight \\
+    Diabetes & Core, smoking before pregnancy, BMI class & Gestational age, birth weight \\
+    BMI class & Core, smoking before pregnancy & Hypertension, diabetes, gestational age \\
+    Smoking & Core & BMI, hypertension, diabetes, gestational age \\
+    Interval & Core, smoking before pregnancy, earlier fetal loss, earlier child now dead, earlier preterm birth & BMI, hypertension, diabetes, gestational age \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \subsection{Modified Poisson Regression on Pattern Counts}
+\label{sec:poisson}
+
+\paragraph{Model.} For each exposure, outcome and cohort, the adjusted RR was estimated by modified Poisson regression~\citep{zou2004} (Section~\ref{sec:stattools}): a Poisson model with a log link fitted to the binary outcome, with the robust (HC0) sandwich covariance.
+
+\paragraph{Pattern counts.} A cohort has about 3.5 million singleton births, and each model has up to about 30 parameters. Because every covariate is categorical, the births can be grouped into \emph{covariate patterns}: all births with the same exposure class and the same category of every covariate share one row of the design matrix $x_p$. For pattern $p$ with $n_p$ births and $d_p$ deaths, the log-likelihood of the Poisson model depends on the data only through $(x_p, n_p, d_p)$, so fitting the model to the patterns gives exactly the same estimate $\hat\beta$ as fitting it to the single births. The robust covariance is also exact. With $\mu_p = \exp(x_p^{\top}\hat\beta)$, each birth in the pattern has the score $x_p (y_i - \mu_p)$, so
+\begin{equation}
+  A = \sum_p n_p \mu_p\, x_p x_p^{\top}, \qquad
+  B = \sum_p \bigl[d_p (1 - \mu_p)^2 + (n_p - d_p)\, \mu_p^2\bigr]\, x_p x_p^{\top}, \qquad
+  \widehat V = A^{-1} B A^{-1}.
+\end{equation}
+The model was fitted by Newton--Raphson on the pattern table, which has far fewer rows than there are births. Before use, the implementation was checked against the \texttt{statsmodels} GLM with HC0 covariance on synthetic individual-level data; estimates and standard errors agreed.
+
 \subsection{Pooling over Cohorts and Absolute Effects}
+\label{sec:pooling}
+
+\paragraph{Pooling.} Fitting one model per cohort allows each cohort's confounding structure to differ and gives eight replications of each result. The eight log RRs were pooled by fixed-effect inverse-variance weighting, and heterogeneity was summarized by Cochran's $Q$ and $I^2$~\citep{higgins2002}. If $I^2$ exceeded 50\%, the DerSimonian--Laird random-effects estimate~\citep{dersimonian1986} was to be reported as the main result.
+
+\paragraph{Absolute effect.} The RR does not show how many deaths an exposure adds. The risk difference (RD) per 1{,}000 births was computed by g-computation~\citep{snowden2011}, standardized to the exposed births: for each exposed birth, the model predicts its risk with and without the exposure, and the RD is the mean difference. Its 95\% interval comes from 1{,}000 draws of the coefficients from their estimated normal distribution. The per-cohort RDs were pooled by inverse-variance weighting.
+
+\paragraph{E-values.} For each pooled RR and its confidence limit closest to~1, the E-value~\citep{vanderweele2017} gives the strength of unmeasured confounding needed to explain the result away.
+
 \subsection{Pre-Set Checks}
-% Direction, heterogeneity, negative control, collider demonstration, missing data.
+\label{sec:checks2}
+
+The plan fixed five checks, each with its rule:
+\begin{enumerate}
+  \item \emph{Direction}: the per-cohort RR is on the same side of 1 in at least 7 of the 8 cohorts.
+  \item \emph{Heterogeneity}: $Q$ and $I^2$ are reported; if $I^2 > 50\%$, the random-effects result becomes the main result.
+  \item \emph{Negative control}~\citep{lipsitch2010}: the adjusted RR for death from accidents (transport, falls, firearms, drowning, choking on objects, fire, poisoning; suffocation in bed excluded because it overlaps with sudden unexpected infant death). If its 95\% interval excludes 1 and overlaps the interval of the main RR, residual confounding is likely, and the main result is called \emph{weakened}. With only about 1{,}850 accident deaths in eight years, this model is fitted once on all cohorts with the cohort as a covariate, and the three smallest race groups are merged.
+  \item \emph{Collider demonstration}: each model is refitted with gestational age (seven classes) added. This result is not an effect estimate; it shows how much an adjustment for a collider changes the RR (Section~\ref{sec:causal}).
+  \item \emph{Missing data}: complete cases first; if the death rate differs by more than 20\% between births with and without a value of an item, multiple imputation is added (Section~\ref{sec:descriptive}).
+\end{enumerate}
+
 \subsection{Multiple Imputation and Sensitivity Analyses}
-\todo{Write all subsections. Source: notebooks/04\_association.}
+\label{sec:mi}
+
+\paragraph{Multiple imputation.} Check~5 was triggered for BMI, education and the interval, so these three items were imputed by chained equations~\citep{white2011,vanbuuren2011}. Each item is imputed from a multinomial logistic model, fitted on pattern counts, whose predictors are the other covariates, the exposures, the other imputed items and the outcome (survived, neonatal death, postneonatal death), as an imputation model must include the outcome~\citep{white2011}. The interval model also uses the obstetric history, and the interval is imputed only for births that certainly had an earlier pregnancy. Five cycles of chained equations were run from start values drawn from the observed distribution. To carry the uncertainty of the imputation models, each model is refitted at every step on a Poisson bootstrap of the observed records. Twenty imputations were made per cohort; each completed data set was analyzed with the main models, the results were combined by Rubin's rules~\citep{rubin1987}, and the eight cohorts were then pooled as in the main analysis.
+
+\paragraph{Sensitivity analyses.} Three sensitivity analyses test specific threats:
+\begin{enumerate}
+  \item[(a)] BMI among births with an earlier pregnancy, with the interval added as a covariate, because weight kept after a recent pregnancy can raise the BMI before the next one;
+  \item[(b)] the interval measured from the last \emph{live} birth instead of the last pregnancy of any outcome;
+  \item[(c)]\posthoc{} three more markers of social disadvantage added to each model: marital status, WIC participation and a missing father's age (a marker that paternity was not established), each with an ``unknown'' class. This analysis was added after the negative control weakened the results for smoking and the short interval. The reading was fixed before the run: if the RRs for smoking and for a short interval move toward 1 together with their negative-control RRs, unmeasured social confounding is supported.
+\end{enumerate}
 
 \section{Extra Analyses (Post-Hoc)}
 \label{sec:methods_extra}
-% E1 cause of death, E2 recording bias, E3 stillbirths, E4 mediation, E5 decision curves, E6 external BMI check.
-% Source: notebooks/06_extra_research; plan change log 25 Nov 2026.
-\todo{Write.}
+
+All analyses of this section\posthoc{} were added on 25 November 2026, after the main results of both parts were known. Their details, predictions and pass/fail rules were written in the change log before each was run (Appendix~D). They use the same populations, exposure codes and confounder sets as the main analyses.
+
+\paragraph{E1 Cause of death.} The underlying cause of death was grouped into preterm birth and low birth weight, maternal and placental complications, congenital anomalies, sudden unexpected infant death (SUID), infections, and other causes. Each exposure's RR was estimated for each cause group, with one model on all cohorts. Three predictions were fixed: the diabetes RR is higher for congenital anomalies than for all other causes together; the hypertension RR is higher for preterm birth and low birth weight; and the smoking RR is higher for SUID. A prediction holds if the ratio of the two RRs is above 1 and its 95\% interval excludes 1; the covariance of the two estimates comes from the stacked sandwich of the two models.
+
+\paragraph{E2 Recording bias.} A probabilistic bias analysis~\citep{fox2005} corrects the exposure counts for under-recording on the certificate. Sensitivity and specificity were drawn 10{,}000 times from beta distributions: for hypertension, a sensitivity based on the 13 of 33 cases recorded in one validation state~\citep{martin2013}; for smoking before pregnancy, values from a validation study in New York City and Vermont~\citep{howland2015}; for diabetes, assumed values, because no validation study of pre-pregnancy diabetes on the certificate was found. Two scenarios were run: equal recording among deaths and survivors, and better recording among deaths. A result is called fragile if the 95\% simulation interval includes~1.
+
+\paragraph{E3 Stillbirths.} If an exposure causes fetal death, the most affected pregnancies never become live births, and an analysis of live births alone can be biased by this selection. The NCHS fetal death files 2016--2023 were added: resident singleton fetal deaths at 20 weeks or more (159{,}494). The composite outcome ``fetal or infant death'' among all births and fetal deaths was compared with the live-birth result, with the same confounders except payment, which the fetal file lacks. The live-birth RR is called biased by selection if the two RRs differ by more than 20\%.
+
+\paragraph{E4 Mediation through gestational age.} The share of each exposure's effect that passes through earlier delivery was estimated with the parametric g-formula~\citep{vanderweele2016}: a multinomial model for gestational age (seven classes) and a logistic model for death with an exposure--gestational-age interaction, combined by an exact sum over the seven classes, giving the natural direct and indirect effects and the proportion mediated (Section~\ref{sec:causal}). Intervals come from 200 bootstrap replicates. The expectation was that more than half of the hypertension effect, and less than half of the smoking effect, is mediated. Because the collider demonstration shows unmeasured confounding of gestational age and death, which the mediation analysis assumes away, the proportions are reported as upper bounds.
+
+\paragraph{E5 Decision curves.} For Part~1, the net benefit~\citep{vickers2006} of the main, strict, neonatal and postneonatal models was computed on 2022--2023 at thresholds from 0.25\% to 5\%, against flagging every birth and flagging none, with 200 bootstrap replicates. A model is called useful at a threshold if the 95\% interval of its advantage over the better default is above~0. The postneonatal model was first recalibrated by an intercept shift fitted on 2021.
+
+\paragraph{E6 External check.} Births and infant mortality rates by BMI class in the cohorts 2017--2018 were compared with the NCHS report on BMI and infant mortality~\citep{ely2020}. Births per class should agree within 0.5\%, and rates within 5\%, because the report uses period files.
+
+\paragraph{Audit sensitivities.} A review of the finished analysis on 25 November 2026 raised five issues, each answered by a sensitivity analysis with its rule fixed before the run: the strict-2 model and the extra boosting settings of Part~1 (Sections~\ref{sec:models} and~\ref{sec:leakage}); two narrower negative-control outcomes, without deaths from fire and without all home hazards; the obstetric estimate of gestational age instead of the combined estimate, for the interval, the collider demonstration and the mediation analysis (robust if no RR changes by more than 5\%); and the reading of the mediation proportions as upper bounds.
 
 \section{Software and Reproducibility}
-% Python 3.12, DuckDB, Polars, scikit-learn, statsmodels; requirements.lock; seed 20261123; notebooks 00--06.
-\todo{Write.}
+\label{sec:software}
+
+\paragraph{Software.} All analyses were run in Python~3.12 on a laptop with an Apple~M4 processor and 16~GB of memory. The main libraries are DuckDB~2.0 for SQL queries on the Parquet files, Polars~2.1 for data tables, scikit-learn~1.9 for the Part~1 models, NumPy~2.5 and SciPy~1.18 for the custom estimators of Part~2, statsmodels~0.15 for the check of the modified Poisson implementation, and Matplotlib~3.11 for the figures. The exact versions of all packages are pinned in a lock file. The layout tables were extracted from the user guides with \texttt{pdftotext}.
+
+\paragraph{Notebooks.} All code lives in Jupyter notebooks, run in a fixed order: data build (\texttt{00}), benchmark (\texttt{01}), descriptive tables (\texttt{02}), Part~1 (\texttt{03}), Part~2 (\texttt{04}), the collected checks (\texttt{05}) and the extra analyses (\texttt{06}). Each notebook starts with its goal, inputs, outputs and run time, and saves its key tables and figures to files that the thesis uses directly. Heavy steps are cached, and a parameter decides whether a notebook recomputes them or loads the saved results; a full recomputation takes about 2.5 hours for Part~1, about 1 hour for the multiple imputation and about 1 hour for the extra analyses. Every random step uses the fixed seed 20261123 (the date of the plan). After the code was moved from scripts into the notebooks, a full run from the raw archives reproduced every earlier output exactly.
+
+\paragraph{Repository.} The notebooks are stored with their outputs in a public Git repository (\url{https://github.com/ShakulovElzar/infant-mortality-thesis}), together with the analysis plan, the causal diagrams and the result tables. The raw CDC files and every table with one row per birth are kept out of the repository; the public files can be downloaded from NCHS, and their SHA-256 hashes are recorded so that a reader can confirm that the same files were used.
