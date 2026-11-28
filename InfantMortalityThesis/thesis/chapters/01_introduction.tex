@@ -2,18 +2,61 @@
 \label{ch:intro}
 
 \section{Background and Motivation}
-% U.S. infant mortality 5.35--5.80 per 1,000 (2016--2023); pre-pregnancy hypertension
-% 1.7% -> 3.2% (2016 -> 2023), obesity rising (notebooks/02_table1).
-\todo{Write.}
+\label{sec:background}
+
+The death of a child before the first birthday is one of the oldest and most widely used indicators of the health of a population. It reflects the health of mothers before and during pregnancy, the quality of obstetric and neonatal care, and the social conditions in which infants grow up. In the United States, roughly 20{,}000 infants die every year before reaching age one (20{,}577 in 2022~\citep{ely2024}). In the eight birth cohorts studied in this thesis (2016--2023), 166{,}367 of 29.9 million live births to U.S. residents ended in death within the first year, a rate that ranged between 5.35 and 5.80 deaths per 1{,}000 live births. National statistics show that this number is not falling steadily: in 2022 the count of infant deaths rose by 3\% over the previous year, and the infant mortality rate rose from 5.44 to 5.61 per 1{,}000~\citep{ely2024}.
+
+The United States also compares poorly with other high-income countries. In 2010 its infant mortality rate of 6.1 per 1{,}000 ranked 26th among the 29 member countries of the Organisation for Economic Co-operation and Development (OECD), and even after excluding births before 24 weeks of gestation, which are registered differently across countries, the U.S. rate remained about twice the rates of Finland, Sweden and Denmark~\citep{macdorman2014}. Compared with Sweden, about 39\% of the U.S. excess was due to a higher share of preterm births and 47\% to a higher mortality among infants born at 37 weeks or later~\citep{macdorman2014}. Infant death in the United States is therefore not only a clinical problem of a few very sick newborns, but also a question about the health of the whole population of mothers.
+
+The causes of infant death illustrate this. Among the singleton infants of this study who died, congenital anomalies were the underlying cause of 22\% of deaths, sudden unexpected infant death of 18\%, and disorders related to short gestation and low birth weight of 14\%. Each of these groups has known links to the health of the mother before pregnancy: pre-existing diabetes raises the risk of congenital anomalies, maternal smoking raises the risk of sudden unexpected infant death, and maternal hypertension raises the risk of preterm delivery.
+
+At the same time, the health of U.S. mothers before pregnancy is getting worse. Between 2016 and 2023 the share of births to mothers with hypertension before pregnancy rose from 1.7\% to 3.2\%, the share with severe obesity (body mass index of 40 or more) rose from about 4.8\% to 6.2\%, and gestational hypertension rose from about 6\% to 10\% (Figure~\ref{fig:trends} in Chapter~\ref{ch:results}). If these conditions raise the risk of infant death, the population at risk grows every year, even when the risk for each individual mother stays the same.
+
+These questions can be studied on an unusually complete data source. The National Center for Health Statistics (NCHS) publishes \emph{linked birth/infant death files}, in which the death certificate of every infant who dies before age one is linked to the birth certificate of the same infant~\citep{nchs_linked}. The birth certificate records, for every live birth in the country, the mother's demographic characteristics, her obstetric history, her health before and during pregnancy, and the course of the delivery. The \emph{birth cohort} version of these files follows all infants born in one calendar year for a full year, so that the death rate is measured directly, without mixing the births of one year with the deaths of another.
 
 \section{Problem Statement}
-\todo{Write.}
+\label{sec:problem}
+
+The same data can answer two different questions, and each question has its own typical error.
+
+The first question is one of \emph{prediction}: how well can the information that is available before delivery identify the infants at highest risk of death? The strongest known predictors of infant death, gestational age and birth weight, are only known at birth. A model that uses them can describe risk after the fact, but it cannot help to direct care during pregnancy. A model restricted to information known before delivery is more useful in practice, but it is also more fragile: several items on the birth certificate are recorded at delivery and depend on how long the pregnancy lasted (for example the number of prenatal visits, or the interval since the previous birth measured up to the current birth). Such items silently carry information about preterm birth into the model, a form of \emph{leakage}~\citep{kaufman2012}, and make the model look better than it would be in real use.
+
+The second question is one of \emph{association}: by how much do treatable maternal conditions that exist before pregnancy, such as hypertension, diabetes, obesity or smoking, raise the risk of infant death? Here the typical error is in the choice of the variables to adjust for. Many of these conditions act by shortening the pregnancy. Adjusting for gestational age, as is often done, removes this part of the effect and can even reverse the direction of the association, because gestational age shares unmeasured causes with infant death. This is the well-known \emph{birth-weight paradox}, in which the infants of smokers appear to survive better than other infants of the same low birth weight~\citep{hernandezdiaz2006}. In addition, mothers with these conditions differ from other mothers in many social respects, not all of which are recorded on the birth certificate, so some of the association may come from confounding rather than from the condition itself.
 
 \section{Research Questions and Objectives}
-% RQ1 (prediction): how well can information known before delivery predict death before age one in later cohorts?
-% RQ2 (association): after adjustment for confounders, how much do pre-pregnancy hypertension, diabetes,
-% BMI class, smoking before pregnancy and the interval since the last pregnancy change the risk?
-\todo{Write.}
+\label{sec:rq}
+
+This thesis addresses the two questions as two parts of one study, on the same population and with the same data pipeline.
+
+\paragraph{Part 1: prediction.}
+\begin{quote}
+\textbf{RQ1.} How well can information known before delivery predict death before age one in later birth cohorts, and which items carry most of the predictive value?
+\end{quote}
+I train models on the cohorts 2016--2020, choose their settings on 2021, and test them once on 2022--2023, so that the evaluation imitates the use of a model on future births. Because only about 0.55\% of infants die, the main measure of performance is the area under the precision--recall curve (PR-AUC) rather than the more common ROC-AUC~\citep{saito2015}.
+
+\paragraph{Part 2: association.}
+\begin{quote}
+\textbf{RQ2.} After adjustment for confounders, how much do pre-pregnancy hypertension, pre-pregnancy diabetes, pre-pregnancy body mass index, smoking before pregnancy and the interval since the last pregnancy change the risk of death before age one?
+\end{quote}
+I select the confounders for each factor from an explicit causal diagram~\citep{pearl2009}, never adjust for gestational age, and estimate adjusted risk ratios with modified Poisson regression~\citep{zou2004} in each cohort before pooling the eight cohorts.
+
+\paragraph{Objectives.} To answer the two questions, the thesis sets out to:
+\begin{enumerate}
+  \item build a reproducible pipeline that turns the raw fixed-width CDC files into analysis tables, and check it against the counts published by CDC;
+  \item compare prediction models of increasing flexibility under a strict time split, and measure how much of their performance comes from items that leak the length of the pregnancy;
+  \item estimate adjusted risk ratios and risk differences for the five maternal factors, and test them with checks fixed in advance: consistency across cohorts, a negative-control outcome, a demonstration of collider bias, and multiple imputation of missing values;
+  \item fix every method and every pass/fail rule in a written analysis plan before the results, and record each later change with its date and reason.
+\end{enumerate}
+
+\paragraph{Main contributions.}
+\begin{itemize}
+  \item A data pipeline for the U.S. linked birth/infant death cohort files 2016--2023 (29.9 million births), which reproduces the record counts and most of the documentation tables published by CDC.
+  \item An honest estimate of how predictable infant death is before delivery: the best model reaches a PR-AUC of 0.038, about seven times the base rate, but only 0.0275--0.030 once the items that depend on pregnancy length are removed.
+  \item Adjusted risk ratios, pooled over eight cohorts, for pre-pregnancy diabetes (1.84), smoking before pregnancy (1.68), severe obesity (1.53), pre-pregnancy hypertension (1.50) and an interval below six months since the last pregnancy (1.22), together with evidence on which of them are likely to be inflated by social confounding.
+  \item A pre-registered analysis plan with a dated change log, so that the reader can separate the analyses planned in advance from those added after the results were known.
+\end{itemize}
 
 \section{Thesis Structure}
-\todo{One paragraph per chapter.}
+\label{sec:structure}
+
+Chapter~\ref{ch:sota} reviews how infant mortality is measured, the evidence on the five maternal factors, and the methods for predicting rare outcomes and for estimating effects from observational data. Chapter~\ref{ch:methods} describes the data, the pipeline and its validation, the analysis plan, and the methods of the two parts. Chapter~\ref{ch:results} presents and discusses the results: the validation against CDC, the prediction models, the adjusted associations and the checks of their robustness. Chapter~\ref{ch:conclusion} summarizes the findings, discusses the limitations of the study, and proposes directions for future work.
