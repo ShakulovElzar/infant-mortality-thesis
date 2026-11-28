@@ -1,0 +1,70 @@
+\chapter{Supplementary Tables}
+\label{app:g_tables}
+% Moved from Chapter 4 to shorten it; the text of Sections 4.4, 4.5 and 4.10 gives the key values.
+
+This appendix holds three tables of Chapter~\ref{ch:results} whose key values are given in the text: the importance refits (Section~\ref{sec:res_importance}), the neonatal and postneonatal models (Section~\ref{sec:res_agesplit}) and the stillbirth analysis (Section~\ref{sec:res_cause}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Importance by permutation and by refit]{Drop in test PR-AUC when an item is shuffled (permutation) and when the model is refitted without it (refit), ten most important items of the best Set~B model (full PR-AUC 0.0380).}
+  \label{tab:importance}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Item & Permutation drop & Refit drop \\
+    \midrule
+    Plurality & 0.0193 & 0.0032 \\
+    Earlier births now dead & 0.0100 & 0.0006 \\
+    Interval since last live birth & 0.0085 & 0.0010 \\
+    Month prenatal care began & 0.0066 & 0.0036 \\
+    Interval since last pregnancy & 0.0060 & 0.0017 \\
+    Earlier births now living & 0.0055 & $-$0.0001 \\
+    Father's age & 0.0027 & 0.0007 \\
+    Mother's education & 0.0027 & 0.0008 \\
+    WIC participation & 0.0026 & 0.0008 \\
+    Gestational hypertension & 0.0017 & 0.0009 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Neonatal and postneonatal models]{Neonatal (0--27 days) and postneonatal (28--364 days) models, test births 2022--2023. ``Main model'' is the best Set~B model for any infant death, scored on the same outcome; the difference is paired.}
+  \label{tab:agesplit}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    & Neonatal & Postneonatal \\
+    \midrule
+    Births at risk & 7{,}263{,}775 & 7{,}237{,}935 \\
+    Deaths & 25{,}840 & 14{,}171 \\
+    Base rate & 0.0036 & 0.0020 \\
+    PR-AUC, own model & 0.0429 (0.0407--0.0452) & 0.0067 (0.0065--0.0071) \\
+    \quad $\times$ base rate & 12.1 & 3.4 \\
+    PR-AUC, main model & 0.0415 & 0.0051 \\
+    Difference, own -- main & 0.0015 (0.0009--0.0019) & 0.0017 (0.0015--0.0020) \\
+    ROC-AUC, own model & 0.756 & 0.746 \\
+    Calibration slope & 0.93 (0.92--0.94) & 1.00 (0.99--1.02) \\
+    O/E & 0.97 & 1.13 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Stillbirth composite]{Live-birth selection\posthoc: RR among live births, for fetal death ($\geq$20 weeks), and for fetal or infant death, resident singletons 2016--2023 (same confounders without payment). Ratio: composite RR / live-birth RR; biased if outside 0.80--1.25.}
+  \label{tab:stillbirth}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Exposure class & Live births & Fetal death & Fetal or infant death & Ratio \\
+    \midrule
+    Hypertension & 1.50 & 2.01 (1.93--2.09) & 1.74 (1.67--1.81) & 1.16 \\
+    Diabetes & 1.85 & 3.24 (3.09--3.38) & 2.48 (2.37--2.60) & 1.35 \\
+    BMI 30.0--34.9 & 1.22 & 1.33 (1.30--1.37) & 1.27 (1.25--1.28) & 1.04 \\
+    BMI 35.0--39.9 & 1.35 & 1.47 (1.42--1.53) & 1.41 (1.39--1.43) & 1.04 \\
+    BMI $\geq$40 & 1.53 & 1.67 (1.62--1.73) & 1.59 (1.57--1.62) & 1.04 \\
+    Smoking, any & 1.72 & 1.47 (1.39--1.54) & 1.60 (1.54--1.66) & 0.93 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
