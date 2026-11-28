@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1cm, y=1cm,
+  n/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=3pt, minimum height=0.8cm, fill=white},
+  a/.style={n, fill=gray!20}, l/.style={n, dashed}, ex/.style={n, very thick},
+  e/.style={-{Stealth[length=1.8mm]}, semithick}]
+  \node[a, minimum width=14.4cm] (G) at (6.6000000000000005, 0.0) {Background: age, race and Hispanic origin, nativity, education,\\payment, birth order, cohort year};
+  \node[a] (BMI) at (4.0, -1.85) {BMI};
+  \node[n] (BW) at (10.4, -6.6) {Birth\\weight};
+  \node[ex] (DM) at (9.9, -4.3) {Diabetes};
+  \node[ex] (Death) at (13.0, -2.6) {Infant\\death};
+  \node[n] (GA) at (7.6, -8.0) {Gestational\\age};
+  \node[n] (HTN) at (6.8, -1.45) {Hypertension};
+  \node[a] (Smoke0) at (1.0, -3.5) {Smoking before\\pregnancy};
+  \node[l] (U) at (12.0, -9.6) {U};
+  \begin{scope}[on background layer]
+    \draw[e] (G.south -| Smoke0) -- (Smoke0);
+    \draw[e] (G.south -| BMI) -- (BMI);
+    \draw[e] (G.south -| HTN) -- (HTN);
+    \draw[e] (G.south -| DM) -- (DM);
+    \draw[e] (G.south -| Death) -- (Death);
+    \draw[e] (Smoke0) -- (BMI);
+    \draw[e] (Smoke0) -- (HTN);
+    \draw[e] (Smoke0) -- (DM);
+    \draw[e] (Smoke0) -- (GA);
+    \draw[e] (Smoke0) -- (BW);
+    \draw[e] (Smoke0) -- (Death);
+    \draw[e] (BMI) -- (HTN);
+    \draw[e] (BMI) -- (DM);
+    \draw[e] (BMI) -- (GA);
+    \draw[e] (BMI) -- (Death);
+    \draw[e] (HTN) -- (GA);
+    \draw[e] (HTN) -- (BW);
+    \draw[e] (HTN) -- (Death);
+    \draw[e] (DM) -- (GA);
+    \draw[e] (DM) -- (BW);
+    \draw[e] (DM) -- (Death);
+    \draw[e, dashed] (U) -- (GA);
+    \draw[e, dashed] (U) -- (Death);
+    \draw[e] (GA) -- (BW);
+    \draw[e] (GA) -- (Death);
+    \draw[e] (BW) -- (Death);
+  \end{scope}
+\end{tikzpicture}
