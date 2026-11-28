@@ -1,7 +1,12 @@
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-% One page. Write last. Data, two questions, main numbers, one-line conclusion.
-\todo{Data: CDC/NVSS linked birth--infant death cohorts 2016--2023, 29.9 million births, 166,367 deaths.}
-\todo{RQ1: best model PR-AUC 0.038 (strict 0.030), ROC-AUC 0.74, test years 2022--2023.}
-\todo{RQ2: adjusted RRs: diabetes 1.84, smoking 1.68, BMI $\geq$40 1.53, hypertension 1.50, interval $<$6 months 1.22.}
-\todo{Robustness: pre-registered checks, negative control, multiple imputation.}
+
+About 20{,}000 infants die before their first birthday in the United States every year. This thesis asks two questions about these deaths, using the linked birth/infant death cohort files of the U.S. National Center for Health Statistics for 2016--2023: 29.9 million resident live births and 166{,}367 infant deaths. The files were rebuilt from the raw fixed-width records and checked against the counts that CDC publishes; the detailed documentation table agrees exactly in every cohort from 2018 to 2023.
+
+The first question is how well information known before delivery predicts death before age one. Models were trained on 2016--2020, tuned on 2021 and tested once on 2022--2023. The best pre-registered model, gradient boosting on 35 items, reaches a PR-AUC of 0.038 (about seven times the base rate of 0.0055) and a ROC-AUC of 0.74, with good calibration. Three items depend partly on the length of the pregnancy; without them, the PR-AUC is 0.030, and 0.0275 when three more are removed. Neonatal deaths are predicted far better than postneonatal deaths, and the model under-predicts deaths for American Indian and Alaska Native births by 15\%.
+
+The second question is how much five maternal factors present before pregnancy change the risk of death. With confounders chosen from causal diagrams, modified Poisson regression in each cohort and pooling over eight cohorts, the adjusted risk ratios among singletons are 1.84 for diabetes, 1.68 for smoking, 1.53 for a body mass index of 40 or more, 1.50 for hypertension, and 1.22 for an interval of less than six months since the last pregnancy. The results are stable across cohorts and after multiple imputation. A negative-control outcome suggests that the smoking and short-interval associations are partly due to social confounding, while those for diabetes, hypertension and severe obesity are not.
+
+All methods and pass/fail rules were fixed in a written analysis plan before the data were built, and every later change is dated. Prediction before delivery is modest; the clearest associations concern conditions that can be treated before pregnancy.
+
+\paragraph{Keywords:} infant mortality; linked birth/infant death data; risk prediction; causal inference; maternal risk factors.

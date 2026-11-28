@@ -94,7 +94,7 @@ The results are given in Section~\ref{sec:res_validation}. In short, all death c
 
 \paragraph{Plan.} The methods of both parts were fixed in a written analysis plan before any association between an exposure and death was computed. Version~1.0 of the plan was committed to the project's Git repository on 23 November 2026, before the Parquet files were built. At that time only file sizes, record counts and the share of missing and positive values of single items were known. The plan states, for each part, the question, the population, the outcomes, the inputs, the split, the models, the metrics, and a set of checks with a pass/fail rule written in advance, together with the result I expected. The causal diagrams of Part~2 were committed with it.
 
-\paragraph{Change log.} Every later change is recorded in a dated change log at the end of the plan, with its reason (Appendix~D). The log has 19 entries after version~1.0. They fall into three groups:
+\paragraph{Change log.} Every later change is recorded in a dated change log at the end of the plan, with its reason (Appendix~D). The log has 19 entries after version~1.0. Six of them only record the result of a run; the others fall into three groups:
 \begin{enumerate}
   \item \emph{Details fixed before the results they affect}, such as the exact codes of the negative-control outcome, the coding of every category of Part~2, and the details of the multiple imputation. These count as part of the plan.
   \item \emph{Additions made after other results were seen, but before their own results}: the two exposures smoking before pregnancy and interval since the last pregnancy, added after the Part~1 results but before any Part~2 result, and the neonatal and postneonatal models of Part~1.

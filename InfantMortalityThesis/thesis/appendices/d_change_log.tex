@@ -1,4 +1,40 @@
 \chapter{Analysis Plan Change Log}
 \label{app:d_change_log}
-% Source: plan/analysis_plan.md, change log
-\todo{Fill.}
+% Source: plan/analysis_plan.md, section "Change log" (condensed; the full wording is in the repository).
+
+Version~1.0 of the analysis plan was committed on 23 November 2026, before the data were built (Section~\ref{sec:plan}). Table~\ref{tab:changelog} condenses the 19 later entries of its change log; the full wording is in \texttt{plan/analysis\_plan.md} of the repository. The column ``Type'' uses the groups of Section~\ref{sec:plan}: (1) a detail fixed before the results it affects; (2) an addition made after other results, but before its own results; (3) a post-hoc analysis. Entries marked R only record the result of a run and change no method.
+
+{\footnotesize
+\begin{longtable}{@{}L{1.5cm}cL{7.2cm}L{4.6cm}@{}}
+\caption[Change log of the analysis plan]{Change log of the analysis plan after version~1.0 (condensed).}\label{tab:changelog}\\
+\toprule
+Date & Type & Change & Reason \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\emph{Table~\ref{tab:changelog}, continued}}\\
+\toprule
+Date & Type & Change & Reason \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+23 Nov & 1 & Benchmark: deaths compared by the birth weight on the death record. & NCHS imputes birth weight separately on the two records. \\
+23 Nov & R & Benchmark result: 2018--2023 pass; 2016 and 2017 fail because of the published tables; totals exact in all years. & Data accepted (Section~\ref{sec:res_validation}). \\
+23 Nov & 1 & Missing-data check already triggered by the descriptive table (BMI unknown for 6.4\% of deaths, 2.3\% of survivors); multiple imputation required. & Descriptive table, before any model. \\
+23 Nov & 1 & Part~1 technical details: normalized weights and a stricter tolerance for logistic regression; low-memory solver for calibration; importance on all test deaths and 1 in 10 survivors. & No change to inputs, splits, models or rules. \\
+23 Nov & 3 & Strict models: Sets~A and~B refitted without the month care began and the two birth intervals. & These items depend on the length of the pregnancy (found by importance). The original results stay the main results. \\
+23 Nov & 1 & Part~2, before any result: negative-control codes fixed (accidents without suffocation); models fitted on pattern counts; imputation details written out. & The planned code 139 is a subtotal with no deaths; suffocation in bed is linked to preterm birth. \\
+23 Nov & 1 & Code moved from scripts into notebooks; all notebooks re-run. & No method changed; results compared with the earlier run. \\
+23 Nov & 2 & Two Part~2 exposures added: smoking before pregnancy and interval since the last pregnancy, with their own diagrams, adjustment sets and sensitivity analyses (a) and (b); 15 main results. & Review of the exposure choice with fixed criteria; after the Part~1 results, before any Part~2 result. \\
+24 Nov & 1 & Part~2 coding fixed before the first fit: population, categories and references, missing codes, one model per cohort, negative control on all cohorts with merged small race groups, pooling and joint tests. & Details the plan left open. \\
+24 Nov & R & Part~2 complete-case results; two code fixes without method change (step-halving, absent reference class). & Record of the run. \\
+24 Nov & 1 & Multiple imputation extended to the interval; models, predictors, cycles, bootstrap and number of imputations fixed before the run. & The interval is missing for 16.8\% of births with an earlier pregnancy, with a 56\% higher death rate. \\
+24 Nov & R & Multiple imputation done: no pooled RR changes by more than 1.2\%. & Record of the run. \\
+24 Nov & 2 & Neonatal and postneonatal models of Part~1: details and expectation fixed before the run. & Extension listed in the plan; added after the Part~1 results. \\
+24 Nov & R & Age-split models done; expectation held for neonatal death, partly for postneonatal death. & Record of the run. \\
+24 Nov & 3 & Sensitivity (c): marital status, WIC and a missing father's age added; reading fixed before the run. & Tests the explanation of the weakened negative-control results. \\
+24 Nov & R & Sensitivity (c) result: smoking 1.68 to 1.58; short interval unchanged. & Record of the run. \\
+25 Nov & 3 & Extra analyses E1--E6: cause groups, bias priors, fetal-death data, mediation model, decision curves and external check, each with its prediction and rule fixed before the run. & Review of the finished analysis: deepen Parts~1 and~2 without new exposures. \\
+25 Nov & R & Extra analyses done (Sections~\ref{sec:res_dca} and~\ref{sec:res_cause}--\ref{sec:res_mediation}). & Record of the run. \\
+25 Nov & 3 & Audit sensitivities: narrower negative controls; obstetric gestational age; mediation as upper bounds; strict-2 model; two more boosting settings. & Audit of 25 November 2026 (five issues). \\
+\end{longtable}}
