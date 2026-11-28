@@ -1,53 +1,264 @@
 \chapter{Results and Discussion}
 \label{ch:results}
 
+This chapter gives the results in the order of the methods. Each section first states the result and then gives a short interpretation. The pre-registered result always comes first; post-hoc results\posthoc{} follow next to it. Unless stated otherwise, the Part~1 results refer to the test births 2022--2023 (7{,}263{,}775 births, 40{,}011 deaths, a base rate of 0.0055), and all intervals are 95\% intervals.
+
 \section{Data Validation against CDC}
 \label{sec:res_validation}
-% Counts: deaths 8/8, births 7/8 (2020 guide typo) -> FAIL by rule; Table 2 exact 2018--2023.
-\todo{Write. Table: reference/benchmark\_counts.csv.}
+
+\paragraph{Record counts.} Table~\ref{tab:counts} compares the files with the counts in the user guides. Every infant death record joined to its birth record, with no unmatched death. The death counts agree in all eight cohorts. The birth counts agree in seven cohorts. In 2020 the guide prints 3{,}549{,}826 births, while the file and the NCHS reports give 3{,}619{,}826: the printed number is exactly 70{,}000 too low, which is a misprint in the guide. By the rule of the plan the check is a formal failure (Appendix~\ref{app:a_checks}), but the cause is in the document, not in the data. Over the eight cohorts the study population contains 29{,}882{,}341 resident births and 166{,}367 infant deaths, and the infant mortality rate falls from 5.80 per 1{,}000 in 2016 to 5.35 in 2020, and is 5.49 in 2023.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Record counts against the user guides]{Births and infant deaths in the files and the rate among U.S.-resident births. The guides print either the count of all records or the count of resident records; the comparison uses the count that each guide prints.}
+  \label{tab:counts}
+  \begin{tabular}{@{}lrrrrrc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Births} & \multicolumn{2}{c}{Infant deaths} & Rate per & Agrees \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Cohort & All records & Residents & All records & Residents & 1{,}000 & with guide \\
+    \midrule
+    2016 & 3{,}956{,}112 & 3{,}945{,}875 & 22{,}927 & 22{,}893 & 5.80 & yes \\
+    2017 & 3{,}864{,}754 & 3{,}855{,}500 & 22{,}197 & 22{,}167 & 5.75 & yes \\
+    2018 & 3{,}801{,}534 & 3{,}791{,}712 & 21{,}379 & 21{,}346 & 5.63 & yes \\
+    2019 & 3{,}757{,}582 & 3{,}747{,}540 & 20{,}681 & 20{,}639 & 5.51 & yes \\
+    2020 & 3{,}619{,}826 & 3{,}613{,}647 & 19{,}376 & 19{,}346 & 5.35 & deaths only$^{a}$ \\
+    2021 & 3{,}669{,}928 & 3{,}664{,}292 & 19{,}982 & 19{,}965 & 5.45 & yes \\
+    2022 & 3{,}676{,}029 & 3{,}667{,}758 & 20{,}299 & 20{,}268 & 5.53 & yes \\
+    2023 & 3{,}605{,}081 & 3{,}596{,}017 & 19{,}772 & 19{,}743 & 5.49 & yes \\
+    \midrule
+    Total & & 29{,}882{,}341 & & 166{,}367 & 5.57 & \\
+    \bottomrule
+    \multicolumn{7}{@{}l}{\footnotesize $^{a}$ The 2020 guide prints 3{,}549{,}826 births, exactly 70{,}000 fewer than the file.}
+  \end{tabular}
+\end{table}
+
+\paragraph{Documentation Table~2.} The table of births and deaths by race and Hispanic origin, sex and birth weight agrees in all 210 cells, with a largest rate difference of 0.00 per 1{,}000, in each of the six cohorts 2018--2023. In 2016, 150 cells differ in their birth counts, while all death cells and the total of births agree. The births move between birth-weight classes: the guide lists 3{,}574 births with birth weight not stated, and the file has 1{,}081. The 2016 file was re-released with a birth weight for 2{,}493 births that the guide lists as not stated, so the published table describes the earlier release. In 2017, all birth cells agree, and the 30 death cells of the non-Hispanic White rows differ. These 30 cells of the guide contain the deaths of all races (for example 9{,}816 deaths of NH White girls, against 4{,}022 in the file), so the guide repeats the all-races rows by mistake. Both pre-set checks are therefore formal failures caused by the published tables.
+
+\paragraph{External check of BMI\posthoc.} The births per BMI class in the cohorts 2017--2018 are identical to those of the NCHS report on BMI and infant mortality~\citep{ely2020}, and the rates per class differ by at most 1.1\%, within the limit of 5\% set for this check (E6).
+
+\paragraph{Interpretation.} The checks compare 1{,}680 published cells and 16 published totals with the files. Every difference has a documented cause outside the data, and the six most recent cohorts agree exactly. The parsed layouts, the conversion and the linkage are therefore correct, and the remaining sections rest on a verified copy of the CDC data. The check also shows that published documentation can be wrong: a check against a single printed table would have flagged three correct cohorts.
 
 \section{Who Dies before Age One}
 \label{sec:res_who}
+
+\paragraph{Deaths and survivors.} Table~\ref{tab:table1_short} compares the infants who died with the infants who survived for the main items; the full table is in Appendix~\ref{app:e_table1}. Twins and higher-order births form 3.2\% of the survivors but 13.1\% of the deaths. Births to non-Hispanic Black mothers form 14.2\% of the survivors and 27.5\% of the deaths, and births paid by Medicaid 41.6\% and 54.1\%. Mothers of infants who died more often had hypertension (4.5\% against 2.4\%) or diabetes (2.2\% against 1.0\%) before pregnancy, a BMI of 40 or more (8.4\% against 5.5\%), and smoked before pregnancy (12.6\% against 7.0\%). Teenage mothers are over-represented (7.4\% against 4.5\% for mothers under 20), and mothers with a bachelor's degree or more are under-represented. Boys form 55.5\% of the deaths. ``Unknown'' categories are two to three times more frequent among the deaths, for example 6.4\% against 2.3\% for BMI, which is the pattern that triggered multiple imputation (Section~\ref{sec:descriptive}). Gestational diabetes is the only item that is less common among the deaths (4.9\% against 7.3\%), for the timing reason given in Section~\ref{sec:descriptive}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Main items by outcome]{Selected items among infants who survived and infants who died, U.S.-resident births 2016--2023 (column percentages). The full table is in Appendix~\ref{app:e_table1}.}
+  \label{tab:table1_short}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Item & Survivors (\%) & Deaths (\%) \\
+    \midrule
+    Births, $n$ & 29{,}715{,}974 & 166{,}367 \\
+    \addlinespace
+    Twin or higher-order birth & 3.2 & 13.1 \\
+    Mother non-Hispanic Black & 14.2 & 27.5 \\
+    Mother younger than 20 years & 4.5 & 7.4 \\
+    Mother without high-school diploma & 12.0 & 16.7 \\
+    Mother with bachelor's degree or more & 33.6 & 19.0 \\
+    Paid by Medicaid & 41.6 & 54.1 \\
+    \addlinespace
+    Hypertension before pregnancy & 2.4 & 4.5 \\
+    Diabetes before pregnancy & 1.0 & 2.2 \\
+    BMI 30 or more & 28.6 & 35.3 \\
+    \quad of which BMI 40 or more & 5.5 & 8.4 \\
+    Any smoking before pregnancy & 7.0 & 12.6 \\
+    Gestational diabetes & 7.3 & 4.9 \\
+    \addlinespace
+    BMI unknown & 2.3 & 6.4 \\
+    Education unknown & 1.5 & 4.5 \\
+    Male infant & 51.1 & 55.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Trends.} The maternal risk factors studied in Part~2 became more common every year (Figure~\ref{fig:trends}). Hypertension before pregnancy almost doubled, from 1.7\% of births in 2016 to 3.2\% in 2023. Gestational hypertension rose from 6.0\% to 10.1\%, diabetes before pregnancy from 0.9\% to 1.2\%, and a BMI of 40 or more from 4.8\% to 6.2\%. Smoking moved the other way: the share of mothers who did not smoke before pregnancy rose from 90.1\% to 95.9\%. The share of births to non-Hispanic Black mothers and of births paid by Medicaid changed little.
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{risk_factor_trends.png}
-  \caption{\todo{Caption that states the result.}}
+  \caption[Trends of maternal risk factors]{Maternal risk factors, U.S. births 2016--2023. Hypertension before pregnancy almost doubled and gestational hypertension rose by two thirds, while diabetes and severe obesity rose more slowly.}
   \label{fig:trends}
 \end{figure}
-\todo{Write. Table: reports/table1\_by\_outcome.csv.}
+
+\paragraph{Interpretation.} The crude differences agree with the literature of Section~\ref{sec:riskfactors}: multiple births, social disadvantage and cardiometabolic disease of the mother are all over-represented among infant deaths. These are not effects. Black mothers, Medicaid births and smokers differ in many other ways, and Part~2 estimates the adjusted associations. Two findings matter for the rest of the thesis. First, the share of births exposed to hypertension, diabetes and obesity grows every year. If these associations are causal, the same risk ratio produces more deaths each year, and a prediction model trained on earlier cohorts sees a population that changes; this supports the split by time. Second, the missing values are not random with respect to death, so a complete-case analysis needs a sensitivity analysis.
 
 \section{Model Comparison and Calibration}
-% Lead with the strict results (0.030; strict-2 0.0275) next to the pre-registered 0.038.
+\label{sec:res_models}
+
+\paragraph{Discrimination.} Table~\ref{tab:part1_results} gives the results of all models on the test years. The best model of the plan, chosen on 2021 before the test data were scored, is gradient boosting on Set~B. Its PR-AUC is 0.038 (0.036--0.040), 6.9 times the base rate of 0.0055, and its ROC-AUC is 0.739. Each step of the plan adds value. The age-and-race model reaches 0.0087. On the same inputs, gradient boosting is better than penalized logistic regression, by 0.0141 (0.0129--0.0154) on Set~B. Set~B is better than Set~A, by 0.0087 (0.0079--0.0095) with gradient boosting. Removing marital status, which is missing for California, changes the PR-AUC by only 0.0002.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Part 1 model comparison]{Part~1 models on the test births 2022--2023. The PR-AUC is given with its 95\% bootstrap interval and as a multiple of the base rate (0.0055). Slope: calibration slope; O/E: observed over expected deaths. The best pre-registered model is in bold.}
+  \label{tab:part1_results}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llcrccc@{}}
+    \toprule
+    Model & Set & PR-AUC (95\% CI) & $\times$ base & ROC-AUC & Slope & O/E \\
+    \midrule
+    (a) Base rate & -- & 0.0055 & 1.0 & 0.500 & -- & -- \\
+    (b) Age and race & -- & 0.0087 (0.0086--0.0089) & 1.6 & 0.611 & 1.05 & 1.00 \\
+    (c) Logistic & A & 0.0181 (0.0175--0.0187) & 3.3 & 0.700 & 0.96 & 1.08 \\
+    (d) Boosting & A & 0.0294 (0.0281--0.0308) & 5.3 & 0.711 & 0.94 & 1.04 \\
+    (c) Logistic & B & 0.0239 (0.0231--0.0249) & 4.3 & 0.717 & 0.95 & 1.10 \\
+    \textbf{(d) Boosting} & \textbf{B} & \textbf{0.0380 (0.0364--0.0396)} & \textbf{6.9} & \textbf{0.739} & \textbf{0.94} & \textbf{1.03} \\
+    (d) Boosting & B, no marital & 0.0378 (0.0362--0.0394) & 6.9 & 0.739 & 0.93 & 1.03 \\
+    \midrule
+    (d) Strict\posthoc & A & 0.0191 (0.0184--0.0199) & 3.5 & 0.701 & 0.94 & 1.04 \\
+    (d) Strict\posthoc & B & 0.0300 (0.0288--0.0314) & 5.4 & 0.722 & 0.94 & 1.03 \\
+    (d) Strict-2\posthoc & B & 0.0275 (0.0263--0.0288) & 5.0 & 0.715 & 0.94 & 1.04 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Strict models\posthoc.} Without the three items that depend on the length of the pregnancy (Section~\ref{sec:leakage}), the PR-AUC of Set~B falls to 0.030 (0.029--0.031), a loss of 0.0080 (0.0072--0.0089). The strict-2 model, which also removes gestational diabetes, gestational hypertension and WIC participation, falls further to 0.0275 (0.0263--0.0288), a loss of another 0.0025 (0.0021--0.0029). Both strict models are still five times better than the base rate and three times better than the age-and-race model. Without the timing items, Set~A falls much more (0.0294 to 0.0191) than Set~B, because Set~A has no plurality, the strongest item that remains (Section~\ref{sec:res_importance}).
+
+\paragraph{Pre-set checks.} All three checks of the plan pass (Appendix~\ref{app:a_checks}). (1)~The best model beats the age-and-race model by 0.0293 (0.0277--0.0308). (2)~Its calibration slope is 0.942 (0.933--0.950), inside the range 0.9--1.1. (3)~No single input reaches a ROC-AUC above 0.80; the highest is father's education with 0.626. Check~3 did not detect the timing leakage, which is spread over three items and shows only in the importance analysis.
+
+\paragraph{Calibration.} The predicted risks are close to the observed rates over a 20-fold range of risk (Figure~\ref{fig:calibration}). Overall, 3\% more deaths occurred than predicted (O/E 1.03), and the calibration intercept is 0.030 (0.020--0.040). The slope below~1, with an interval that excludes~1, shows that the predictions are slightly too spread out: in deciles 1--9 the observed rate is 1--13\% above the predicted rate, and in the top decile it is 5\% below (20.7 against 21.8 deaths per 1{,}000). The Brier score is 0.00539 against 0.00548 for the base rate, a reduction of 1.6\%; with a rare outcome the Brier score is dominated by the many survivors and changes little.
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{part1_calibration.png}
-  \caption{\todo{Caption.}}
+  \caption[Calibration of the Part 1 models]{Calibration by decile of predicted risk, test births 2022--2023 (log scales). Both gradient-boosting models follow the diagonal from about 1 to 20 deaths per 1{,}000; they slightly under-predict the middle deciles and over-predict the top decile.}
   \label{fig:calibration}
 \end{figure}
-\todo{Write. Tables: reports/part1\_model\_comparison.csv, part1\_strict.csv, part1\_test\_years.csv.}
+
+\paragraph{Stability.} The results are almost the same in the two test years: the PR-AUC of the best model is 0.0376 in 2022 and 0.0386 in 2023, the calibration slope 0.938 and 0.946, and the O/E 1.03 in both years. The model trained on 2016--2020 therefore did not lose performance over the two years after the pandemic cohorts. The extra boosting settings\posthoc{} beyond the edge of the grid improved the PR-AUC on 2021 from 0.0370 to 0.0372; on the test years the gain was 0.0002 (0.00005--0.0004). A wider grid would not change the result.
+
+\paragraph{Interpretation.} The best pre-registered estimate of what the birth certificate predicts before delivery is a PR-AUC of 0.038; the strict models give the more realistic range of 0.0275--0.030, because they use only information that does not depend on how long the pregnancy lasted. In absolute terms these values are low: most infants at high predicted risk survive. This is expected. The main causes of infant death, preterm birth and sudden unexpected infant death, occur at or after delivery, and the inputs of Part~1 can only describe the risk that exists before them. The gain of gradient boosting over logistic regression shows that the risk depends on combinations of items, such as plurality and obstetric history, that a model with main effects does not capture. The calibration is good enough for ranking births and for the decision analysis of Section~\ref{sec:res_dca}, but a program that uses the absolute risks should recalibrate the model on its own population.
 
 \section{What Drives the Prediction}
+\label{sec:res_importance}
+
+\paragraph{Permutation importance.} Figure~\ref{fig:importance} shows the 20 most important items of the best model. Plurality is the strongest item by far: shuffling it lowers the PR-AUC by 0.0193, about half of its value. It is followed by the obstetric history (earlier births now dead, the interval since the last live birth, the interval since the last pregnancy, earlier births now living) and the month in which prenatal care began. Father's age, mother's education, WIC participation, gestational hypertension and BMI form a second group. Hypertension and diabetes before pregnancy have almost no importance (drops of 0.00008 and 0.00013), and the cohort year has none.
+
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{part1_importance.png}
-  \caption{\todo{Caption.}}
+  \includegraphics[width=0.75\textwidth]{part1_importance.png}
+  \caption[Permutation importance of the best model]{Permutation importance of the best Set~B model on the test births (mean drop in PR-AUC over 20 shuffles; bars show one standard deviation). Plurality and the obstetric history dominate; the maternal diseases of Part~2 do not appear among the top 20.}
   \label{fig:importance}
 \end{figure}
-\todo{Write. Tables: reports/part1\_importance.csv, part1\_dropgroup.csv, part1\_leakage.csv.}
+
+\paragraph{Drop-group refits.} Table~\ref{tab:importance} compares the permutation drop of the ten most important items with the drop after a refit without the item. Plurality and the month in which care began remain important after the refit (drops of 0.0032 and 0.0036). The items of the obstetric history lose most of their importance: the model refitted without earlier births now dead loses only 0.0006, and without earlier births now living it loses nothing. These items describe the same history, and when one of them is removed, the others take its place.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Importance by permutation and by refit]{Drop in test PR-AUC when an item is shuffled (permutation) and when the model is refitted without it (refit), ten most important items of the best Set~B model (full PR-AUC 0.0380).}
+  \label{tab:importance}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Item & Permutation drop & Refit drop \\
+    \midrule
+    Plurality & 0.0193 & 0.0032 \\
+    Earlier births now dead & 0.0100 & 0.0006 \\
+    Interval since last live birth & 0.0085 & 0.0010 \\
+    Month prenatal care began & 0.0066 & 0.0036 \\
+    Interval since last pregnancy & 0.0060 & 0.0017 \\
+    Earlier births now living & 0.0055 & $-$0.0001 \\
+    Father's age & 0.0027 & 0.0007 \\
+    Mother's education & 0.0027 & 0.0008 \\
+    WIC participation & 0.0026 & 0.0008 \\
+    Gestational hypertension & 0.0017 & 0.0009 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Interpretation.} Three conclusions follow. First, the importance analysis revealed the timing leakage that check~3 missed. Prenatal care cannot begin after the birth, and the two intervals are measured up to the current birth, so all three carry some information about a preterm delivery. The strict models of Section~\ref{sec:res_models} quantify this: about a fifth of the PR-AUC came from these items. Second, importance for prediction is not the same as the size of an effect. Hypertension and diabetes before pregnancy raise the risk of death by half or more (Section~\ref{sec:res_rr}), but only 2.4\% and 1.0\% of the mothers have them, so they help little to rank all births; plurality, in contrast, is both strong and common enough. Third, some important items are probably markers rather than causes. Father's age, for example, is missing when the father is not named on the certificate, which is more common among unmarried and younger mothers; this explanation was not tested here. Importance describes what the model uses, not why infants die.
 
 \section{Early versus Late Deaths, Subgroups and Fairness}
-\todo{Write. Tables: reports/part1\_agesplit\_*.csv, part1\_subgroups.csv.}
+\label{sec:res_agesplit}
 
-\section{Decision Curves}
+\paragraph{Neonatal and postneonatal models.} Table~\ref{tab:agesplit} gives the two models fixed in the plan after the main results. Neonatal death is predicted much better than postneonatal death: the PR-AUC is 0.043 (0.041--0.045), 12.1 times the base rate, against 0.0067 (0.0065--0.0071), 3.4 times the base rate. Both own models beat the main model scored on the same outcome, by 0.0015 (0.0009--0.0019) and 0.0017 (0.0015--0.0020). The neonatal model is well calibrated in the mean (O/E 0.97). The postneonatal model has a calibration slope of 1.00 but under-predicts the number of deaths by 13\% (O/E 1.13), and this was not expected or explained.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Neonatal and postneonatal models]{Neonatal (0--27 days) and postneonatal (28--364 days) models, test births 2022--2023. ``Main model'' is the best Set~B model for any infant death, scored on the same outcome; the difference is paired.}
+  \label{tab:agesplit}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    & Neonatal & Postneonatal \\
+    \midrule
+    Births at risk & 7{,}263{,}775 & 7{,}237{,}935 \\
+    Deaths & 25{,}840 & 14{,}171 \\
+    Base rate & 0.0036 & 0.0020 \\
+    PR-AUC, own model & 0.0429 (0.0407--0.0452) & 0.0067 (0.0065--0.0071) \\
+    \quad $\times$ base rate & 12.1 & 3.4 \\
+    PR-AUC, main model & 0.0415 & 0.0051 \\
+    Difference, own -- main & 0.0015 (0.0009--0.0019) & 0.0017 (0.0015--0.0020) \\
+    ROC-AUC, own model & 0.756 & 0.746 \\
+    Calibration slope & 0.93 (0.92--0.94) & 1.00 (0.99--1.02) \\
+    O/E & 0.97 & 1.13 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Importance by age at death.} The expectation written before the run was half met (Figure~\ref{fig:agesplit_importance}). For neonatal death, plurality and the obstetric history rank highest, as expected: shuffling plurality removes 60\% of the PR-AUC, and earlier births now dead 34\%. For postneonatal death, no single item dominates. The interval since the last live birth (11\%) and the month in which care began (9\%) rank first, and the mother's and father's race, the mother's age and nativity, and the father's education rank higher than in the neonatal model. However, payment, WIC participation and smoking, which the plan expected to matter, have almost no importance for postneonatal death.
+
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{extra_decision_curves.png}
-  \caption{\todo{Caption.}}
+  \includegraphics[width=0.7\textwidth]{part1_agesplit_importance.png}
+  \caption[Importance by age at death]{Relative drop in PR-AUC when an item is shuffled, neonatal and postneonatal models. Neonatal prediction depends on plurality and obstetric history; postneonatal prediction is spread over social and demographic items.}
+  \label{fig:agesplit_importance}
+\end{figure}
+
+\paragraph{Subgroups.} Table~\ref{tab:subgroups} gives the performance of the best model by mother's race and Hispanic origin and by source of payment. The ROC-AUC varies from 0.655 (NH Native Hawaiian or Pacific Islander) to 0.754 (self-pay). The PR-AUC follows the base rate of each group, so the ratio to the base rate is the fairer comparison: it is highest for NH White mothers (6.8) and lowest for NH American Indian or Alaska Native (AIAN) and NH Pacific Islander mothers (3.5--3.6). The calibration in the mean is close to~1 in all payment groups (O/E 1.00--1.03). Among the race groups, it is poor for one group: for AIAN births the model predicts 15\% fewer deaths than occurred (O/E 1.15). The plan did not fix bootstrap intervals for subgroups; an approximate Poisson interval from the 458 deaths is 1.05--1.26, so the under-prediction is unlikely to be chance. For Pacific Islander births (O/E 1.09, 168 deaths) the approximate interval, 0.94--1.27, includes~1.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Performance by subgroup]{Best Set~B model by mother's race and Hispanic origin and by source of payment, test births 2022--2023. Base rate in deaths per 1{,}000 births.}
+  \label{tab:subgroups}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrccc@{}}
+    \toprule
+    Group & Births & Deaths & Base rate & PR-AUC ($\times$ base) & ROC-AUC & O/E \\
+    \midrule
+    NH White & 3{,}627{,}790 & 16{,}103 & 4.4 & 0.030 (6.8) & 0.732 & 1.04 \\
+    NH Black & 1{,}002{,}933 & 10{,}695 & 10.7 & 0.056 (5.3) & 0.709 & 1.01 \\
+    NH AIAN & 50{,}292 & 458 & 9.1 & 0.033 (3.6) & 0.684 & 1.15 \\
+    NH Asian & 434{,}732 & 1{,}497 & 3.4 & 0.022 (6.4) & 0.696 & 1.05 \\
+    NH Pacific Islander & 20{,}237 & 168 & 8.3 & 0.029 (3.5) & 0.655 & 1.09 \\
+    NH more than one race & 177{,}369 & 1{,}152 & 6.5 & 0.029 (4.5) & 0.712 & 1.05 \\
+    Hispanic & 1{,}882{,}621 & 9{,}104 & 4.8 & 0.028 (5.7) & 0.708 & 1.03 \\
+    \addlinespace
+    Medicaid & 2{,}981{,}934 & 21{,}617 & 7.2 & 0.037 (5.1) & 0.712 & 1.03 \\
+    Private insurance & 3{,}681{,}509 & 14{,}723 & 4.0 & 0.037 (9.2) & 0.735 & 1.03 \\
+    Self-pay & 303{,}995 & 1{,}853 & 6.1 & 0.046 (7.5) & 0.754 & 1.00 \\
+    Other & 237{,}199 & 1{,}286 & 5.4 & 0.043 (7.9) & 0.742 & 1.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Interpretation.} The difference between the two ages at death follows from their causes (Section~\ref{sec:measuring}). Neonatal deaths are mostly deaths from very preterm birth and congenital anomalies, and multiple pregnancy and an earlier infant death are strong signs of that risk. Postneonatal deaths are mostly sudden unexpected infant deaths, infections and injuries, which depend on the conditions after discharge, such as the sleep environment and the household. The birth certificate records these conditions only through social markers, which rank higher in the postneonatal model but carry little information. A model that predicts all infant deaths is therefore mainly a model of neonatal death. For fairness, the main concern is the AIAN group: if a program allocated visits by predicted risk, it would place AIAN families lower than their true risk. AIAN births also have the second-highest base rate in Table~\ref{tab:subgroups}, so this error affects a group that already has a high risk. A program using the model would need to check calibration within each group and recalibrate where necessary.
+
+\section{Decision Curves}
+\label{sec:res_dca}
+
+\paragraph{Net benefit\posthoc.} Figure~\ref{fig:dca} shows the decision curves of the extra analysis E5. The main model has a higher net benefit than both defaults, flagging every birth and flagging none, at all nine thresholds from 0.25\% to 5\%. At a threshold of 0.5\%, it flags 30\% of the births with a net gain of 15.7 (15.4--16.0) true positives per 10{,}000 births over the better default; at a threshold of 1\%, it flags 10.4\% of the births with a gain of 10.8 (10.5--11.1). The strict model is useful at the same thresholds with a slightly smaller gain (9.2, 8.9--9.5, at 1\%), and the neonatal model at all thresholds. The postneonatal model is useful only at low thresholds: up to 1.5\% before recalibration and up to 1\% after it. The recalibration did not extend its useful range.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{extra_decision_curves.png}
+  \caption[Decision curves and capacity view]{Decision curves (net benefit per 10{,}000 births) for any, neonatal and postneonatal infant death, and the share of deaths among the top-ranked births (right). The main and strict models stay above both defaults at every threshold; the postneonatal model adds almost nothing above a risk of 1\%.}
   \label{fig:dca}
 \end{figure}
-\todo{Write. Table: reports/extra\_decision\_curves.csv.}
+
+\paragraph{Capacity view\posthoc.} A program that can reach only a fixed share of families would use the ranking directly (right panel of Figure~\ref{fig:dca}). The 1\% of births with the highest predicted risk contain 11.0\% of all infant deaths; in this group about 61 per 1{,}000 infants die, or 1 in 16, against 1 in 182 overall. The top 10\% contain 37.5\% of the deaths with the main model and 34.7\% with the strict model, and 43.1\% of the neonatal deaths with the neonatal model.
+
+\paragraph{Interpretation.} The decision curves turn the low absolute PR-AUC into a practical statement. A model with a PR-AUC of 0.03--0.04 does not identify the infants who will die, but it does concentrate the risk: a program that serves the top tenth of births reaches more than a third of the future deaths. This fits programs that give extra support to a part of the population, such as nurse home-visiting or closer follow-up after discharge, if the program is offered on a basis that does not stigmatize the families. The limits are just as clear. Almost two thirds of the deaths occur among the 90\% of births with lower predicted risk, so the model cannot replace care for all families, and its use at a threshold depends on the cost and the benefit of the intervention, which the decision curve does not supply~\citep{vickers2006}. For postneonatal death, the deaths that safe-sleep programs try to prevent, the birth certificate gives almost no useful ranking above a risk of 1\%.
 
 \section{Adjusted Risk Ratios for the Five Maternal Factors}
+\label{sec:res_rr}
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{part2_forest_pooled.png}
