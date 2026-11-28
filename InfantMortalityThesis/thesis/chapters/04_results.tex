@@ -259,22 +259,157 @@ This chapter gives the results in the order of the methods. Each section first s
 
 \section{Adjusted Risk Ratios for the Five Maternal Factors}
 \label{sec:res_rr}
+
+\paragraph{Main results.} Table~\ref{tab:rr_main} gives the pooled adjusted RR for infant death, the RD and the E-value of each exposure class, and Figure~\ref{fig:forest} adds the neonatal and postneonatal outcomes. Among the singleton births, diabetes before pregnancy has the largest RR, 1.84 (1.74--1.95), and the largest RD, 4.7 more deaths per 1{,}000 exposed births. It is followed by smoking before pregnancy, 1.68 (1.62--1.74), a BMI of 40 or more, 1.53 (1.50--1.56), and hypertension before pregnancy, 1.50 (1.45--1.54). All 15 joint tests are significant after the Holm correction; the largest adjusted p-value is $4 \times 10^{-38}$. With 27 million births, the p-values carry no information beyond the intervals, and the results are judged by the size of the effects.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \caption[Adjusted risk ratios for infant death]{Adjusted associations with infant death, U.S.-resident singleton births 2016--2023, pooled over eight cohorts. Births: exposed births with complete data. Crude: deaths per 1{,}000 births. RD: extra deaths per 1{,}000 exposed births (g-computation). E-value: for the RR and, in brackets, for the confidence limit closest to~1. Deaths/year: RD $\times$ exposed births / 8, an upper figure that assumes a causal effect. Random-effects estimates (I$^2 > 50\%$) are marked $^{r}$.}
+  \label{tab:rr_main}
+  \begin{tabular}{@{}lrrcccr@{}}
+    \toprule
+    Exposure (reference) & Births & Crude & RR (95\% CI) & RD (95\% CI) & E-value & Deaths/yr \\
+    \midrule
+    \emph{Hypertension (no)} & & 4.6 & & & & \\
+    \quad yes & 643{,}005 & 8.9 & 1.50 (1.45--1.54) & 2.9 (2.7--3.2) & 2.36 (2.27) & 230 \\
+    \emph{Diabetes (no)} & & 4.6 & & & & \\
+    \quad yes & 279{,}382 & 10.4 & 1.84 (1.74--1.95)$^{r}$ & 4.7 (4.3--5.1) & 3.09 (2.87) & 160 \\
+    \emph{BMI (18.5--24.9)} & & 3.9 & & & & \\
+    \quad $<$18.5 & 823{,}557 & 5.3 & 1.14 (1.10--1.17) & 0.6 (0.5--0.8) & 1.53 (1.44) & 60 \\
+    \quad 25.0--29.9 & 7{,}351{,}454 & 4.4 & 1.08 (1.06--1.09) & 0.3 (0.3--0.4) & 1.36 (1.32) & 290 \\
+    \quad 30.0--34.9 & 4{,}290{,}032 & 5.3 & 1.22 (1.20--1.24) & 1.0 (0.9--1.0) & 1.74 (1.69) & 520 \\
+    \quad 35.0--39.9 & 2{,}140{,}917 & 6.2 & 1.36 (1.31--1.40)$^{r}$ & 1.6 (1.5--1.7) & 2.05 (1.95) & 430 \\
+    \quad $\geq$40 & 1{,}542{,}497 & 7.4 & 1.53 (1.50--1.56) & 2.6 (2.4--2.7) & 2.43 (2.36) & 490 \\
+    \emph{Smoking (none)} & & 4.5 & & & & \\
+    \quad any & 1{,}971{,}532 & 9.1 & 1.68 (1.62--1.74)$^{r}$ & 3.6 (3.5--3.8) & 2.75 (2.62) & 890 \\
+    \emph{Interval (18--23 months)} & & 3.9 & & & & \\
+    \quad $<$6 months & 1{,}958{,}379 & 6.0 & 1.22 (1.18--1.26) & 1.1 (0.9--1.2) & 1.73 (1.64) & 260 \\
+    \quad 6--11 months & 2{,}170{,}761 & 5.4 & 1.18 (1.15--1.22) & 0.8 (0.7--1.0) & 1.64 (1.56) & 230 \\
+    \quad 12--17 months & 2{,}262{,}135 & 4.2 & 1.04 (1.01--1.07) & 0.2 (0.0--0.3) & 1.24 (1.09) & 50 \\
+    \quad 24--59 months & 4{,}937{,}948 & 3.9 & 0.96 (0.93--0.99) & $-$0.2 ($-$0.3, $-$0.1) & 1.26 (1.14) & -- \\
+    \quad $\geq$60 months & 2{,}769{,}621 & 4.7 & 1.06 (1.03--1.09) & 0.3 (0.1--0.4) & 1.30 (1.19) & 90 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{part2_forest_pooled.png}
-  \caption{\todo{Caption.}}
+  \caption[Pooled adjusted risk ratios]{Pooled adjusted risk ratios (95\% CI, log scale) for infant, neonatal and postneonatal death. Diabetes, hypertension and severe obesity raise neonatal death more than postneonatal death; smoking raises postneonatal death most.}
   \label{fig:forest}
 \end{figure}
-\todo{Write. Tables: reports/part2\_results.csv, part2\_exposure\_counts.csv.}
+
+\paragraph{Shapes of the associations.} BMI shows a dose--response: the RR rises from 1.08 for overweight to 1.22, 1.36 and 1.53 for the three obesity classes, and underweight also carries a small excess (1.14). Smoking also shows a dose--response in the secondary analysis: 1.59 (1.52--1.67) for 1--5 cigarettes a day, 1.69 for 6--10, 1.71 for 11--20, and 1.83 (1.72--1.93) for 21 or more. Even the lowest dose raises the risk by more than half. The interval shows a J-shape around the reference of 18--23 months: the risk is highest after an interval under 6 months (1.22), still raised at 6--11 months (1.18), slightly lower at 24--59 months (0.96), and slightly raised again at 60 months or more (1.06).
+
+\paragraph{Early and late deaths.} The exposures differ by age at death (Figure~\ref{fig:forest}). Diabetes, hypertension and obesity raise the risk of neonatal death more than that of postneonatal death: for diabetes 1.93 against 1.70, and for a BMI of 40 or more 1.68 against 1.33. Smoking does the reverse: its RR is 1.41 (1.38--1.45) for neonatal death and 2.02 (1.93--2.13) for postneonatal death. The short interval is also stronger for postneonatal death (1.27 against 1.16 under 6 months), and the long interval of 60 months or more raises only neonatal death (1.14 against 0.94).
+
+\paragraph{Absolute effects.} The RDs translate the RRs into deaths. Diabetes adds 4.7 deaths per 1{,}000 exposed births, but it is rare; smoking adds 3.6 per 1{,}000 to almost 2 million births. If the associations were causal, the excess would be about 160 infant deaths a year for diabetes, 230 for hypertension, 1{,}440 for obesity of all classes, and 890 for smoking, among about 20{,}800 infant deaths a year in the whole population. These figures are upper bounds: they assume causality, and some mothers have more than one factor.
+
+\paragraph{Interpretation.} The sizes of the RRs agree with the published estimates collected in Table~\ref{tab:literature}; Section~\ref{sec:res_literature} compares them in detail. The pattern by age at death matches the biology described in Section~\ref{sec:riskfactors}. Diabetes, hypertension and obesity act through the pregnancy: congenital anomalies, preeclampsia and early delivery, which cause neonatal deaths. Smoking adds a route after birth, through sudden unexpected infant death, which explains its larger postneonatal RR; Section~\ref{sec:res_cause} tests these routes by cause of death. The E-values show how strong an unmeasured confounder would have to be: to explain away the diabetes RR, it would need an RR of about 3 with both diabetes and death, beyond the measured covariates. For the main metabolic exposures this is unlikely; for the RRs near 1.2, an E-value of about 1.7 is within reach of social factors that the certificate does not record. The next two sections test this directly.
 
 \section{Robustness: Direction, Heterogeneity, Imputation and Sensitivity}
-\todo{Write. Tables: reports/part2\_mi\_results.csv, part2\_sensitivity.csv, part2\_social\_sensitivity.csv; figure part2\_forest\_by\_cohort.png.}
+\label{sec:res_robust}
+
+\paragraph{Direction across cohorts.} The pre-set check~1 passes: for infant death, all 13 exposure classes lie on the same side of~1 in at least 7 of the 8 cohorts, and the five main classes in all 8 (Appendix~\ref{app:f_cohorts}). For the secondary outcomes, 23 of 26 classes pass. The three that do not, BMI 25--29.9 for postneonatal death (5 of 8 cohorts) and the intervals 12--17 and 24--59 months for neonatal death (6 and 5 of 8), all have RRs between 0.99 and 1.02.
+
+\paragraph{Heterogeneity.} Five of the 39 pooled results have I$^2$ above 50\%: diabetes for infant death (57\%), BMI 35--39.9 for infant and neonatal death (66\% and 63\%), and smoking for infant and postneonatal death (79\% and 74\%). As fixed in the plan, the random-effects estimate is the main result for these five. It changes the RR by at most 0.01 (smoking, infant death: 1.67 fixed, 1.68 random) and widens the intervals. The per-cohort RRs show two trends. The RR of smoking rises from 1.57 in 2016 to 1.87 in 2023, while the share of smokers falls (Section~\ref{sec:res_who}). The RR of hypertension falls from 1.56 to 1.38 while the share of mothers with hypertension rises.
+
+\paragraph{Multiple imputation.} After the imputation of BMI, education and the interval, no RR of the 39 results changes by more than 1.2\%. For infant death, the largest change is that of diabetes, from 1.84 to 1.82. The intervals widen most for the interval since the last pregnancy, which has the largest share of missing information (about 26\% for the class under 6 months, against 5\% for BMI). No conclusion changes.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Sensitivity analyses of Part 2]{Sensitivity analyses for infant death. (a) BMI among births with an earlier pregnancy, adjusted also for the interval. (b) Interval measured from the last live birth. (c)\posthoc{} Main confounders plus marital status, WIC participation and a missing father's age.}
+  \label{tab:sens}
+  \begin{tabular}{@{}llcc@{}}
+    \toprule
+    Analysis & Exposure class & Main RR & Sensitivity RR (95\% CI) \\
+    \midrule
+    (a) BMI, earlier pregnancy & 30.0--34.9 & 1.22 & 1.12 (1.10--1.15) \\
+     & 35.0--39.9 & 1.36 & 1.24 (1.20--1.27) \\
+     & $\geq$40 & 1.53 & 1.39 (1.35--1.43) \\
+    \addlinespace
+    (b) Interval from live birth & $<$6 months & 1.22 & 1.55 (1.50--1.60) \\
+     & 6--11 months & 1.18 & 1.23 (1.20--1.27) \\
+     & $\geq$60 months & 1.06 & 1.13 (1.10--1.16) \\
+    \addlinespace
+    (c) Social markers\posthoc & Hypertension & 1.50 & 1.49 (1.45--1.53) \\
+     & Diabetes & 1.84 & 1.87 (1.76--1.98) \\
+     & BMI $\geq$40 & 1.53 & 1.58 (1.55--1.61) \\
+     & Smoking, any & 1.68 & 1.58 (1.53--1.63) \\
+     & Interval $<$6 months & 1.22 & 1.23 (1.19--1.27) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Sensitivity analyses.} Table~\ref{tab:sens} summarizes the three sensitivity analyses. (a)~Among births with an earlier pregnancy, the obesity RRs are lower (1.39 instead of 1.53 for a BMI of 40 or more), but the dose--response remains. This analysis changes both the population and the adjustment, so the two cannot be separated. (b)~Measured from the last live birth, the short interval has a much larger RR (1.55 for under 6 months). This interval includes the earlier pregnancies that ended in a loss, which are themselves a sign of risk, so the larger RR is expected and supports the choice of the interpregnancy interval as the main measure. (c)\posthoc{} With three more social markers, the RRs of hypertension, diabetes and BMI change by less than 4\%, mostly upward. The RR of smoking falls from 1.68 to 1.58, and the RR of the short interval does not change.
+
+\paragraph{Interpretation.} The main RRs are stable over time, over the two pooling methods and over the handling of missing data, and the three metabolic exposures are hardly sensitive to extra social adjustment. The two trends over the cohorts have plausible explanations, which this study did not test. The smoking RR may rise because the mothers who still smoke are a more and more selected, disadvantaged group. The hypertension RR may fall because more mild cases are diagnosed and recorded, which adds mothers with a lower risk to the exposed group. Smoking is the only exposure whose RR clearly moves with social adjustment, which is the first sign that part of its association is social confounding.
 
 \section{Negative Control and Collider Demonstration}
-% Audit #2 (04 section 19): without codes 148--150 the smoking accident RR is still 1.59 (1.33--1.89).
-\todo{Write. Tables: reports/part2\_negative\_control.csv, part2\_collider.csv.}
+\label{sec:res_negcontrol}
+
+\paragraph{Negative control.} Table~\ref{tab:negcontrol} gives the adjusted RR of each exposure for death from accidents, the outcome that the exposures should not cause. By the rule of the plan, a result is weakened if the accident RR excludes~1 and its interval overlaps that of the main RR. Hypertension, diabetes, severe obesity and the longer intervals pass. The interval of the accident RR is wide for diabetes (14 exposed accident deaths) and hypertension (44), so for them the test has little power. Four classes are weakened: smoking, with an accident RR of 1.81 (1.57--2.08), higher than its main RR of 1.68; the intervals under 6 and 6--11 months, with accident RRs of 1.55 and 1.47, also higher than their main RRs; and BMI 30--34.9, with 1.25 (1.09--1.44). BMI 35--39.9 and 40 or more, which have larger main RRs, pass.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Negative control: accident deaths]{Negative control: adjusted RR for death from accidents, compared with the main RR for infant death. Accident deaths: exposed accident deaths. Narrower outcomes\posthoc{} remove fire (code 149 of the 130-cause recode) and all home hazards (codes 148--150: choking on objects, fire and poisoning).}
+  \label{tab:negcontrol}
+  \begin{tabular}{@{}lcrcc@{}}
+    \toprule
+    Exposure class & Main RR & Acc.\ deaths & Accident RR (95\% CI) & Result \\
+    \midrule
+    Hypertension & 1.50 & 44 & 1.03 (0.76--1.40) & pass \\
+    Diabetes & 1.84 & 14 & 0.80 (0.47--1.36) & pass \\
+    BMI $<$18.5 & 1.14 & 73 & 1.27 (0.99--1.62) & pass \\
+    BMI 25.0--29.9 & 1.08 & 410 & 1.02 (0.90--1.16) & pass \\
+    BMI 30.0--34.9 & 1.22 & 321 & 1.25 (1.09--1.44) & weakened \\
+    BMI 35.0--39.9 & 1.36 & 140 & 1.04 (0.86--1.25) & pass \\
+    BMI $\geq$40 & 1.53 & 116 & 1.13 (0.92--1.39) & pass \\
+    Smoking, any & 1.68 & 294 & 1.81 (1.57--2.08) & weakened \\
+    \quad without fire\posthoc & & 263 & 1.75 (1.51--2.03) & weakened \\
+    \quad without home hazards\posthoc & & 184 & 1.59 (1.33--1.89) & weakened \\
+    Interval $<$6 months & 1.22 & 192 & 1.55 (1.20--1.99) & weakened \\
+    Interval 6--11 months & 1.18 & 206 & 1.47 (1.15--1.87) & weakened \\
+    Interval 12--17 months & 1.04 & 146 & 1.14 (0.88--1.48) & pass \\
+    Interval 24--59 months & 0.96 & 271 & 0.99 (0.78--1.25) & pass \\
+    Interval $\geq$60 months & 1.06 & 159 & 1.14 (0.88--1.48) & pass \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Is the smoking result an effect of smoking itself\posthoc?} Smoking can cause accidents directly, through house fires. The audit therefore repeated the test without deaths from fire, and without all home hazards (fire, choking and poisoning). The accident RR falls only from 1.81 to 1.75 and 1.59 (1.33--1.89), and the result stays weakened. Fire explains a small part of the signal, not all of it. The intervals give the same result with the narrower outcomes (1.48 under 6 months without home hazards). The social-marker sensitivity (Section~\ref{sec:res_robust}) lowers the smoking accident RR only from 1.81 to 1.66 and does not change that of the short interval (1.55 to 1.53).
+
+\paragraph{Collider demonstration.} Table~\ref{tab:collider} shows what happens when gestational age is added to the models, an adjustment that the causal diagrams forbid. Every RR falls. The RR of hypertension changes from 1.50 to 0.90 (0.88--0.92): after the adjustment, hypertension looks protective. Diabetes falls from 1.84 to 1.18, a BMI of 40 or more from 1.53 to 1.29, and smoking from 1.68 to 1.35. With the obstetric estimate of gestational age\posthoc, the change is larger still: hypertension falls to 0.84 and diabetes to 1.06. The interval results themselves, which use gestational age only to compute the interval, change by at most 1.1\% with the obstetric estimate.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Collider demonstration]{Collider demonstration: RR for infant death without and with an adjustment for gestational age (seven classes). The adjusted RRs are not effect estimates. OE: obstetric estimate of gestational age instead of the combined estimate\posthoc.}
+  \label{tab:collider}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Exposure class & Main RR & With gestational age & With OE gestational age\posthoc \\
+    \midrule
+    Hypertension & 1.50 & 0.90 (0.88--0.92) & 0.84 (0.82--0.86) \\
+    Diabetes & 1.84 & 1.18 (1.14--1.22) & 1.06 (1.02--1.09) \\
+    BMI $\geq$40 & 1.53 & 1.29 (1.27--1.32) & 1.20 (1.17--1.22) \\
+    Smoking, any & 1.68 & 1.35 (1.31--1.39) & 1.36 (1.32--1.40) \\
+    Interval $<$6 months & 1.22 & 1.13 (1.10--1.16) & 1.06 (1.03--1.09) \\
+    Interval $\geq$60 months & 1.06 & 0.93 (0.90--0.95) & 0.90 (0.87--0.92) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Interpretation.} The negative control separates the five exposures into two groups. For diabetes, hypertension and severe obesity, there is no sign that unmeasured confounding drives the result, although the test is weak for the two rare diseases. For smoking and the short interval, the accident RR is even larger than the main RR. Smoking and a short interval cannot plausibly cause most accidents, so the same unmeasured factors, such as poverty, unstable housing or a lack of support, probably raise both accident deaths and other deaths in these families. The main RRs for smoking and the short interval are therefore upper bounds of their effects. This does not mean that they have no effect: the specific link of smoking to sudden infant death (Section~\ref{sec:res_cause}) and its dose--response argue for a real part. BMI 30--34.9 is a borderline case: its accident RR is about the size of its main RR, so its small excess could be fully social.
+
+The collider demonstration shows why the main models do not adjust for gestational age. Hypertension shortens pregnancies, partly through planned early deliveries for preeclampsia. A likely mechanism is the following. Among infants born at the same gestational age, the infants of hypertensive mothers are often born early for a medical reason, while the infants of other mothers are born early for reasons, such as infection or placental abruption, that carry a higher risk of death. Comparing them within one class of gestational age therefore makes hypertension look protective. This is the ``birth weight paradox'' of Section~\ref{sec:causal}, reproduced on a national population. A study that adjusts for preterm birth or birth weight to ``control'' for it reports a biased estimate, not the effect that does not pass through earlier delivery.
 
 \section{Cause of Death, Recording Bias and Stillbirths}
+\label{sec:res_cause}
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{extra_cause_specific.png}
@@ -284,8 +419,10 @@ This chapter gives the results in the order of the methods. Each section first s
 \todo{Write. Tables: reports/extra\_cause\_*.csv, extra\_bias\_analysis.csv, extra\_stillbirth.csv.}
 
 \section{Mediation through Gestational Age}
+\label{sec:res_mediation}
 % Audit #1 (06 section 9): report proportions mediated as upper bounds; OE hypertension direct RR 0.92 < 1.
 \todo{Write. Table: reports/extra\_mediation.csv.}
 
 \section{Comparison with Published Studies}
+\label{sec:res_literature}
 \todo{Write.}
