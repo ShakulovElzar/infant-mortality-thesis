@@ -1,0 +1,45 @@
+% Cover note for the supervisor, sent together with main.pdf. Build: tectonic -X compile supervisor_note.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=3pt}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\textbf{To:} Prof.\ Daniele Rav\`{\i} \hfill 28 November 2026\\
+\textbf{From:} Elzar Shakulov\\
+\textbf{Subject:} Full thesis draft for review
+
+Dear Professor Rav\`{\i},
+
+I attach the complete draft of my thesis, \emph{Death before Age One among U.S.\ Live Births} (80 pages: five chapters, bibliography and six appendices). All analyses are finished, and every number in the text was checked against the output files. Page numbers below are the printed ones.
+
+\textbf{1. Causal diagrams (most important).} The confounders of Part~2 follow from five causal diagrams that I wrote alone: Figure~3.3 and Table~3.2 (p.~22) and Appendix~C (pp.~63--67). A script confirms that each adjustment set is valid under its diagram, but not that the diagrams are correct. My questions:
+\begin{enumerate}[label=(\alph*)]
+  \item Are arrows missing or wrong? For example, education has no direct arrow to hypertension or diabetes; the source of payment carries the income effect.
+  \item For the interval since the last pregnancy, I treat BMI, hypertension and diabetes as mediators (weight kept after the earlier pregnancy), so they are not adjusted for. Do you agree?
+  \item The unmeasured factor U acts only on gestational age and death. Is this assumption acceptable?
+\end{enumerate}
+
+\textbf{2. Post-hoc analyses.} The analysis plan was fixed before the data were built; analyses added later are marked with a dagger (Section~3.4, p.~16; change log in Appendix~D, p.~68). The most important is the strict prediction model: the pre-registered PR-AUC is 0.038, but 0.030 without three items that depend on the length of the pregnancy. I report the pre-registered value first and the strict value next to it. Should the strict value be the headline result instead?
+
+\textbf{3. Strength of the claims.} Please check that the conclusions do not go beyond the evidence, mainly in these places:
+\begin{itemize}
+  \item the negative control, which suggests social confounding for smoking and the short interval (Section~4.9, p.~41);
+  \item the mediation proportions, which I report only as upper bounds (Section~4.11, p.~44);
+  \item the limitations (Section~5.3, p.~48), including that the plan is in a public Git repository, not in a study registry.
+\end{itemize}
+
+\textbf{4. Format.} (a) Is the length acceptable for an L-31 thesis (50 pages of main text, 4 of bibliography and 19 of appendices)? (b) I use ``I'' in the methods; is the first person acceptable? (c) The abstract is in English only; does the department require an Italian abstract or another format?
+
+I would be grateful for your comments, and I can meet whenever is convenient for you.
+
+Kind regards,\\
+Elzar Shakulov
+
+\end{document}
