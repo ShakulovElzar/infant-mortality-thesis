@@ -16,15 +16,15 @@ This chapter describes the data, the way they were turned into analysis tables a
   \centering
   \begin{tikzpicture}[
       node distance=7mm and 6mm,
-      box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=5.6cm, inner sep=4pt},
-      side/.style={draw, dashed, rounded corners=2pt, align=left, font=\footnotesize, text width=4.6cm, inner sep=4pt},
+      box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=6.0cm, inner sep=4pt},
+      side/.style={draw, dashed, rounded corners=2pt, align=left, font=\footnotesize, text width=4.9cm, inner sep=4pt},
       arr/.style={-{Stealth[length=2.2mm]}, thick}]
     \node[box] (all) {All records in the 8 cohort files\\29{,}950{,}846 births, 166{,}613 deaths};
     \node[box, below=of all] (res) {U.S.-resident births (Part~1)\\29{,}882{,}341 births, 166{,}367 deaths};
     \node[side, right=of res] (exres) {Excluded: foreign residents\\68{,}505 births, 246 deaths};
     \node[box, below=of res] (sing) {Resident singleton births (Part~2)\\28{,}900{,}920 births, 144{,}501 deaths};
     \node[side, right=of sing] (exsing) {Excluded: plural births\\981{,}421 births, 21{,}866 deaths};
-    \node[box, below=of sing, text width=8.6cm, align=left] (cc) {Complete cases per exposure (births / deaths):\\
+    \node[box, below=of sing, text width=10.2cm, align=left] (cc) {Complete cases per exposure (births / deaths):\\
       \quad hypertension, diabetes: 27{,}270{,}612 / 127{,}018\\
       \quad BMI class: 27{,}290{,}810 / 127{,}293\\
       \quad smoking before pregnancy: 27{,}846{,}853 / 133{,}587\\
@@ -51,16 +51,16 @@ This chapter describes the data, the way they were turned into analysis tables a
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-      node distance=5mm and 7mm,
-      box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=2.6cm, minimum height=1.25cm, inner sep=3pt},
-      doc/.style={draw, dashed, rounded corners=2pt, align=center, font=\footnotesize, text width=2.6cm, inner sep=3pt},
+      node distance=5mm and 6mm,
+      box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=3.0cm, minimum height=1.25cm, inner sep=3pt},
+      doc/.style={draw, dashed, rounded corners=2pt, align=center, font=\footnotesize, text width=3.4cm, inner sep=3pt},
       arr/.style={-{Stealth[length=2.2mm]}, thick}]
     \node[box] (zip) {8 cohort ZIPs\\3.5 GB\\(SHA-256)};
-    \node[box, right=of zip] (fw) {Fixed-width text\\80.9 GB\\(streamed)};
+    \node[box, right=of zip] (fw) {Fixed-width\\text files\\80.9 GB (streamed)};
     \node[box, right=of fw] (pq) {8 Parquet files\\$\sim$255 fields\\1 GB};
     \node[box, right=of pq] (tab) {Analysis tables\\Part~1, Part~2,\\extra analyses};
     \node[doc, above=of fw] (ug) {8 user guides (PDF)\\$\to$ parsed layouts};
-    \node[doc, below=of pq] (bm) {Benchmark:\\CDC counts and\\Documentation Table~2};
+    \node[doc, below=of pq] (bm) {Benchmark against\\CDC counts and Table~2};
     \draw[arr] (zip) -- (fw);
     \draw[arr] (fw) -- (pq);
     \draw[arr] (pq) -- (tab);
@@ -105,21 +105,88 @@ Analyses of the third group are marked with \posthoc{} in the text and tables. T
 \paragraph{Limits of the plan.} The plan was registered only in the project's own repository, not with a public registry, and Git timestamps can in principle be changed by the author. The plan was also written by the author alone; the causal diagrams still need an outside review by the supervisor. The plan is therefore a tool for transparency, not a guarantee: it lets the reader see which analyses were planned and which were added, and judge the results accordingly.
 
 \section{Part 1: Prediction}
+\label{sec:methods_part1}
+
+Part~1 answers RQ1: how well information known before delivery predicts death before age one in later cohorts, and which items carry the predictive value. The unit of analysis is the live birth; the outcome is death at 0--364 days.
+
 \subsection{Input Sets}
-% Set A (early pregnancy), Set B (before delivery); excluded items and why.
+\label{sec:inputs}
+
+The inputs were chosen by the time at which they are known, not by their expected strength. Two prediction times were defined in the plan:
+\begin{itemize}
+  \item \textbf{Set A, early pregnancy} (24 items): the mother's age, race and Hispanic origin, nativity, education and marital status; the source of payment; her obstetric history (earlier live births now living and now dead, earlier pregnancy losses, birth order, interval since the last live birth and since the last pregnancy, earlier preterm birth, earlier cesarean deliveries, infertility treatment); cigarettes per day in the three months before pregnancy, body mass index before pregnancy and height; diabetes and hypertension before pregnancy; the father's age, race and education; and the cohort year.
+  \item \textbf{Set B, before delivery} (35 items, the main set): Set~A plus cigarettes per day in the first trimester, the month in which prenatal care began, participation in the WIC nutrition program, gestational diabetes and gestational hypertension, plurality, and five infections (gonorrhea, syphilis, chlamydia, hepatitis~B and~C).
+\end{itemize}
+Everything recorded at or after delivery was excluded by design: gestational age, birth weight, the Apgar score, admission to intensive care, congenital anomalies, the characteristics of labor and delivery, and all death fields. Three pre-delivery items were also excluded in the plan because they depend on how long the pregnancy lasted: the total number of prenatal visits and the cigarettes smoked in the second and third trimesters. Eclampsia was excluded because it can begin during labor. Marital status is not released for California from 2017; it was coded with a ``not released'' category, and Set~B was also fitted without it.
+
 \subsection{Validation Protocol}
-% Train 2016--2020 (all deaths + 1 in 10 survivors, weight 10), tune 2021, test 2022--2023 once.
+\label{sec:split}
+
+\paragraph{Split by time.} The models were trained on the cohorts 2016--2020, their settings were chosen on 2021, and the chosen models were tested once on 2022--2023 (Section~\ref{sec:data}). The split imitates the real use of a model, which is built on past births and applied to future ones, and it exposes the models to the changes over time described in Chapter~\ref{ch:sota}, such as the rise of maternal hypertension. The cohorts 2020 and 2021 overlap with the COVID-19 pandemic, so the test results are also reported for each test year separately.
+
+\paragraph{Sampling with weights.} The training cohorts contain 18{,}954{,}274 births. To limit memory and time, the training set keeps all 106{,}391 deaths and a fixed pseudo-random 1 in 10 of the survivors, and each kept survivor receives the weight $w = 10$. The weighted training set has the same death rate as the full cohorts, so the predicted probabilities stay calibrated. The plan forbids any resampling that changes the death rate (for example oversampling the deaths), because it would distort the probabilities. The tuning and test sets are complete (3{,}664{,}292 and 7{,}263{,}775 births) and unweighted.
+
 \subsection{Models}
-% (a) base rate, (b) age + race logistic, (c) penalized logistic, (d) histogram gradient boosting.
-% Audit #5: 2 extra settings on 2021; retuned model +0.0002 on test (03 section 10, reports/part1_audit*.csv).
+\label{sec:models}
+
+Four models of increasing flexibility were compared on the same inputs and the same split:
+\begin{enumerate}
+  \item[(a)] \emph{Base rate}: the weighted training death rate for every birth. It defines the PR-AUC of a model without information.
+  \item[(b)] \emph{Age and race}: logistic regression on the mother's age group and race and Hispanic origin only, a simple demographic reference.
+  \item[(c)] \emph{Penalized logistic regression} on all items of the set. Categorical items are one-hot encoded; the mother's age and BMI enter as cubic splines with five knots, because their association with death is U-shaped; numeric items are imputed with the median, standardized, and given an indicator of missingness; a missing category is its own level. The model maximizes the weighted log-likelihood minus an $L_2$ penalty $\frac{1}{2C}\lVert\beta\rVert^2$.
+  \item[(d)] \emph{Gradient boosting}~\citep{friedman2001} with the histogram-based implementation of scikit-learn, which bins each input into at most 255 values and sends missing values to the better side of each split. Unordered categorical items (race, nativity, marital status, payment, the interval codes, father's race) are treated as categories.
+\end{enumerate}
+Table~\ref{tab:part1_settings} lists the settings. Models (c) and (d) were fitted on Sets~A and~B, and model (d) also on Set~B without marital status. For each model and set, the setting with the highest PR-AUC on 2021 was kept. The best model overall was chosen as the Set~B model with the highest PR-AUC on 2021, before the test data were scored.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Model settings in Part 1]{Settings of the Part~1 models. Tuned settings were compared on 2021 only.}
+  \label{tab:part1_settings}
+  \begin{tabular}{@{}L{3.4cm}L{5.2cm}L{5.6cm}@{}}
+    \toprule
+    Model & Tuned on 2021 & Fixed \\
+    \midrule
+    (c) Penalized logistic regression & Inverse penalty $C \in \{0.01, 0.1, 1\}$ & lbfgs solver, tolerance $10^{-6}$, at most 5{,}000 iterations, weights normalized to mean~1 \\
+    \addlinespace
+    (d) Gradient boosting & (learning rate, leaves per tree, births per leaf) $\in$ \{(0.1, 31, 1{,}000), (0.1, 63, 500), (0.05, 127, 2{,}000)\} & $L_2$ penalty on leaf values 1.0; early stopping on a random 10\% of the training rows after 30 trees without improvement in the log-loss; at most 2{,}000 trees \\
+    \addlinespace
+    (d) Extra settings\posthoc{} & (0.05, 255, 2{,}000), (0.03, 127, 2{,}000) & As above \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The best setting of the plan's grid was at the edge of the grid (the smallest learning rate and the largest trees). After the results were known, two more settings beyond that edge were tried on 2021\posthoc. The rule, written down before the run, was to test a new setting on 2022--2023 only if it beat the old best setting on 2021, and to keep the pre-registered model as the main result in any case.
+
 \subsection{Metrics and Uncertainty}
-% PR-AUC (main), ROC-AUC, Brier, calibration; 1,000 Poisson bootstrap resamples.
+\label{sec:metrics}
+
+\paragraph{Metrics.} The main metric is the PR-AUC, computed as the average precision (Section~\ref{sec:prediction}), always next to the base rate of the test years. The secondary metrics are the ROC-AUC, the Brier score, the calibration intercept and slope, and the ratio of observed to expected deaths (O/E), the number of deaths divided by the sum of the predicted risks. Calibration was also shown by deciles of predicted risk. All metrics were computed on all test births, and separately for each test year, each group of mother's race and Hispanic origin, and each source of payment (groups with at least 20 deaths).
+
+\paragraph{Bootstrap.} Confidence intervals come from 1{,}000 bootstrap replicates of the test births. Drawing 7.3 million births with replacement 1{,}000 times is slow, so the \emph{Poisson bootstrap} was used: in each replicate, every birth receives a weight drawn from a Poisson distribution with mean~1, the number of times it would appear in an ordinary resample, and the metrics are computed with these weights. For large samples the two methods are equivalent. Models were compared \emph{paired}: in each replicate, all models are scored with the same weights, and the 95\% interval of the difference in PR-AUC is the 2.5th to 97.5th percentile of the 1{,}000 differences.
+
+\paragraph{Pre-set checks.} The plan fixed three checks:
+\begin{enumerate}
+  \item the best model beats model (b) in PR-AUC, and the 95\% interval of the paired difference excludes 0;
+  \item the calibration slope of the best model on the test years is between 0.9 and 1.1;
+  \item no single input alone reaches a ROC-AUC above 0.80; an input above this limit is investigated for leakage before any result is reported. The single-input score is the training death rate of the input's category (or of one of 50 quantile bins for a numeric input).
+\end{enumerate}
+
 \subsection{Importance and Timing Leakage}
 \label{sec:leakage}
-% Grouped permutation importance; strict model without precare, illb, ilp (0.030);
-% strict-2 also without gdiab, ghype, wic: 0.0275 (audit #4, 03 section 10).
+
+\paragraph{Permutation importance.} The predictive value of an item $j$ was measured by \emph{grouped permutation importance} on the test years: the values of the item, with all its recodes, were shuffled across births, and the drop in PR-AUC was recorded,
+\begin{equation}
+  I_j = \text{PR-AUC}(\text{model}, X) - \frac{1}{R}\sum_{r=1}^{R} \text{PR-AUC}\bigl(\text{model}, X^{(j,r)}\bigr),
+\end{equation}
+where $X^{(j,r)}$ is the test data with item $j$ shuffled in the $r$-th of $R = 20$ repeats. To save time, the importance was computed on all test deaths and the same 1-in-10 sample of test survivors, with weight 10. Shuffling one item of a correlated pair exaggerates its role, because the model can no longer use the pair consistently. The ten most important items were therefore confirmed by refitting the model without each of them (\emph{drop-group refit}) and measuring the drop in PR-AUC on all test births. Importance measures predictive value, not a causal effect.
+
+\paragraph{Strict models\posthoc.} The importance analysis showed that three items of the main sets also depend on the length of the pregnancy, a form of leakage that the single-input check~3 cannot detect: the month in which prenatal care began (care cannot begin after the birth), and the intervals since the last live birth and since the last pregnancy, which NCHS measures up to the current birth, so that a preterm birth shortens them. Sets~A and~B were therefore refitted without these three items, with the best 2021 settings and the same split. An audit of the analysis found three further items of Set~B whose recording depends partly on the length of the pregnancy: gestational diabetes, which is usually screened for at 24--28 weeks; gestational hypertension, which is defined only after 20 weeks; and WIC participation, for which a longer pregnancy leaves more time to enroll. A second strict model (\emph{strict-2})\posthoc{} also removes these. The strict models are compared with the main models by the paired bootstrap. The plan's models remain the pre-registered results, and the strict models are reported next to them as the more honest estimate of what is known before delivery.
+
 \subsection{Neonatal and Postneonatal Models}
-\todo{Write all subsections. Source: notebooks/03_prediction, notes/03_prediction_explained.md.}
+\label{sec:agesplit}
+
+Neonatal and postneonatal deaths have different causes (Section~\ref{sec:measuring}), so the same inputs may predict them differently. After the main Part~1 results, and before their own results, two further models were fixed in the plan: a model for neonatal death (0--27 days) on all births, and a model for postneonatal death (28--364 days) on the births alive at day~28, with the neonatal deaths removed from both training and test sets. Both use Set~B, the same sampling and weights, and the best 2021 setting of the main model, without new tuning. Each was tested once on 2022--2023, compared by the paired bootstrap with the main model scored on the same outcome, and analyzed with the same permutation importance. The expectation, written before the run, was that plurality and the obstetric history would rank highest for neonatal death, and social items (education, payment, WIC, smoking, age) higher for postneonatal death.
 
 \section{Part 2: Association}
 \label{sec:methods_part2}
@@ -131,7 +198,7 @@ Analyses of the third group are marked with \posthoc{} in the text and tables. T
 \subsection{Pre-Set Checks}
 % Direction, heterogeneity, negative control, collider demonstration, missing data.
 \subsection{Multiple Imputation and Sensitivity Analyses}
-\todo{Write all subsections. Source: notebooks/04_association.}
+\todo{Write all subsections. Source: notebooks/04\_association.}
 
 \section{Extra Analyses (Post-Hoc)}
 \label{sec:methods_extra}
