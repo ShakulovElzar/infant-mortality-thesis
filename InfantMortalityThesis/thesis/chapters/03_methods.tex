@@ -1,7 +1,7 @@
 \chapter{Material and Methods}
 \label{ch:methods}
 
-This chapter describes the data, the way they were turned into analysis tables and checked, the analysis plan, and the methods of the two parts. Items written in capitals in this chapter (for example \texttt{RESTATUS}) are field names of the CDC files; Appendix~B lists every field used, with its codes. An analysis marked with \posthoc{} was added after some results were known (Section~\ref{sec:plan}).
+This chapter describes the data, the way they were turned into analysis tables and checked, the analysis plan, and the methods of the two parts. Items written in capitals in this chapter (for example \texttt{RESTATUS}) are field names of the CDC files; Appendix~\ref{app:b_variables} lists every field used, with its codes. An analysis marked with \posthoc{} was added after some results were known (Section~\ref{sec:plan}).
 
 \section{Data Source and Study Population}
 \label{sec:data}
@@ -94,7 +94,7 @@ The results are given in Section~\ref{sec:res_validation}. In short, all death c
 
 \paragraph{Plan.} The methods of both parts were fixed in a written analysis plan before any association between an exposure and death was computed. Version~1.0 of the plan was committed to the project's Git repository on 23 November 2026, before the Parquet files were built. At that time only file sizes, record counts and the share of missing and positive values of single items were known. The plan states, for each part, the question, the population, the outcomes, the inputs, the split, the models, the metrics, and a set of checks with a pass/fail rule written in advance, together with the result I expected. The causal diagrams of Part~2 were committed with it.
 
-\paragraph{Change log.} Every later change is recorded in a dated change log at the end of the plan, with its reason (Appendix~D). The log has 19 entries after version~1.0. Six of them only record the result of a run; the others fall into three groups:
+\paragraph{Change log.} Every later change is recorded in a dated change log at the end of the plan, with its reason (Appendix~\ref{app:d_change_log}). The log has 19 entries after version~1.0. Six of them only record the result of a run; the others fall into three groups:
 \begin{enumerate}
   \item \emph{Details fixed before the results they affect}, such as the exact codes of the negative-control outcome, the coding of every category of Part~2, and the details of the multiple imputation. These count as part of the plan.
   \item \emph{Additions made after other results were seen, but before their own results}: the two exposures smoking before pregnancy and interval since the last pregnancy, added after the Part~1 results but before any Part~2 result, and the neonatal and postneonatal models of Part~1.
@@ -213,7 +213,7 @@ The certificate gives the interval in months from the end of the last pregnancy 
 \subsection{Confounder Selection with DAGs}
 \label{sec:dags}
 
-For each exposure, the confounders were chosen from a causal diagram (Section~\ref{sec:causal}) written before any result, not from the data. The four exposures measured on all births share one diagram; the interval has its own, which adds the obstetric history. Figure~\ref{fig:dag} shows a simplified version for hypertension, and Appendix~C gives all five diagrams. The diagrams were written in the \texttt{dagitty} syntax~\citep{textor2016}, and a script checked with the back-door criterion that each planned adjustment set is valid, and that adding gestational age makes it invalid.
+For each exposure, the confounders were chosen from a causal diagram (Section~\ref{sec:causal}) written before any result, not from the data. The four exposures measured on all births share one diagram; the interval has its own, which adds the obstetric history. Figure~\ref{fig:dag} shows a simplified version for hypertension, and Appendix~\ref{app:c_dags} gives all five diagrams. The diagrams were written in the \texttt{dagitty} syntax~\citep{textor2016}, and a script checked with the back-door criterion that each planned adjustment set is valid, and that adding gestational age makes it invalid.
 
 \begin{figure}[htbp]
   \centering
@@ -244,7 +244,7 @@ For each exposure, the confounders were chosen from a causal diagram (Section~\r
     \draw[arr, dashed] (U) -- (G);
     \draw[arr, dashed] (U.north) -- (D.south east);
   \end{tikzpicture}
-  \caption[Simplified causal diagram for hypertension]{Simplified causal diagram for pre-pregnancy hypertension. Grey boxes form the adjustment set. Gestational age is a mediator and a collider on the path hypertension $\to$ gestational age $\leftarrow$ U $\to$ death, so adjusting for it would bias the estimate. Some arrows (for example from the confounders to gestational age) and birth weight are omitted; the full diagrams are in Appendix~C.}
+  \caption[Simplified causal diagram for hypertension]{Simplified causal diagram for pre-pregnancy hypertension. Grey boxes form the adjustment set. Gestational age is a mediator and a collider on the path hypertension $\to$ gestational age $\leftarrow$ U $\to$ death, so adjusting for it would bias the estimate. Some arrows (for example from the confounders to gestational age) and birth weight are omitted; the full diagrams are in Appendix~\ref{app:c_dags}.}
   \label{fig:dag}
 \end{figure}
 
@@ -317,7 +317,7 @@ The plan fixed five checks, each with its rule:
 \section{Extra Analyses (Post-Hoc)}
 \label{sec:methods_extra}
 
-All analyses of this section\posthoc{} were added on 25 November 2026, after the main results of both parts were known. Their details, predictions and pass/fail rules were written in the change log before each was run (Appendix~D). They use the same populations, exposure codes and confounder sets as the main analyses.
+All analyses of this section\posthoc{} were added on 25 November 2026, after the main results of both parts were known. Their details, predictions and pass/fail rules were written in the change log before each was run (Appendix~\ref{app:d_change_log}). They use the same populations, exposure codes and confounder sets as the main analyses.
 
 \paragraph{E1 Cause of death.} The underlying cause of death was grouped into preterm birth and low birth weight, maternal and placental complications, congenital anomalies, sudden unexpected infant death (SUID), infections, and other causes. Each exposure's RR was estimated for each cause group, with one model on all cohorts. Three predictions were fixed: the diabetes RR is higher for congenital anomalies than for all other causes together; the hypertension RR is higher for preterm birth and low birth weight; and the smoking RR is higher for SUID. A prediction holds if the ratio of the two RRs is above 1 and its 95\% interval excludes 1; the covariance of the two estimates comes from the stacked sandwich of the two models.
 

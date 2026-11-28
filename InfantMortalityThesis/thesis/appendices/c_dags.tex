@@ -9,7 +9,7 @@ This appendix gives the five causal diagrams of Part~2 (Section~\ref{sec:causal}
 
 \paragraph{One shared diagram.} Hypertension, diabetes, BMI and smoking before pregnancy share one diagram (Figures~\ref{fig:dag_htn}--\ref{fig:dag_smoke}). Only the exposure, and therefore the adjustment set, changes. The interval since the last pregnancy has its own diagram (Figure~\ref{fig:dag_ipi}). It adds the obstetric history and an arrow from the interval to BMI, because weight gained in an earlier pregnancy may remain. For the interval, BMI, hypertension and diabetes are therefore mediators.
 
-\paragraph{Check.} For each diagram, a script in \texttt{notebooks/04\_association.ipynb} tested the planned adjustment set with the back-door criterion (Section~\ref{sec:causal}). All five sets are valid, and all five become invalid when gestational age is added (Appendix~A). Without any adjustment, no exposure passes the criterion. This shows that the adjustment sets follow from the diagrams. It does not show that the diagrams are correct; they still need an outside review.
+\paragraph{Check.} For each diagram, a script in \texttt{notebooks/04\_association.ipynb} tested the planned adjustment set with the back-door criterion (Section~\ref{sec:causal}). All five sets are valid, and all five become invalid when gestational age is added (Appendix~\ref{app:a_checks}). Without any adjustment, no exposure passes the criterion. This shows that the adjustment sets follow from the diagrams. It does not show that the diagrams are correct; they still need an outside review.
 
 \begin{table}[htbp]
   \centering
