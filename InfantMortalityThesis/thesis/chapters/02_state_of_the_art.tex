@@ -1,24 +1,154 @@
 \chapter{State of the Art}
 \label{ch:sota}
 
+This chapter reviews the background on which the two parts of the thesis are built. Section~\ref{sec:measuring} explains how infant mortality is measured in the United States and what the public data can and cannot show. Section~\ref{sec:riskfactors} summarizes the published evidence on the five maternal factors of Part~2. Sections~\ref{sec:prediction}--\ref{sec:stattools} introduce the methods used in the two parts, with the definitions and formulas that Chapter~\ref{ch:methods} applies. Each section ends with the gap that this thesis addresses.
+
 \section{Measuring Infant Mortality}
-% NVSS linked birth--infant death files; birth-cohort vs period files; no geography since 2005.
-\todo{Write.}
+\label{sec:measuring}
+
+\paragraph{Definitions.} An \emph{infant death} is the death of a live-born child before the first birthday. It is divided by age at death into \emph{neonatal} deaths (0--27 days) and \emph{postneonatal} deaths (28--364 days). The two groups have different causes: neonatal deaths are dominated by preterm birth, congenital anomalies and complications of pregnancy and delivery, while postneonatal deaths include a large share of sudden unexpected infant deaths, infections and injuries. The \emph{infant mortality rate} (IMR) is
+\begin{equation}
+  \mathrm{IMR} = \frac{D}{B} \times 1000,
+  \label{eq:imr}
+\end{equation}
+where $D$ is the number of infant deaths and $B$ the number of live births in the same population.
+
+\paragraph{Period and birth-cohort files.} The National Center for Health Statistics (NCHS) links the death certificate of each infant who dies before age one to the birth certificate of the same infant~\citep{nchs_linked}. Two versions of the linked data exist~\citep{nchs_ug2023}. The \emph{period} file contains the infant deaths that \emph{occur} in one calendar year, linked to their births, which may have occurred in that year or in the previous one; its denominator is the births of the year. The \emph{birth-cohort} file contains all births of one calendar year and every infant death among them, whether the death occurs in the same year or in the next. In the cohort file, therefore, the numerator $D$ in Equation~\eqref{eq:imr} is a true subset of the denominator $B$, and each birth has a complete one-year follow-up. NCHS notes that the differences between the two files are negligible for most purposes, but that cohort files are preferred for multivariate and other detailed analyses, because they follow the same births for a full year~\citep{nchs_ug2023}. In the 2023 cohort file, 98.7\% of the infant deaths that occurred in the 50 states and the District of Columbia were linked to a birth certificate~\citep{nchs_ug2023}. The period file adds weights to correct for unlinked deaths; these weights are not meant for the cohort file.
+
+\paragraph{What the public files contain.} Each birth record holds about 250 items from the birth certificate: the demographic characteristics of the mother and the father, the mother's obstetric history (earlier live births, earlier pregnancy losses, intervals since the last birth and the last pregnancy), her health before and during pregnancy (body mass index before pregnancy, diabetes and hypertension before and during pregnancy, cigarettes smoked in the three months before pregnancy and in each trimester), prenatal care, the source of payment for the delivery, and the characteristics of labor, delivery and the newborn. The death record adds the age at death and the underlying cause of death, coded with the International Classification of Diseases, 10th revision. From 2005 onward the public files contain no geographic detail, such as the state of birth~\citep{nchs_ug2023}.
+
+\paragraph{Data quality.} Birth-certificate items are completed by hospital staff, partly from the medical record and partly from the mother's own report. Validation studies that compare the certificate with the hospital record found high agreement for some items, such as the number of earlier cesarean deliveries and birth weight, but low agreement for others, such as the total number of prenatal visits and an earlier preterm birth~\citep{martin2013,gregory2019}. Quality also varied widely between hospitals~\citep{martin2013}. Health and medical items are more often under-reported than over-reported~\citep{martin2013}: in one of the two states studied, the certificate recorded pre-pregnancy hypertension for only 13 of the 33 mothers whose hospital record showed it (sensitivity 39\%). This matters for Part~2, because missed cases that occur equally among infants who die and infants who survive bias an association toward the null.
+
+\paragraph{Gap.} National reports describe the rate of infant death by single maternal characteristics, for example by body mass index before pregnancy~\citep{ely2020}, but they are descriptive and use the period files. This thesis uses eight consecutive birth-cohort files (2016--2023), checks them against the published NCHS counts, and uses them for both prediction and adjusted association.
 
 \section{Maternal Risk Factors for Infant Death}
-% Hypertension, diabetes, BMI, smoking before pregnancy, interpregnancy interval.
-\todo{Write.}
+\label{sec:riskfactors}
+
+The five factors studied in Part~2 have three things in common: they exist before the pregnancy starts, they can be changed or treated, and they are recorded on every U.S. birth certificate. Table~\ref{tab:literature} summarizes one or two key published estimates for each factor.
+
+\paragraph{Pre-pregnancy hypertension.} Chronic hypertension raises the risk of pre-eclampsia, placental problems and indicated preterm delivery. In a meta-analysis of 55 studies with 795{,}221 pregnancies, women with chronic hypertension had a pooled incidence of preterm delivery of 28.1\% and of perinatal death of 4.0\%; compared with the general U.S. population, the relative risk was 2.7 for preterm delivery and 4.2 for perinatal death~\citep{bramham2014}. These pooled studies were mostly clinical cohorts, and the comparison with the general population was not adjusted for other maternal characteristics. Infant death over the full first year was not a pooled outcome.
+
+\paragraph{Pre-pregnancy diabetes.} Raised blood glucose in early pregnancy, when the organs of the embryo form, is linked to congenital anomalies. In a meta-analysis of 47 cohort studies, pregnancies with type~2 diabetes had higher odds of congenital anomalies (odds ratio 1.76) and of perinatal mortality (odds ratio 4.18) than pregnancies without diabetes~\citep{clement2025}. The U.S. birth certificate records pre-pregnancy diabetes without its type, so the U.S. estimate is a mixture of type~1 and type~2 diabetes.
+
+\paragraph{Pre-pregnancy body mass index.} In a meta-analysis of cohort studies, the risk of infant death rose by 18\% for each 5-unit increase in the mother's body mass index (BMI), and the risk was already higher at a BMI of 25 than at 20~\citep{aune2014}. In the U.S. period files for 2017--2018, the infant mortality rate was 4.57 per 1{,}000 for mothers of normal weight and 7.07 for mothers with obesity; it was also higher for mothers who were underweight~\citep{ely2020}. These U.S. rates are not adjusted for other characteristics. Obesity can also act through diabetes and hypertension, which are therefore mediators and not confounders of the BMI association.
+
+\paragraph{Smoking before pregnancy.} Maternal smoking is an established risk factor for sudden unexpected infant death (SUID). In the U.S. cohort files 2007--2011 (20.7 million births), any smoking during pregnancy more than doubled the odds of SUID (adjusted odds ratio 2.44), and mothers who reduced or stopped smoking had lower odds than mothers who continued~\citep{anderson2019}. Most studies measure smoking \emph{during} pregnancy. Smoking in the three months before pregnancy is earlier in time, so it is a cleaner exposure for a causal question, but it is studied less often, and mostly for SUID rather than for all infant deaths.
+
+\paragraph{Interval since the last pregnancy.} Compared with an interpregnancy interval of 18--23 months, an interval shorter than 6 months was associated with higher odds of preterm birth (1.40), low birth weight (1.61) and small size for gestational age (1.26) in a meta-analysis of 67 studies; intervals longer than 59 months were also associated with higher risk~\citep{condeagudelo2006}. In a large Canadian cohort, a 6-month interval, compared with an 18-month interval, raised the risk of a composite fetal and infant outcome by 42\% for mothers aged 20--34 years~\citep{schummers2018}. Whether these associations are causal is debated, because mothers with short intervals differ from other mothers in age, income and pregnancy planning. The U.S. certificate also measures the interval up to the \emph{current birth}, so the length of the current pregnancy must be removed before the interval can be used (Section~\ref{sec:methods_part2}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Published estimates for the five maternal factors of Part~2. RR: relative risk; OR: odds ratio; IPI: interpregnancy interval.}
+  \label{tab:literature}
+  \begin{tabular}{@{}p{2.3cm}p{2.6cm}p{4.6cm}p{4.6cm}@{}}
+    \toprule
+    Factor & Study & Data and design & Estimate \\
+    \midrule
+    Hypertension & Bramham 2014~\citep{bramham2014} & Meta-analysis, 55 studies, 795{,}221 pregnancies & Perinatal death RR 4.2 (2.7--6.5) vs U.S. population \\
+    Diabetes & Clement 2025~\citep{clement2025} & Meta-analysis, 47 cohort studies, type~2 diabetes & Perinatal mortality OR 4.18 (2.91--6.01); congenital anomalies OR 1.76 (1.11--2.79) \\
+    BMI & Aune 2014~\citep{aune2014} & Meta-analysis of cohort studies (4 for infant death) & Infant death RR 1.18 (1.09--1.28) per 5 BMI units \\
+     & Ely 2020~\citep{ely2020} & U.S. period files 2017--2018, descriptive & IMR 7.07 (obesity) vs 4.57 (normal weight) per 1{,}000 \\
+    Smoking & Anderson 2019~\citep{anderson2019} & U.S. cohort files 2007--2011, 20.7 million births & SUID adjusted OR 2.44 (2.31--2.57), any smoking during pregnancy \\
+    Interval & Conde-Agudelo 2006~\citep{condeagudelo2006} & Meta-analysis, 67 studies & IPI $<$6 vs 18--23 months: preterm birth OR 1.40 (1.24--1.58) \\
+     & Schummers 2018~\citep{schummers2018} & British Columbia cohort, 148{,}544 pregnancies & IPI 6 vs 18 months, age 20--34: fetal/infant composite RR 1.42 (1.36--1.47) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Gap.} Table~\ref{tab:literature} shows three gaps. First, most estimates refer to perinatal death, preterm birth or SUID, not to death at any time in the first year. Second, the pooled estimates mix countries, periods and adjustment sets, so they cannot be compared directly. Third, for the U.S., recent national estimates are either descriptive~\citep{ely2020} or limited to one cause of death~\citep{anderson2019}. Part~2 estimates all five factors on the same population, with the same outcome and with confounder sets chosen in the same explicit way.
 
 \section{Prediction of Rare Outcomes}
-% PR-AUC vs ROC-AUC under a 0.55% base rate \citep{saito2015}; calibration; time shift; decision curves \citep{vickers2006}.
-\todo{Write.}
+\label{sec:prediction}
+
+\paragraph{Measures of discrimination.} A prediction model gives each birth a predicted risk $\hat p$. For a threshold $t$, births with $\hat p \ge t$ are flagged. With TP, FP and FN the true positives, false positives and false negatives,
+\begin{equation}
+  \text{precision} = \frac{TP}{TP + FP}, \qquad
+  \text{recall} = \frac{TP}{TP + FN}.
+\end{equation}
+The ROC curve plots recall against the false-positive rate $FP/(FP+TN)$ over all thresholds, and the ROC-AUC is the area under it. The ROC-AUC does not depend on the base rate, and when the outcome is rare it can be high even if most flagged births are false alarms. The precision--recall (PR) curve plots precision against recall. Its area, estimated by the average precision
+\begin{equation}
+  \text{PR-AUC} = \sum_k (R_k - R_{k-1})\, P_k ,
+\end{equation}
+where $P_k$ and $R_k$ are the precision and recall at the $k$-th threshold, depends directly on the base rate: a model without information has a PR-AUC equal to the share of positives. A curve that dominates in ROC space also dominates in PR space~\citep{davis2006}, but the PR curve shows much more clearly how a model performs on the rare class~\citep{saito2015}. With a base rate of about 0.55\%, PR-AUC is therefore the main measure of Part~1, and it is always reported together with the base rate.
+
+\paragraph{Calibration.} A model is calibrated if, among births with a predicted risk of 1\%, about 1\% die. Calibration is summarized by the intercept $a$ and the slope $b$ of the logistic recalibration model
+\begin{equation}
+  \operatorname{logit} P(Y = 1 \mid \hat p) = a + b \, \operatorname{logit} \hat p ;
+\end{equation}
+a perfect model has $a = 0$ and $b = 1$, and a slope below 1 means that the predictions are too extreme~\citep{vancalster2019}. The Brier score, the mean squared difference $\frac1n \sum_i (y_i - \hat p_i)^2$, combines discrimination and calibration. Van Calster et al.\ call calibration ``the Achilles heel'' of prediction models, because a model with good discrimination can still give risks that are too high or too low to guide decisions~\citep{vancalster2019}.
+
+\paragraph{Time and leakage.} A model is used on future patients, whose characteristics can differ from those of the training data; this \emph{dataset shift} can reduce performance silently~\citep{finlayson2021}. A split by time, with training on earlier years and testing on later ones, measures this effect directly, while a random split hides it. The TRIPOD statement asks prediction studies to report how the data were split and validated~\citep{collins2015}. A second threat is \emph{leakage}: an input that contains information that would not be available at the time of prediction makes the model look better than it can be in use~\citep{kaufman2012}. For infant death, any item recorded at delivery or that depends on the length of the pregnancy leaks information about preterm birth.
+
+\paragraph{Models.} Logistic regression models the log-odds of the outcome as a linear function of the inputs and remains the reference model in clinical prediction. Gradient boosting~\citep{friedman2001} builds an additive model of $M$ small regression trees $h_m$,
+\begin{equation}
+  F_M(x) = F_0(x) + \sum_{m=1}^{M} \eta \, h_m(x),
+\end{equation}
+where each tree is fitted to the gradient of the loss of the current model and $\eta$ is the learning rate. Boosting captures interactions and non-linear effects without manual specification, and it is usually the strongest method on tabular data. The contribution of an input can be measured by \emph{permutation importance}: the loss of performance when the values of that input are randomly shuffled~\citep{breiman2001}. Importance measures predictive value, not causal effect.
+
+\paragraph{Clinical usefulness.} A good PR-AUC does not say whether acting on a model would do more good than harm. Decision-curve analysis~\citep{vickers2006} answers this with the \emph{net benefit} at a threshold probability $p_t$,
+\begin{equation}
+  \mathrm{NB}(p_t) = \frac{TP}{n} - \frac{FP}{n} \cdot \frac{p_t}{1 - p_t},
+\end{equation}
+where the weight $p_t/(1-p_t)$ expresses how many false alarms one is willing to accept for one true case. A model is useful at $p_t$ if its net benefit is higher than that of flagging every birth and that of flagging none.
+
+\paragraph{Earlier studies.} Several studies have predicted early death from birth records with machine learning. In São Paulo, Brazil, a gradient-boosting model trained on the birth records of 2012--2016 and tested on 2017 predicted neonatal death with a ROC-AUC of 0.97~\citep{batista2021}. That model used all items of the birth record, including birth weight, gestational age and the Apgar score, which already describe the length of the pregnancy and the condition of the newborn. On U.S. CDC birth data for 2013--2016 (almost 16 million records), models that used only maternal demographic, pregnancy-history and infection items reached a ROC-AUC of only 0.63--0.76 for stillbirth and preterm birth on an external test set from New York City~\citep{koivu2020}. This contrast is expected: information known at birth predicts death well, information known before delivery much less.
+
+\paragraph{Gap.} Published models report mostly ROC-AUC, which looks high for rare outcomes, and seldom report calibration, a time split and the effect of leakage together. Part~1 restricts the inputs to items known before delivery, tests on later cohorts, reports PR-AUC, calibration and net benefit, and measures how much performance is lost when the items that depend on the length of the pregnancy are removed.
 
 \section{Causal Inference from Observational Data}
-% DAGs and the back-door criterion \citep{pearl2009}; collider bias and the birth-weight paradox \citep{hernandezdiaz2006};
-% negative controls \citep{lipsitch2010}.
-\todo{Write.}
+\label{sec:causal}
+
+\paragraph{Causal diagrams.} A directed acyclic graph (DAG) represents the assumed causal relations among the exposure, the outcome and the other variables~\citep{greenland1999,pearl2009}. Each arrow is a direct causal effect, and each missing arrow is an assumption. A set of variables $Z$ is sufficient to estimate the effect of an exposure $X$ on an outcome $Y$ if it satisfies the \emph{back-door criterion}~\citep{pearl2009}: (i) no variable in $Z$ is a descendant of $X$, and (ii) $Z$ blocks every path between $X$ and $Y$ that starts with an arrow into $X$. Under this criterion and the assumptions of the DAG,
+\begin{equation}
+  P\bigl(Y = 1 \mid \mathrm{do}(X = x)\bigr) = \sum_z P(Y = 1 \mid X = x, Z = z)\, P(Z = z).
+  \label{eq:backdoor}
+\end{equation}
+Software such as \texttt{dagitty} finds the valid adjustment sets for a given DAG~\citep{textor2016}. The DAG makes the choice of confounders explicit and open to criticism, instead of leaving it to habit or to automatic variable selection.
+
+\paragraph{Colliders and the birth-weight paradox.} A \emph{collider} is a variable that is caused by two other variables on a path. Conditioning on a collider opens a non-causal path between its causes and creates bias~\citep{hernan2004}. Gestational age and birth weight are such variables: maternal smoking or hypertension lowers them, and unmeasured factors such as congenital anomalies or infections lower them as well and also cause death. Among low-birth-weight infants, the infants of smokers have \emph{lower} mortality than the infants of non-smokers, although smoking raises mortality overall. This \emph{birth-weight paradox} is explained by collider bias: a low birth weight among the infants of smokers is more often due to smoking, and less often due to the more dangerous unmeasured causes~\citep{hernandezdiaz2006,hernandezdiaz2008}. For this reason Part~2 never adjusts for gestational age or birth weight.
+
+\paragraph{Negative controls.} Confounders that are not recorded cannot be adjusted for, but their presence can be tested. A \emph{negative-control outcome} is an outcome that shares the confounders of the main analysis but cannot plausibly be caused by the exposure~\citep{lipsitch2010}. If the exposure is associated with the negative-control outcome after adjustment, the main association is likely to contain residual confounding as well. Part~2 uses deaths from accidents, such as transport accidents, falls or drowning, which depend on living conditions but not on the mother's blood pressure or blood glucose before pregnancy.
+
+\paragraph{Mediation.} When an exposure acts in part through an intermediate variable $M$, such as gestational age, its total effect can be split into a \emph{natural indirect effect} through $M$ and a \emph{natural direct effect} that does not pass through $M$~\citep{vanderweele2016}. With $Y(x, M(x'))$ the outcome under exposure $x$ and the mediator value it would take under $x'$, on the risk-difference scale
+\begin{align}
+  \mathrm{NDE} &= E\bigl[Y(1, M(0))\bigr] - E\bigl[Y(0, M(0))\bigr], \\
+  \mathrm{NIE} &= E\bigl[Y(1, M(1))\bigr] - E\bigl[Y(1, M(0))\bigr],
+\end{align}
+and the proportion mediated is $\mathrm{NIE}/(\mathrm{NDE} + \mathrm{NIE})$. These effects are identified only if, in addition to the usual assumptions, there is no unmeasured confounding of the mediator and the outcome~\citep{vanderweele2016}. For gestational age this assumption is doubtful for the same reason that makes it a collider, so the mediation results of this thesis are treated as upper bounds (Section~\ref{sec:methods_extra}).
+
+\paragraph{Gap.} Many studies of maternal factors and infant death adjust for gestational age or birth weight, or choose confounders without a stated causal model. Part~2 selects confounders from explicit DAGs, shows the effect of collider adjustment on the same data, and tests residual confounding with a negative-control outcome.
 
 \section{Statistical Tools}
-% Modified Poisson \citep{zou2004}; random-effects pooling \citep{dersimonian1986}; E-value \citep{vanderweele2017};
-% multiple imputation \citep{rubin1987}.
-\todo{Write.}
+\label{sec:stattools}
+
+\paragraph{Modified Poisson regression.} For a binary outcome, the risk ratio (RR) is easier to interpret than the odds ratio, and the two differ when the outcome is common in some groups. A log-binomial model estimates the RR directly but often fails to converge. Zou~\citep{zou2004} proposed instead a Poisson model with a log link,
+\begin{equation}
+  \log P(Y = 1 \mid X) = \beta_0 + \beta^{\top} X ,
+\end{equation}
+fitted to the binary outcome, so that $\exp(\beta_j)$ is an adjusted RR. Because the Poisson variance is wrong for binary data, the standard errors come from the robust \emph{sandwich} estimator $\widehat V = A^{-1} B A^{-1}$, with $A$ the information matrix and $B$ the sum of the outer products of the individual score vectors~\citep{zou2004}. The absolute effect, the risk difference, can be obtained from the same model by \emph{g-computation}: the model predicts the risk of each birth with the exposure set to 1 and to 0, and the two averages are compared, as in Equation~\eqref{eq:backdoor}~\citep{snowden2011}.
+
+\paragraph{Pooling across cohorts.} When the same model is fitted in $K$ cohorts, the estimates $\hat\theta_k$ (here log RRs) with variances $v_k$ are combined by inverse-variance weighting,
+\begin{equation}
+  \hat\theta = \frac{\sum_k w_k \hat\theta_k}{\sum_k w_k}, \qquad w_k = \frac{1}{v_k}, \qquad
+  \operatorname{SE}(\hat\theta) = \Bigl(\sum_k w_k\Bigr)^{-1/2}.
+\end{equation}
+Heterogeneity between cohorts is measured by Cochran's $Q = \sum_k w_k(\hat\theta_k - \hat\theta)^2$ and by $I^2 = \max\{0, (Q - (K-1))/Q\}$, the share of the variation that is due to true differences rather than chance~\citep{higgins2002}. If the cohorts differ, the random-effects model of DerSimonian and Laird~\citep{dersimonian1986} adds a between-cohort variance $\tau^2$ to each $v_k$.
+
+\paragraph{Sensitivity to unmeasured confounding.} The E-value~\citep{vanderweele2017} is the minimum strength of association, on the RR scale, that an unmeasured confounder would need to have with both the exposure and the outcome to fully explain away an observed RR:
+\begin{equation}
+  E = \mathrm{RR} + \sqrt{\mathrm{RR}\,(\mathrm{RR} - 1)} \qquad (\mathrm{RR} > 1).
+\end{equation}
+A large E-value means that only a strong confounder could explain the result. The same formula applied to the confidence limit closest to 1 gives the strength needed to move the interval to include 1.
+
+\paragraph{Missing data.} If the probability that a value is missing depends on the outcome, a complete-case analysis can be biased. Multiple imputation~\citep{rubin1987} fills in each missing value $m$ times with draws from a model of the missing item given the other variables, analyzes each completed data set, and combines the $m$ estimates $\hat\theta_j$ with variances $W_j$ by \emph{Rubin's rules}:
+\begin{equation}
+  \bar\theta = \frac1m \sum_{j=1}^m \hat\theta_j, \qquad
+  T = \bar W + \Bigl(1 + \frac1m\Bigr) B, \qquad
+  B = \frac{1}{m-1} \sum_{j=1}^m (\hat\theta_j - \bar\theta)^2 ,
+\end{equation}
+where $\bar W$ is the mean within-imputation variance and $B$ the between-imputation variance. With several incomplete items, \emph{multiple imputation by chained equations} (MICE) imputes each item in turn from a model that uses all the others, and repeats the cycle until the imputations are stable~\citep{white2011,vanbuuren2011}. The imputation model must include the outcome, or the imputed values weaken the association~\citep{white2011}.
+
+\paragraph{Misclassification.} An exposure recorded with sensitivity $Se$ and specificity $Sp$ can be corrected if these values are known: among $N$ records with $a$ recorded as exposed, the expected true number exposed is $A = (a - N(1 - Sp))/(Se + Sp - 1)$. \emph{Probabilistic bias analysis} draws $Se$ and $Sp$ many times from prior distributions, corrects the data with each draw, and summarizes the corrected estimates as a simulation interval that includes the uncertainty about the bias~\citep{fox2005}.
+
+\paragraph{Gap.} Each of these tools is standard on its own, but they are seldom combined in one analysis of national birth data. Part~2 combines them: per-cohort modified Poisson models, pooling with a heterogeneity check, E-values, multiple imputation, and a bias analysis of exposure recording.
