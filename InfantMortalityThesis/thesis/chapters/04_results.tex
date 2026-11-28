@@ -147,60 +147,14 @@ This chapter gives the results in the order of the methods. Each section first s
   \label{fig:importance}
 \end{figure}
 
-\paragraph{Drop-group refits.} Table~\ref{tab:importance} compares the permutation drop of the ten most important items with the drop after a refit without the item. Plurality and the month in which care began remain important after the refit (drops of 0.0032 and 0.0036). The items of the obstetric history lose most of their importance: the model refitted without earlier births now dead loses only 0.0006, and without earlier births now living it loses nothing. These items describe the same history, and when one of them is removed, the others take its place.
-
-\begin{table}[htbp]
-  \centering
-  \small
-  \caption[Importance by permutation and by refit]{Drop in test PR-AUC when an item is shuffled (permutation) and when the model is refitted without it (refit), ten most important items of the best Set~B model (full PR-AUC 0.0380).}
-  \label{tab:importance}
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    Item & Permutation drop & Refit drop \\
-    \midrule
-    Plurality & 0.0193 & 0.0032 \\
-    Earlier births now dead & 0.0100 & 0.0006 \\
-    Interval since last live birth & 0.0085 & 0.0010 \\
-    Month prenatal care began & 0.0066 & 0.0036 \\
-    Interval since last pregnancy & 0.0060 & 0.0017 \\
-    Earlier births now living & 0.0055 & $-$0.0001 \\
-    Father's age & 0.0027 & 0.0007 \\
-    Mother's education & 0.0027 & 0.0008 \\
-    WIC participation & 0.0026 & 0.0008 \\
-    Gestational hypertension & 0.0017 & 0.0009 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\paragraph{Drop-group refits.} Table~\ref{tab:importance} (Appendix~\ref{app:g_tables}) compares the permutation drop of the ten most important items with the drop after a refit without the item. Plurality and the month in which care began remain important after the refit (drops of 0.0032 and 0.0036). The items of the obstetric history lose most of their importance: the model refitted without earlier births now dead loses only 0.0006, and without earlier births now living it loses nothing. These items describe the same history, and when one of them is removed, the others take its place.
 
 \paragraph{Interpretation.} Three conclusions follow. First, the importance analysis revealed the timing leakage that check~3 missed. Prenatal care cannot begin after the birth, and the two intervals are measured up to the current birth, so all three carry some information about a preterm delivery. The strict models of Section~\ref{sec:res_models} quantify this: about a fifth of the PR-AUC came from these items. Second, importance for prediction is not the same as the size of an effect. Hypertension and diabetes before pregnancy raise the risk of death by half or more (Section~\ref{sec:res_rr}), but only 2.4\% and 1.0\% of the mothers have them, so they help little to rank all births; plurality, in contrast, is both strong and common enough. Third, some important items are probably markers rather than causes. Father's age, for example, is missing when the father is not named on the certificate, which is more common among unmarried and younger mothers; this explanation was not tested here. Importance describes what the model uses, not why infants die.
 
 \section{Early versus Late Deaths, Subgroups and Fairness}
 \label{sec:res_agesplit}
 
-\paragraph{Neonatal and postneonatal models.} Table~\ref{tab:agesplit} gives the two models fixed in the plan after the main results. Neonatal death is predicted much better than postneonatal death: the PR-AUC is 0.043 (0.041--0.045), 12.1 times the base rate, against 0.0067 (0.0065--0.0071), 3.4 times the base rate. Both own models beat the main model scored on the same outcome, by 0.0015 (0.0009--0.0019) and 0.0017 (0.0015--0.0020). The neonatal model is well calibrated in the mean (O/E 0.97). The postneonatal model has a calibration slope of 1.00 but under-predicts the number of deaths by 13\% (O/E 1.13), and this was not expected or explained.
-
-\begin{table}[htbp]
-  \centering
-  \small
-  \caption[Neonatal and postneonatal models]{Neonatal (0--27 days) and postneonatal (28--364 days) models, test births 2022--2023. ``Main model'' is the best Set~B model for any infant death, scored on the same outcome; the difference is paired.}
-  \label{tab:agesplit}
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    & Neonatal & Postneonatal \\
-    \midrule
-    Births at risk & 7{,}263{,}775 & 7{,}237{,}935 \\
-    Deaths & 25{,}840 & 14{,}171 \\
-    Base rate & 0.0036 & 0.0020 \\
-    PR-AUC, own model & 0.0429 (0.0407--0.0452) & 0.0067 (0.0065--0.0071) \\
-    \quad $\times$ base rate & 12.1 & 3.4 \\
-    PR-AUC, main model & 0.0415 & 0.0051 \\
-    Difference, own -- main & 0.0015 (0.0009--0.0019) & 0.0017 (0.0015--0.0020) \\
-    ROC-AUC, own model & 0.756 & 0.746 \\
-    Calibration slope & 0.93 (0.92--0.94) & 1.00 (0.99--1.02) \\
-    O/E & 0.97 & 1.13 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\paragraph{Neonatal and postneonatal models.} Table~\ref{tab:agesplit} (Appendix~\ref{app:g_tables}) gives the two models fixed in the plan after the main results. Neonatal death is predicted much better than postneonatal death: the PR-AUC is 0.043 (0.041--0.045), 12.1 times the base rate, against 0.0067 (0.0065--0.0071), 3.4 times the base rate. Both own models beat the main model scored on the same outcome, by 0.0015 (0.0009--0.0019) and 0.0017 (0.0015--0.0020). The neonatal model is well calibrated in the mean (O/E 0.97). The postneonatal model has a calibration slope of 1.00 but under-predicts the number of deaths by 13\% (O/E 1.13), and this was not expected or explained.
 
 \paragraph{Importance by age at death.} The expectation written before the run was half met (Figure~\ref{fig:agesplit_importance}). For neonatal death, plurality and the obstetric history rank highest, as expected: shuffling plurality removes 60\% of the PR-AUC, and earlier births now dead 34\%. For postneonatal death, no single item dominates. The interval since the last live birth (11\%) and the month in which care began (9\%) rank first, and the mother's and father's race, the mother's age and nativity, and the father's education rank higher than in the neonatal model. However, payment, WIC participation and smoking, which the plan expected to matter, have almost no importance for postneonatal death.
 
@@ -440,26 +394,7 @@ The three extra analyses of this section\posthoc{} ask whether the Part~2 associ
   \end{tabular}
 \end{table}
 
-\paragraph{Stillbirths (E3).} Table~\ref{tab:stillbirth} compares the RR among live births with the RR for fetal death and for the composite of fetal or infant death. The exposures are linked even more strongly to fetal death than to infant death: the fetal-death RR is 3.24 for diabetes, 2.01 for hypertension and 1.67 for a BMI of 40 or more. When fetal deaths are included, the diabetes RR rises from 1.85 to 2.48, by 35\%, which exceeds the limit of 20\%: the live-birth result for diabetes is biased by selection. Hypertension rises by 16\% (1.50 to 1.74) and the BMI classes change by at most 5\%, within the limit. Smoking falls from 1.72 to 1.60, because its fetal-death RR (1.47) is lower than its infant-death RR. The interval could not be tested, because the fetal death file does not record it.
-
-\begin{table}[htbp]
-  \centering
-  \small
-  \caption[Stillbirth composite]{Live-birth selection\posthoc: RR among live births, for fetal death ($\geq$20 weeks), and for fetal or infant death, resident singletons 2016--2023 (same confounders without payment). Ratio: composite RR / live-birth RR; biased if outside 0.80--1.25.}
-  \label{tab:stillbirth}
-  \begin{tabular}{@{}lcccc@{}}
-    \toprule
-    Exposure class & Live births & Fetal death & Fetal or infant death & Ratio \\
-    \midrule
-    Hypertension & 1.50 & 2.01 (1.93--2.09) & 1.74 (1.67--1.81) & 1.16 \\
-    Diabetes & 1.85 & 3.24 (3.09--3.38) & 2.48 (2.37--2.60) & 1.35 \\
-    BMI 30.0--34.9 & 1.22 & 1.33 (1.30--1.37) & 1.27 (1.25--1.28) & 1.04 \\
-    BMI 35.0--39.9 & 1.35 & 1.47 (1.42--1.53) & 1.41 (1.39--1.43) & 1.04 \\
-    BMI $\geq$40 & 1.53 & 1.67 (1.62--1.73) & 1.59 (1.57--1.62) & 1.04 \\
-    Smoking, any & 1.72 & 1.47 (1.39--1.54) & 1.60 (1.54--1.66) & 0.93 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\paragraph{Stillbirths (E3).} Table~\ref{tab:stillbirth} (Appendix~\ref{app:g_tables}) compares the RR among live births with the RR for fetal death and for the composite of fetal or infant death. The exposures are linked even more strongly to fetal death than to infant death: the fetal-death RR is 3.24 for diabetes, 2.01 for hypertension and 1.67 for a BMI of 40 or more. When fetal deaths are included, the diabetes RR rises from 1.85 to 2.48, by 35\%, which exceeds the limit of 20\%: the live-birth result for diabetes is biased by selection. Hypertension rises by 16\% (1.50 to 1.74) and the BMI classes change by at most 5\%, within the limit. Smoking falls from 1.72 to 1.60, because its fetal-death RR (1.47) is lower than its infant-death RR. The interval could not be tested, because the fetal death file does not record it.
 
 \paragraph{Interpretation.} The cause-specific results support a real effect for diabetes and smoking. Social confounding would raise all causes of death in a similar way. It would not produce a diabetes RR of 2.6 for congenital anomalies with a much lower RR for other causes, or a smoking RR of 2.5 for SUID with no excess for anomalies. These are the routes that the biology predicts: high blood glucose when the organs form, and smoke exposure after birth. The failed prediction for hypertension is probably a problem of the cause codes rather than of the biology. The group ``preterm birth and low birth weight'' contains only the deaths coded to short gestation itself; preterm infants who die of a complication, such as an infection or a respiratory problem, are coded to that complication. The mediation analysis below shows that the hypertension effect does run through earlier delivery. The certificate misses many cases, and the bias analysis shows that this error makes the Part~2 RRs too low rather than too high. The RRs are therefore probably conservative; only a much better recording among the deaths would make them too high. The stillbirth analysis shows a second reason why the live-birth RRs under-state the harm: for diabetes in particular, many affected pregnancies end before a live birth, and preconception care for diabetes would prevent stillbirths as well as infant deaths.
 
