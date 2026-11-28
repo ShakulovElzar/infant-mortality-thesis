@@ -1,23 +1,108 @@
 \chapter{Material and Methods}
 \label{ch:methods}
 
+This chapter describes the data, the way they were turned into analysis tables and checked, the analysis plan, and the methods of the two parts. Items written in capitals in this chapter (for example \texttt{RESTATUS}) are field names of the CDC files; Appendix~B lists every field used, with its codes. An analysis marked with \posthoc{} was added after some results were known (Section~\ref{sec:plan}).
+
 \section{Data Source and Study Population}
-% 8 birth cohorts 2016--2023; join on CO_SEQNUM + CO_YOD; RESTATUS < 4; 29,882,341 births, 166,367 deaths.
-% Source: AGENTS.md, notebooks/00_data_build.
-\todo{Write.}
+\label{sec:data}
+
+\paragraph{Files.} The data are the public-use \emph{birth-cohort} linked birth/infant death files of NCHS for the birth cohorts 2016--2023~\citep{nchs_linked}, the most recent eight cohorts available in November 2026. Each cohort is distributed as one ZIP archive that holds three fixed-width text files: the \emph{denominator} file with one record for every birth of the cohort year $Y$, and two \emph{numerator} files with the infant deaths of the cohort that occurred in year $Y$ and in year $Y+1$~\citep{nchs_ug2023}. The eight archives have a total size of 3.5~GB and unpack to 80.9~GB of text. They were downloaded from the CDC server, their sizes were compared with the sizes listed on the server, and their SHA-256 hashes were recorded.
+
+\paragraph{Linkage.} Each numerator record carries the sequence number of the birth record it belongs to and the year of death. A death was joined to its birth on these two items. In all eight cohorts every death record found its birth record (0 unmatched deaths). The outcome of Part~1 and Part~2 is \emph{death before age one}: a linked death with an age at death of 0--364 days. Neonatal (0--27 days) and postneonatal (28--364 days) deaths are secondary outcomes.
+
+\paragraph{Population.} The study population is all live births to mothers who live in the United States (residence status \texttt{RESTATUS} 1--3), as in the NCHS tables. This excludes 68{,}505 births and 246 infant deaths to foreign residents. The final population has 29{,}882{,}341 births and 166{,}367 infant deaths (5.57 per 1{,}000). The weight variable of the linked files was not used, because NCHS designed it for the period files~\citep{nchs_ug2023}. Part~1 uses all resident births. Part~2 uses resident singleton births, because twins and higher-order births have much higher mortality for reasons unrelated to the five exposures; this leaves 28{,}900{,}920 births and 144{,}501 deaths. Each exposure of Part~2 has its own complete-case population (Figure~\ref{fig:population}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=7mm and 6mm,
+      box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=5.6cm, inner sep=4pt},
+      side/.style={draw, dashed, rounded corners=2pt, align=left, font=\footnotesize, text width=4.6cm, inner sep=4pt},
+      arr/.style={-{Stealth[length=2.2mm]}, thick}]
+    \node[box] (all) {All records in the 8 cohort files\\29{,}950{,}846 births, 166{,}613 deaths};
+    \node[box, below=of all] (res) {U.S.-resident births (Part~1)\\29{,}882{,}341 births, 166{,}367 deaths};
+    \node[side, right=of res] (exres) {Excluded: foreign residents\\68{,}505 births, 246 deaths};
+    \node[box, below=of res] (sing) {Resident singleton births (Part~2)\\28{,}900{,}920 births, 144{,}501 deaths};
+    \node[side, right=of sing] (exsing) {Excluded: plural births\\981{,}421 births, 21{,}866 deaths};
+    \node[box, below=of sing, text width=8.6cm, align=left] (cc) {Complete cases per exposure (births / deaths):\\
+      \quad hypertension, diabetes: 27{,}270{,}612 / 127{,}018\\
+      \quad BMI class: 27{,}290{,}810 / 127{,}293\\
+      \quad smoking before pregnancy: 27{,}846{,}853 / 133{,}587\\
+      \quad interval since last pregnancy\textsuperscript{a}: 15{,}893{,}387 / 72{,}548};
+    \draw[arr] (all) -- (res);
+    \draw[arr] (res) -- (sing);
+    \draw[arr] (sing) -- (cc);
+    \draw[dashed] (res.east) -- (exres.west);
+    \draw[dashed] (sing.east) -- (exsing.west);
+  \end{tikzpicture}
+  \caption[Study population]{Study population, birth cohorts 2016--2023. Part~1 uses all resident births; Part~2 uses resident singletons with known values of the exposure and its confounders. \textsuperscript{a}Only births with an earlier pregnancy have an interval.}
+  \label{fig:population}
+\end{figure}
+
+\paragraph{Time split.} Part~1 uses the cohort year for its split: the cohorts 2016--2020 (18{,}954{,}274 births) for training, 2021 (3{,}664{,}292 births) for tuning, and 2022--2023 (7{,}263{,}775 births) for the final test. Part~2 fits a separate model in each cohort and pools the eight results (Section~\ref{sec:methods_part2}).
 
 \section{Data Build and Validation}
-% Layouts parsed from the CDC user guides; Parquet build; benchmark vs guide counts and Documentation Table 2.
-% Source: notebooks/00_data_build, 01_benchmark; reference/benchmark_*.csv.
-\todo{Write.}
+\label{sec:build}
+
+\paragraph{Record layouts.} The files have no header: each item sits at fixed character positions, which the user guide of each year lists in a table of several pages~\citep{nchs_ug2023}. The positions change between years, and some items were renamed or added (for example, the fields for the age at death and the underlying cause of death have new names from 2018). Instead of typing the positions by hand, I extracted the layout table of each of the eight guides from the PDF with \texttt{pdftotext} and parsed it into a list of fields with their start and end positions, names and codes. As a check, the parsed fields of every year cover the record exactly, without gap or overlap: positions 1--1{,}346 for births and 1--1{,}743 for deaths. Fields with an older name were renamed to their 2023 name, so that all cohorts share one schema. The result is a reference table of all fields (\texttt{reference/columns.csv}) and a list of the differences between years.
+
+\paragraph{Conversion.} Each ZIP archive is read as a stream, line by line, without unpacking it to disk. Every line is cut at the parsed positions, and all of the about 255 public fields are kept as text codes, together with the death fields of the linked numerator record and an indicator of death. One Parquet file is written per cohort (112--126~MB each, about 2 minutes per cohort). The analysis tables of Part~1 and Part~2 are then built from these files with the categories fixed in the plan. Unknown codes and records whose reporting flag shows that an item was not reported were set to missing. Figure~\ref{fig:dataflow} shows the whole flow.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=5mm and 7mm,
+      box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=2.6cm, minimum height=1.25cm, inner sep=3pt},
+      doc/.style={draw, dashed, rounded corners=2pt, align=center, font=\footnotesize, text width=2.6cm, inner sep=3pt},
+      arr/.style={-{Stealth[length=2.2mm]}, thick}]
+    \node[box] (zip) {8 cohort ZIPs\\3.5 GB\\(SHA-256)};
+    \node[box, right=of zip] (fw) {Fixed-width text\\80.9 GB\\(streamed)};
+    \node[box, right=of fw] (pq) {8 Parquet files\\$\sim$255 fields\\1 GB};
+    \node[box, right=of pq] (tab) {Analysis tables\\Part~1, Part~2,\\extra analyses};
+    \node[doc, above=of fw] (ug) {8 user guides (PDF)\\$\to$ parsed layouts};
+    \node[doc, below=of pq] (bm) {Benchmark:\\CDC counts and\\Documentation Table~2};
+    \draw[arr] (zip) -- (fw);
+    \draw[arr] (fw) -- (pq);
+    \draw[arr] (pq) -- (tab);
+    \draw[arr] (ug) -- (fw);
+    \draw[arr] (pq) -- (bm);
+  \end{tikzpicture}
+  \caption[Data flow]{Data flow from the CDC archives to the analysis tables. The layouts are parsed from the user guides, and the Parquet files are checked against the counts that CDC publishes before any model is fitted.}
+  \label{fig:dataflow}
+\end{figure}
+
+\paragraph{Validation against CDC.} Before any model was fitted, the Parquet files were compared with two sets of published numbers. The rule, fixed in the plan, was that no infant mortality rate may differ by more than 0.01 per 1{,}000, and that counts should be equal.
+\begin{enumerate}
+  \item \emph{Record counts.} The numbers of births and deaths in each file were compared with the counts printed in each year's user guide.
+  \item \emph{Documentation Table~2.} Each guide prints a table of births and infant deaths by mother's race and Hispanic origin, infant sex and birth weight (210 cells per cohort). The same table was computed from the Parquet files. This tests four fields and the linkage at the same time. Deaths are counted by the birth weight on the death record, because NCHS imputes missing birth weights separately on the two records.
+\end{enumerate}
+The results are given in Section~\ref{sec:res_validation}. In short, all death counts agree, and all birth counts agree except one that the 2020 guide misprints; all 210 cells of Table~2 agree for 2018--2023, and the differences in 2016 and 2017 come from the published tables, not from the files. A third, external check of the BMI item against an NCHS report\posthoc{} is described in Section~\ref{sec:methods_extra}.
+
+\paragraph{Data quirks.} The build found four irregularities, each documented in the notebooks: the sequence number of the 2017 denominator is padded with spaces and that of its numerators with zeros, so it is compared as a number; the plurality item has a code~5 in 2016--2019 that no guide documents (126 births); marital status is not released for California from 2017; and the 2020 guide prints a record count that is exactly 70{,}000 too low.
 
 \section{Descriptive Analysis and Missing Data}
-% Source: notebooks/02_table1; reports/table1_*.csv.
-\todo{Write.}
+\label{sec:descriptive}
+
+\paragraph{Tables.} The first descriptive table gives, for each candidate item, the counts and column percentages among infants who survived and infants who died, with ``unknown'' as a separate category. A second table gives the same percentages by cohort year, to show trends. These tables are crude: a difference between deaths and survivors is not an effect, because no confounder is taken into account. They are presented in Section~\ref{sec:res_who}.
+
+\paragraph{Missing-data check.} For each item of Part~2, the plan compares the infant death rate of the births with a known value and of the births with a missing value. If the two rates differ by more than 20\% (relative), a complete-case analysis may be biased, and multiple imputation is required as a sensitivity analysis. The check was triggered before any exposure model was fitted. Among the resident singletons, BMI is missing for 2.7\% of births, and the death rate is 12.4 per 1{,}000 among these births against 4.8 among the others; education is missing for 1.9\% (12.5 against 4.9 per 1{,}000); and the interval since the last pregnancy is unknown for 16.8\% of the births with an earlier pregnancy (7.3 against 4.7 per 1{,}000). The probability that an item is missing therefore depends on the outcome, and Part~2 adds multiple imputation of these three items (Section~\ref{sec:methods_part2}).
+
+\paragraph{Timing.} The descriptive tables also showed that gestational diabetes is \emph{less} common among deaths (4.9\%) than among survivors (7.3\%). The likely reason is timing: the test for gestational diabetes is usually done late in the second trimester, so many very preterm infants, who have the highest mortality, are born before it. Such an item carries information about the length of the pregnancy, which is the leakage problem of Part~1 (Section~\ref{sec:leakage}).
 
 \section{Pre-Registered Analysis Plan}
-% plan/analysis_plan.md v1.0 (23 Nov 2026), pass/fail rules fixed before results, dated change log.
-\todo{Write.}
+\label{sec:plan}
+
+\paragraph{Plan.} The methods of both parts were fixed in a written analysis plan before any association between an exposure and death was computed. Version~1.0 of the plan was committed to the project's Git repository on 23 November 2026, before the Parquet files were built. At that time only file sizes, record counts and the share of missing and positive values of single items were known. The plan states, for each part, the question, the population, the outcomes, the inputs, the split, the models, the metrics, and a set of checks with a pass/fail rule written in advance, together with the result I expected. The causal diagrams of Part~2 were committed with it.
+
+\paragraph{Change log.} Every later change is recorded in a dated change log at the end of the plan, with its reason (Appendix~D). The log has 19 entries after version~1.0. They fall into three groups:
+\begin{enumerate}
+  \item \emph{Details fixed before the results they affect}, such as the exact codes of the negative-control outcome, the coding of every category of Part~2, and the details of the multiple imputation. These count as part of the plan.
+  \item \emph{Additions made after other results were seen, but before their own results}: the two exposures smoking before pregnancy and interval since the last pregnancy, added after the Part~1 results but before any Part~2 result, and the neonatal and postneonatal models of Part~1.
+  \item \emph{Post-hoc analyses}, added after the results they respond to: the strict models of Part~1, the social-marker sensitivity of Part~2, the six extra analyses and the audit sensitivities (Section~\ref{sec:methods_extra}). For each of them the rule for reading the result was written down before it was run.
+\end{enumerate}
+Analyses of the third group are marked with \posthoc{} in the text and tables. They never replace a pre-registered result; they are reported next to it.
+
+\paragraph{Limits of the plan.} The plan was registered only in the project's own repository, not with a public registry, and Git timestamps can in principle be changed by the author. The plan was also written by the author alone; the causal diagrams still need an outside review by the supervisor. The plan is therefore a tool for transparency, not a guarantee: it lets the reader see which analyses were planned and which were added, and judge the results accordingly.
 
 \section{Part 1: Prediction}
 \subsection{Input Sets}
@@ -30,6 +115,7 @@
 \subsection{Metrics and Uncertainty}
 % PR-AUC (main), ROC-AUC, Brier, calibration; 1,000 Poisson bootstrap resamples.
 \subsection{Importance and Timing Leakage}
+\label{sec:leakage}
 % Grouped permutation importance; strict model without precare, illb, ilp (0.030);
 % strict-2 also without gdiab, ghype, wic: 0.0275 (audit #4, 03 section 10).
 \subsection{Neonatal and Postneonatal Models}
