@@ -2,7 +2,7 @@
 \label{app:d_change_log}
 % Source: plan/analysis_plan.md, section "Change log" (condensed; the full wording is in the repository).
 
-Version~1.0 of the analysis plan was committed, before the data were built (Section~\ref{sec:plan}). Table~\ref{tab:changelog} condenses the 19 later entries of its change log; the full wording is in \texttt{plan/analysis\_plan.md} of the repository. The column ``Type'' uses the groups of Section~\ref{sec:plan}: (1) a detail fixed before the results it affects; (2) an addition made after other results, but before its own results; (3) a post-hoc analysis. Entries marked R only record the result of a run and change no method.
+Version~1.0 of the analysis plan was committed, before the data were built (Section~\ref{sec:plan}). Table~\ref{tab:changelog} condenses the 21 later entries of its change log; the full wording is in \texttt{plan/analysis\_plan.md} of the repository. The column ``Type'' uses the groups of Section~\ref{sec:plan}: (1) a detail fixed before the results it affects; (2) an addition made after other results, but before its own results; (3) a post-hoc analysis. Entries marked R only record the result of a run and change no method.
 
 {\footnotesize
 \begin{longtable}{@{}L{1.5cm}cL{7.2cm}L{4.6cm}@{}}
@@ -37,4 +37,6 @@ Date & Type & Change & Reason \\
 25 Nov & 3 & Extra analyses E1--E6: cause groups, bias priors, fetal-death data, mediation model, decision curves and external check, each with its prediction and rule fixed before the run. & Review of the finished analysis: deepen Parts~1 and~2 without new exposures. \\
 25 Nov & R & Extra analyses done (Sections~\ref{sec:res_dca} and~\ref{sec:res_cause}--\ref{sec:res_mediation}). & Record of the run. \\
 25 Nov & 3 & Audit sensitivities: narrower negative controls; obstetric gestational age; mediation as upper bounds; strict-2 model; two more boosting settings. & Audit (five issues). \\
+11 Dec & 3 & Trend of the per-cohort RRs: weighted regression of the log RR on the cohort year for the 13 classes, Holm-adjusted. & The text said the RRs were stable, but Figure~\ref{fig:forest_cohort} showed trends for smoking and hypertension. Run after these trends were seen, so it describes and does not confirm. \\
+11 Dec & R & Four classes change with the cohort year: smoking up, hypertension, diabetes and the interval under 6 months down. & Record of the run (Section~\ref{sec:res_robust}). \\
 \end{longtable}}
