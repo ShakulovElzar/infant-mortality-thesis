@@ -25,8 +25,8 @@ Plurality & \texttt{DPLURAL} & 1 = singleton, 2--5 = twin or higher & Part~2 pop
 Infant death & linked numerator record & death before age one (0--364 days) & All \\
 Age at death & \texttt{AGEDX} & days; $<$28 neonatal, 28--364 postneonatal & Outcomes \\
 Underlying cause & \texttt{UCODR130} & 130-cause recode; accidents 141--145 and 148--151 (negative control); cause groups of E1 & Part~2 checks, E1 \\
-Gestational age & \texttt{COMBGEST} & weeks; seven classes $<$28, 28--31, 32--33, 34--36, 37--38, \textbf{39--40}, $\geq$41 & Interval computation, collider check, E4; never a model input \\
-Gestational age, obstetric estimate & \texttt{OEGest\_Comb} & weeks; same classes & Audit sensitivities\posthoc \\
+Gestational age & \texttt{COMBGEST} & weeks; seven classes $<$28, 28--31, 32--33, 34--36, 37--38, \textbf{39--40}, $\geq$41 & Interval computation, collider check, E4; Set~C\posthoc; never an input before delivery \\
+Gestational age, obstetric estimate & \texttt{OEGest\_Comb} & weeks; same classes & Audit sensitivities\posthoc; Set~C\posthoc \\
 \addlinespace
 \multicolumn{4}{@{}l}{\textbf{Mother and family}}\\*
 Mother's age & \texttt{MAGER}; \texttt{MAGER9} & years (Part~1); $<$20, 20--24, \textbf{25--29}, 30--34, 35--39, $\geq$40 (Part~2) & Set~A; Part~2 core \\
@@ -65,6 +65,14 @@ WIC participation & \texttt{WIC} & no / yes & Set~B (not in strict-2); sensitivi
 Gestational diabetes & \texttt{RF\_GDIAB} & no / yes & Set~B (not in strict-2) \\
 Gestational hypertension & \texttt{RF\_GHYPE} & no / yes & Set~B (not in strict-2) \\
 Infections & \texttt{IP\_GON}, \texttt{IP\_SYPH}, \texttt{IP\_CHLAM}, \texttt{IP\_HEPB}, \texttt{IP\_HEPC} & no / yes each & Set~B \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{Known at birth\posthoc}}\\*
+Birth weight & \texttt{BRTHWGT} & grams & Set~C \\
+Sex & \texttt{SEX} & male / female & Set~C \\
+Apgar score at 5 minutes & \texttt{APGAR5} & 0--10 & Set~C (not in the reduced set) \\
+Method of delivery & \texttt{DMETH\_REC} & vaginal / cesarean & Set~C \\
+Presentation of the fetus & \texttt{ME\_PRES} & cephalic, breech, other & Set~C \\
+Congenital anomalies & \texttt{CA\_ANEN}, \texttt{CA\_MNSB}, \texttt{CA\_CCHD}, \texttt{CA\_CDH}, \texttt{CA\_OMPH}, \texttt{CA\_GAST}, \texttt{CA\_LIMB}, \texttt{CA\_CLEFT}, \texttt{CA\_CLPAL}, \texttt{CA\_HYPO}, \texttt{CA\_DOWN}, \texttt{CA\_DISOR} & no / yes each; for the last two, confirmed or pending = yes & Set~C (not in the reduced set) \\
 \end{longtable}}
 
-\paragraph{Excluded by design.} The following items are not model inputs, because they are recorded at or after delivery or depend on the length of the pregnancy: the number of prenatal visits (\texttt{PREVIS}), cigarettes in the second and third trimesters (\texttt{CIG\_2}, \texttt{CIG\_3}), gestational age, birth weight, the Apgar score, admission to intensive care, congenital anomalies, eclampsia, the characteristics of labor and delivery, and all fields of the death record except those listed above.
+\paragraph{Excluded by design.} The following items are not inputs of the models before delivery, because they are recorded at or after delivery or depend on the length of the pregnancy: the number of prenatal visits (\texttt{PREVIS}), cigarettes in the second and third trimesters (\texttt{CIG\_2}, \texttt{CIG\_3}), gestational age, birth weight, the Apgar score, admission to intensive care, congenital anomalies, eclampsia, the characteristics of labor and delivery, and all fields of the death record except those listed above.

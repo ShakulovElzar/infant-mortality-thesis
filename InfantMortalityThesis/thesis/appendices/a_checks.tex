@@ -26,11 +26,11 @@ CDC Documentation Table 2 reproduced & every rate within 0.01 per 1,000 & exact 
 1. Best model beats age + race model & PR-AUC difference $>$ 0, 95\% CI excludes 0 & 0.0293 (0.0277 to 0.0308) & PASS \\
 2. Calibration slope & 0.9 $\leq$ slope $\leq$ 1.1 & 0.942 (0.933 to 0.950); O/E 1.03 \emph{(CI excludes 1: predictions slightly too spread out)} & PASS \\
 3. Single-input leakage & no input alone has ROC-AUC $>$ 0.80 & highest feduc 0.626 \emph{(The check missed timing leakage spread over precare, illb, ilp (found by importance).)} & PASS \\
-Model without timing items\posthoc{} & not pre-set; reported next to the main result & Set B PR-AUC 0.0300 (0.0288--0.0314) vs 0.0380 \emph{(The strict numbers are the more honest estimate of what is known before delivery.)} & INFO \\
+Model without timing items\posthoc{} & not pre-set; reported next to the main result & Set B PR-AUC 0.0300 (0.0288--0.0314) vs 0.0380 \emph{(The strict numbers are the more realistic estimate of what is known before delivery.)} & INFO \\
 \addlinespace
 \multicolumn{4}{@{}l}{\textbf{Part 2: association}}\\*
 Model code vs statsmodels & coefficients, robust SE and RD agree to $<$ $10^{-8}$ & beta $1.3\times10^{-12}$, SE $4.7\times10^{-12}$, RD $4.3\times10^{-12}$ & PASS \\
-DAG adjustment sets (back-door) & every set valid; every set + gestational age invalid & 5/5 valid, 5/5 invalid with GA \emph{(Valid under the drawn DAGs; the DAGs themselves are assumptions for the supervisor to review.)} & PASS \\
+DAG adjustment sets (back-door) & every set valid; every set + gestational age invalid & 5/5 valid, 5/5 invalid with GA \emph{(Valid under the drawn DAGs; the DAGs themselves are assumptions.)} & PASS \\
 1. Direction in $\geq$ 7 of 8 cohorts (infant death) & $\geq$ 7/8 cohorts on the pooled side of 1 & 13/13 exposure classes & PASS \\
 1b. Direction, secondary outcomes & $\geq$ 7/8 cohorts & 23/26 classes \emph{(Below 7: BMI 25--29.9 postneonatal (5/8, RR 1.02); interval 12--17 mo neonatal (6/8, RR 1.02); interval 24--59 mo neonatal (5/8, RR 0.99) -- all RRs close to 1)} & INFO \\
 2. Heterogeneity & I$^2$ $>$ 50\% $\to$ random effects is the main result & 5/39 rows with I$^2$ $>$ 50\% \emph{(diabetes yes infant (I$^2$ 57\%); BMI 35--39.9 infant (I$^2$ 66\%); BMI 35--39.9 neonatal (I$^2$ 63\%); smoking any infant (I$^2$ 79\%); smoking any postneonatal (I$^2$ 74\%); RRs almost unchanged)} & APPLIED \\
@@ -44,7 +44,7 @@ DAG adjustment sets (back-door) & every set valid; every set + gestational age i
 Multiple testing (Holm, 15 tests) & sensitivity: Holm-adjusted p-values & all 15 significant; largest Holm p = $4.2\times10^{-38}$ & INFO \\
 Extra social markers (sensitivity c)\posthoc{} & not pre-set; tests the negative-control explanation & smoking 1.68 $\to$ 1.58 (accident 1.81 $\to$ 1.66); interval $<$6 mo 1.22 $\to$ 1.23 \emph{(Supports social confounding for smoking only partly; does not explain the short-interval signal.)} & INFO \\
 \addlinespace
-\multicolumn{4}{@{}l}{\textbf{Extra analyses\posthoc{} (E1--E6)}}\\*
+\multicolumn{4}{@{}l}{\textbf{Extra analyses\posthoc{} (E1--E9)}}\\*
 E6. BMI births and rates vs NVSR 69(9) & births within 0.5\%, rates within 5\% per BMI class & births max diff 0.00\%, rates max diff 1.1\% & PASS \\
 E1. hypertension: RR for preterm / low birth weight $>$ other causes & ratio of RRs $>$ 1 and 95\% CI excludes 1 & ratio 0.95 (0.88--1.03) & FAIL \\
 E1. diabetes: RR for congenital anomalies $>$ other causes & ratio of RRs $>$ 1 and 95\% CI excludes 1 & ratio 1.58 (1.45--1.71) & PASS \\
@@ -70,11 +70,14 @@ E5. Decision curve: any death: strict Set B & net benefit -- max(treat all, 0): 
 E5. Decision curve: neonatal & net benefit -- max(treat all, 0): 95\% CI above 0 & useful at 9 of 9 thresholds (0.25--5\%) & INFO \\
 E5. Decision curve: postneonatal: original & net benefit -- max(treat all, 0): 95\% CI above 0 & useful at 5 of 9 thresholds (0.25--1.5\%) & INFO \\
 E5. Decision curve: postneonatal: recalibrated & net benefit -- max(treat all, 0): 95\% CI above 0 & useful at 4 of 9 thresholds (0.25--1\%) & INFO \\
+E7. Set C: calibration slope & 0.9 $\leq$ slope $\leq$ 1.1 & 0.929 (0.925--0.934); O/E 0.98 \emph{(a pilot on the same test years had been seen)} & PASS \\
+E7. Set C better than Set B for postneonatal death & paired PR-AUC difference $>$ 0, 95\% CI excludes 0 & 0.0251 (0.0230--0.0272) & PASS \\
+E9. Hypertension and perinatal death vs Grover et al.\ 2022 & crude and adjusted RR within 20\% & crude 2.46 vs 2.75 ($-$11\%); adjusted 1.81 vs 2.05 ($-$12\%) & PASS \\
 \addlinespace
 \multicolumn{4}{@{}l}{\textbf{Audit sensitivities\posthoc}}\\*
 \#4. Strict-2 model (also without gestational diabetes, gestational hypertension, WIC) & not pre-set; reported next to the strict model & PR-AUC 0.0275 (0.0263--0.0288) vs strict 0.0300; difference 0.0025 (0.0021--0.0029) & INFO \\
 \#5. Wider boosting grid for Set B (chosen on 2021) & tested on 2022--2023 only if a new setting wins on 2021 & 2021 PR-AUC old best 0.0370, best new 0.0372; test 0.0382 vs 0.0380 & INFO \\
 \#2. Smoking negative control without fire / home hazards & same rule as check 3 & all accidents (pre-set): 1.81 (1.57--2.08); without fire (149): 1.75 (1.51--2.03); without home hazards (148--150): 1.59 (1.33--1.89) \emph{(Fire explains a small part; the signal remains.)} & WEAKENED \\
 \#3. Obstetric-estimate gestational age (interval, collider demonstration) & robust if no RR changes by $>$ 5\% & interval max change 1.1\%; collider max change 10.6\% \emph{(Interval robust; collider RRs move further (hypertension 0.90 $\to$ 0.84), same conclusion.)} & INFO \\
-\#1/\#3. Mediation with obstetric-estimate gestational age (upper bounds) & pre-set expectations judged again & hypertension 1.16 (1.10--1.22); diabetes 0.88 (0.85--0.93); smoking 0.36 (0.34--0.37) \emph{(Proportions mediated are upper bounds: the collider check shows unmeasured gestational-age-death confounding.)} & INFO \\
+\#1/\#3. Mediation with obstetric-estimate gestational age (probably too high) & pre-set expectations judged again & hypertension 1.16 (1.10--1.22); diabetes 0.88 (0.85--0.93); smoking 0.36 (0.34--0.37) \emph{(Proportions mediated are probably too high: the collider check points to unmeasured gestational-age--death confounding.)} & INFO \\
 \end{longtable}}

@@ -4,9 +4,9 @@ Step 1,CDC Documentation Table 2 reproduced,"every rate within 0.01 per 1,000","
 Part 1,1. Best model beats age + race model,"PR-AUC difference > 0, 95% CI excludes 0",0.0293 (0.0277 to 0.0308),PASS,""
 Part 1,2. Calibration slope,0.9 <= slope <= 1.1,0.942 (0.933 to 0.950); O/E 1.03,PASS,CI excludes 1: predictions slightly too spread out
 Part 1,3. Single-input leakage,no input alone has ROC-AUC > 0.80,highest feduc 0.626,PASS,"The check missed timing leakage spread over precare, illb, ilp (found by importance)."
-Part 1,Post-hoc: model without timing items,not pre-set; reported next to the main result,Set B PR-AUC 0.0300 (0.0288-0.0314) vs 0.0380,INFO,The strict numbers are the more honest estimate of what is known before delivery.
+Part 1,Post-hoc: model without timing items,not pre-set; reported next to the main result,Set B PR-AUC 0.0300 (0.0288-0.0314) vs 0.0380,INFO,The strict numbers are the more realistic estimate of what is known before delivery.
 Part 2,Model code vs statsmodels,"coefficients, robust SE and RD agree to < 1e-8","beta 1.3e-12, SE 4.7e-12, RD 4.3e-12",PASS,""
-Part 2,DAG adjustment sets (back-door),every set valid; every set + gestational age invalid,"5/5 valid, 5/5 invalid with GA",PASS,Valid under the drawn DAGs; the DAGs themselves are assumptions for the supervisor to review.
+Part 2,DAG adjustment sets (back-door),every set valid; every set + gestational age invalid,"5/5 valid, 5/5 invalid with GA",PASS,Valid under the drawn DAGs; the DAGs themselves are assumptions.
 Part 2,1. Direction in >= 7 of 8 cohorts (infant death),>= 7/8 cohorts on the pooled side of 1,13/13 exposure classes,PASS,""
 Part 2,"1b. Direction, secondary outcomes",>= 7/8 cohorts,23/26 classes,INFO,"Below 7: bmi 25-29.9 postneonatal (5/8, RR 1.02); interval 12-17 mo neonatal (6/8, RR 1.02); interval 24-59 mo neonatal (5/8, RR 0.99) - all RRs close to 1"
 Part 2,2. Heterogeneity,I2 > 50% -> random effects is the main result,5/39 rows with I2 > 50%,APPLIED,diabetes yes infant (I2 57%); bmi 35-39.9 infant (I2 66%); bmi 35-39.9 neonatal (I2 63%); smoking any infant (I2 79%); smoking any postneonatal (I2 74%); RRs almost unchanged
@@ -44,6 +44,9 @@ Extra,E5. Decision curve: any death: strict Set B,"net benefit - max(treat all, 
 Extra,E5. Decision curve: neonatal,"net benefit - max(treat all, 0): 95% CI above 0",useful at 9 of 9 thresholds (0.25-5%),INFO,""
 Extra,E5. Decision curve: postneonatal: original,"net benefit - max(treat all, 0): 95% CI above 0",useful at 5 of 9 thresholds (0.25-1.5%),INFO,""
 Extra,E5. Decision curve: postneonatal: recalibrated,"net benefit - max(treat all, 0): 95% CI above 0",useful at 4 of 9 thresholds (0.25-1%),INFO,""
+Extra,E7. Set C: calibration slope,0.9 <= slope <= 1.1,0.929 (0.925-0.934); O/E 0.98,PASS,a pilot on the same test years had been seen
+Extra,E7. Set C better than Set B for postneonatal death,"paired PR-AUC difference > 0, 95% CI excludes 0",0.0251 (0.0230-0.0272),PASS,""
+Extra,E9. Hypertension and perinatal death vs Grover et al. 2022,crude and adjusted RR within 20%,crude 2.46 vs 2.75 (-11%); adjusted 1.81 vs 2.05 (-12%),PASS,""
 Audit,"#4. Strict-2 model (also without gestational diabetes, gestational hypertension, WIC)",not pre-set; reported next to the strict model,PR-AUC 0.0275 (0.0263-0.0288) vs strict 0.0300; difference 0.0025 (0.0021-0.0029),INFO,""
 Audit,#5. Wider boosting grid for Set B (chosen on 2021),tested on 2022-2023 only if a new setting wins on 2021,"2021 PR-AUC old best 0.0370, best new 0.0372; test 0.0382 vs 0.0380",INFO,""
 Audit,#2. Smoking negative control without fire / home hazards,same rule as check 3,all accidents (pre-set): 1.81 (1.57-2.08); without fire (149): 1.75 (1.51-2.03); without home hazards (148-150): 1.59 (1.33-1.89),WEAKENED,Fire explains a small part; the signal remains.

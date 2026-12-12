@@ -8,47 +8,87 @@ This thesis studied death before age one among the 29.9 million U.S.-resident li
 
 \begin{enumerate}
   \item \textbf{A verified data pipeline.} The raw fixed-width files of eight cohorts were parsed from the layouts in the user guides, converted to one Parquet file per cohort, and checked against the numbers that CDC publishes. Every death record joined to its birth record, all death counts agree, and the detailed documentation table agrees in all 210 cells in each cohort from 2018 to 2023. Each remaining difference was traced to an error or an older release of the published tables, not of the data (Section~\ref{sec:res_validation}).
-  \item \textbf{An honest estimate of predictability before delivery.} Under a strict split by time, the best pre-registered model reaches a PR-AUC of 0.038, seven times the base rate. Without the items that depend on the length of the pregnancy, it reaches 0.0275--0.030, five times the base rate. The thesis reports this range together with calibration, subgroup performance and decision curves (Sections~\ref{sec:res_models}--\ref{sec:res_dca}).
-  \item \textbf{Comparable adjusted effects of five maternal factors.} With confounders chosen from explicit causal diagrams and pooled over eight cohorts, the adjusted RRs for infant death are 1.84 for diabetes before pregnancy, 1.68 for smoking before pregnancy, 1.53 for a BMI of 40 or more, 1.50 for hypertension before pregnancy, and 1.22 for an interval of less than six months since the last pregnancy. A negative-control outcome separates the results that are probably inflated by social confounding (smoking and the short interval) from those that are not (Sections~\ref{sec:res_rr}--\ref{sec:res_negcontrol}).
-  \item \textbf{A transparent analysis.} The methods and the pass/fail rules were fixed in a written plan before the data were built, every later change is dated, and every post-hoc analysis is marked and reported next to the planned result (Section~\ref{sec:plan}, Appendices~\ref{app:a_checks} and~\ref{app:d_change_log}).
+  \item \textbf{A realistic estimate of predictability before delivery.} Under a strict split by time, the best planned model reaches a PR-AUC of 0.038, seven times the base rate. Without the items that depend on the length of the pregnancy, it reaches 0.0275--0.030, five times the base rate. The thesis reports this range together with calibration, subgroup performance and decision curves, and compares it with a prediction made at birth\posthoc, which reaches 0.457 (Sections~\ref{sec:res_models}--\ref{sec:res_birth}).
+  \item \textbf{Comparable adjusted effects of five maternal factors.} With confounders chosen from explicit causal diagrams and pooled over eight cohorts, the adjusted RRs for infant death are 1.84 for diabetes before pregnancy, 1.68 for smoking before pregnancy, 1.53 for a BMI of 40 or more, 1.50 for hypertension before pregnancy, and 1.22 for an interval of less than six months since the last pregnancy. A negative-control outcome separates the results that are probably inflated by social confounding (smoking and the short interval) from those without such a sign (Sections~\ref{sec:res_rr}--\ref{sec:res_negcontrol}).
+  \item \textbf{A planned analysis.} The methods and the pass/fail rules were fixed in a written plan before the data were built, every later change is recorded, and every post-hoc analysis is marked and reported next to the planned result (Section~\ref{sec:plan}, Appendices~\ref{app:a_checks} and~\ref{app:d_change_log}).
 \end{enumerate}
 
 \section{Key Findings}
 \label{sec:findings}
 
-\paragraph{RQ1: prediction.} Information known before delivery predicts death before age one only modestly. The best models reach a ROC-AUC of 0.715--0.739 and a PR-AUC of 0.0275--0.038, against a base rate of 0.0055. Plurality and the mother's obstetric history carry most of the predictive value; the month in which prenatal care began and the two birth intervals also carry some information about the length of the pregnancy itself, which inflates the pre-registered result by about a quarter. Neonatal death is predicted far better (12 times the base rate) than postneonatal death (3.4 times), probably because the main causes of late deaths depend on conditions after birth that the certificate does not record. The model is well calibrated overall, but it under-predicts deaths among births to American Indian and Alaska Native mothers by about 15\%.
+\paragraph{RQ1: prediction.} Information known before delivery predicts death before age one only modestly. The best models reach a ROC-AUC of 0.715--0.739 and a PR-AUC of 0.0275--0.038, against a base rate of 0.0055. Plurality and the mother's obstetric history carry most of the predictive value; the month in which prenatal care began and the two birth intervals also carry some information about the length of the pregnancy itself, which inflates the planned result by about a quarter. Neonatal death is predicted far better (12 times the base rate) than postneonatal death (3.4 times), probably because the main causes of late deaths depend on conditions after birth that the certificate does not record. The model is well calibrated overall, but among births to American Indian and Alaska Native mothers 15\% more deaths occurred than predicted.
 
-\paragraph{RQ2: association.} All five factors are associated with a higher risk of death after adjustment. The associations keep their direction in every cohort and do not change with the pooling method or after multiple imputation, but four of them change in size over 2016--2023 (smoking rises; hypertension, diabetes and the short interval fall). Diabetes, hypertension and obesity act mainly through the pregnancy: they raise neonatal death more than postneonatal death, a large part of their effect runs through earlier delivery, and diabetes is linked most strongly to congenital anomalies. Smoking acts also after birth: its RR is 2.02 for postneonatal death and 2.51 for SUID. The evidence is strongest for diabetes, hypertension and severe obesity: they pass the negative control (a weak test for the two rare diseases), they change little with extra social adjustment, and the stillbirth analysis suggests that the live-birth RRs of diabetes and hypertension understate the harm. For smoking and a short interval, the RRs for accident deaths are as large as the main RRs, so part of these associations is probably social confounding, and the main RRs are upper bounds.
+An additional model with the information known at birth\posthoc{} is far stronger (ROC-AUC 0.921, PR-AUC 0.457), partly because it recognizes the infants who die on the first day; for later deaths its PR-AUC is 0.127.
 
-\paragraph{Implications.} Two practical conclusions follow, both conditional on the limits below. First, a model built on the birth certificate cannot identify the infants who will die, but it can rank births for programs with limited places: the top tenth of births by predicted risk contains more than a third of the deaths. Such a model would need recalibration for each population and a check of its calibration within each group before use. Second, the cleanest signals concern conditions that exist before conception and can be treated: diabetes, hypertension and severe obesity. These conditions became more common in every cohort, and diabetes in particular also raises the risk of stillbirth. This supports care before conception, such as the control of blood glucose and blood pressure, together with safe-sleep advice for families in which the mother smokes.
+\paragraph{RQ2: association.} All five factors are associated with a higher risk of death after adjustment. The associations keep their direction in every cohort and hardly change with the pooling method or after multiple imputation, but four of them change in size over 2016--2023 (smoking rises; hypertension, diabetes and the short interval fall). Diabetes, hypertension and obesity seem to act mainly through the pregnancy: they are linked more strongly to neonatal than to postneonatal death, a large part of the association appears to run through earlier delivery, and diabetes is linked most strongly to congenital anomalies. Smoking seems to act also after birth: its RR is 2.02 for postneonatal death and 2.51 for SUID. The evidence is strongest for diabetes, hypertension and severe obesity: they pass the negative control (a weak test for the two rare diseases), they change little with extra social adjustment, and the stillbirth analysis suggests that the live-birth RRs of diabetes and hypertension understate the harm. For smoking and a short interval, the RRs for accident deaths are as large as the main RRs, so part of these associations is probably social confounding, and the main RRs probably overestimate the effects.
+
+\section{What the Results Mean in Practice}
+\label{sec:practice}
+
+\paragraph{Where to look.} Suppose that a program, for example nurse home visits, has places for a fixed share of the 3.6 million births of a year. Table~\ref{tab:practice} shows how many of the deaths fall in the group that the program reaches. If 10\% of families are chosen at random, the group contains 10\% of the deaths, about 2{,}000 a year. If they are chosen with the main model, it contains 37.5\%, about 7{,}500 a year; with the strict model, 34.7\%. In the group chosen by the main model 1 infant in 48 dies, against 1 in 261 among all other births.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Deaths reached by programs of different size]{Share of infant deaths in the group that a program reaches, by the size of the program and the way the births are chosen\posthoc, test births 2022--2023. Births per year: average of 2022 and 2023. ``1 in $n$'': infants who die in the group chosen by the main model.}
+  \label{tab:practice}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Births reached & 5\% & 10\% & 15\% & 20\% & 30\% \\
+    Births per year & 182{,}000 & 363{,}000 & 545{,}000 & 726{,}000 & 1{,}090{,}000 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{Chosen before delivery}} \\
+    \quad At random & 5\% & 10\% & 15\% & 20\% & 30\% \\
+    \quad By mother's age and race & 12\% & 21\% & 29\% & 37\% & 47\% \\
+    \quad Strict model & 23\% & 35\% & 44\% & 51\% & 62\% \\
+    \quad Main model & 26\% & 37\% & 46\% & 53\% & 65\% \\
+    \quad Main model, 1 in $n$ dies & 35 & 48 & 59 & 68 & 84 \\
+    \quad Main model, gain over random & 5.2$\times$ & 3.7$\times$ & 3.1$\times$ & 2.7$\times$ & 2.2$\times$ \\
+    \addlinespace
+    \multicolumn{6}{@{}l}{\emph{Chosen at birth}} \\
+    \quad Set C, all infants & 72\% & 79\% & 83\% & 86\% & 91\% \\
+    \quad Set C, infants alive after day 0 & 57\% & 67\% & 73\% & 78\% & 85\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{How large should a program be?} A small program uses the ranking best, and a large program reaches more deaths. The main model at 10\% of births finds 3.7 times as many deaths as a random choice, and at 20\% it finds 2.7 times as many, but more than half of all deaths. As an illustration, suppose that a program lowers the risk of every family that it reaches by 10\%. With 10\% of births, it would prevent about 750 deaths a year if the families are chosen by the main model, and about 200 if they are chosen at random; that is one death prevented for about 480 or 1{,}800 families. The 10\% is an assumption and not a result of this thesis, but the ratio between the two choices is the same for any effect that is equal in all families.
+
+\paragraph{When to look.} Before delivery the prediction is weaker, but care can still change the pregnancy. At birth, 5\% of the infants who survive the first day include 57\% of the later deaths, so a follow-up after discharge can be much more focused. The two models can be used one after the other.
+
+\paragraph{What to change.} The model shows where the risk is, not why. Part~2 adds the second half: diabetes, hypertension, severe obesity and smoking exist before the pregnancy, can be treated or changed, and are linked to death after adjustment. Diabetes has the largest RR for a single birth, and smoking, with obesity, concerns the largest number of births. In short, the model shows where to look, and the risk factors suggest what to change.
+
+\paragraph{What the results do not show.} No program was tested, so the thesis does not show that extra care lowers these risks. A model with these inputs also cannot say which infant will die: even in the top 1\% chosen before delivery, about 94\% of the infants survive. Most deaths occur outside a program of 10\%, so it can only be added to good care for all families. Before any use, the model would need a check in the population where it is applied, for each group separately.
 
 \section{Limitations}
 \label{sec:limitations}
 
 For each limitation, the list gives the problem, the step this thesis took against it, and the part that remains open.
 
+\needspace{6\baselineskip}
 \paragraph{Part~1.}
 \begin{itemize}
   \item \emph{Timing leakage.} Three items of the main set depend on the length of the pregnancy. The strict models\posthoc{} remove them, and the strict-2 model also removes three further items, but other subtle dependencies may remain. The strict results are therefore the better guide to what is known before delivery.
   \item \emph{Uncertainty.} The bootstrap intervals cover the sampling of the test births only, not the variation from refitting the models, so they are somewhat too narrow.
-  \item \emph{Calibration in groups.} The postneonatal model under-predicts deaths by 13\%, without a known reason, and the main model under-predicts deaths in the AIAN group by 15\%. Neither was corrected, and subgroup intervals were not part of the plan.
+  \item \emph{Calibration in groups.} The postneonatal model under-predicts deaths by 13\%, without a known reason, and in the AIAN group 15\% more deaths occurred than the main model predicted, after a rise of the death rate in that group. Neither was corrected, and subgroup intervals were not part of the plan.
+  \item \emph{Prediction at birth.} The models at birth\posthoc{} were added after the main results, and their main values had been seen in a pilot on the same test years. They need a test on a new cohort. The Apgar score and the anomalies may also be completed after an early death.
   \item \emph{Tuning.} The grid of settings was small. A wider grid\posthoc{} improved the test PR-AUC by only 0.0002, so this limitation is unlikely to matter.
 \end{itemize}
 
 \paragraph{Part~2.}
 \begin{itemize}
-  \item \emph{Residual confounding.} The negative control flags smoking, the short intervals and BMI 30--34.9. Narrower negative-control outcomes and extra social markers\posthoc{} explain only a small part of the signal, so these RRs remain upper bounds of the effects.
+  \item \emph{Residual confounding.} The negative control flags smoking, the short intervals and BMI 30--34.9. Narrower negative-control outcomes and extra social markers\posthoc{} explain only a small part of the signal, so these RRs probably remain too high.
   \item \emph{Recording of the exposures.} Hypertension, diabetes and smoking come from check boxes and self-report, which miss many cases. The bias analysis\posthoc{} shows that the RRs are too low if the recording is equally poor among deaths and survivors, but the RRs of hypertension and diabetes become too high if it is better among the deaths; the direction is therefore not known. The values for diabetes also rest on assumptions, because no validation study was found.
   \item \emph{Live births only.} For diabetes, the live-birth RR is biased by selection (1.84 against 2.48 with stillbirths). The interval could not be tested, because the fetal death file does not record it.
   \item \emph{Measurement of the interval.} The interval is computed from the certificate interval and the gestational age, so it can be wrong by about one month near the borders of the classes.
-  \item \emph{Causal assumptions.} The adjustment sets are only as valid as the causal diagrams, which still need an outside review. The mediation analysis assumes no unmeasured confounding of gestational age and death, which the collider demonstration contradicts, so its proportions are upper bounds.
+  \item \emph{Causal assumptions.} The adjustment sets are only as valid as the causal diagrams. The mediation analysis assumes no unmeasured confounding of gestational age and death, which the collider demonstration contradicts, so its proportions are probably too high.
 \end{itemize}
 
 \paragraph{Both parts.}
 \begin{itemize}
   \item \emph{Missing context.} The public files have no state, county or income, so the analyses cannot account for area deprivation or access to care.
   \item \emph{Very large samples.} With about 27 million singleton births in each model, every test is significant. The results were therefore judged by effect sizes, intervals and pre-set checks, not by p-values.
-  \item \emph{Changes to the plan.} Two exposures and the age-split models were added after the Part~1 results were seen, although before their own results. The plan was registered in a public Git repository, not with a study registry, and its timestamps are under the author's control. The change log makes these steps visible, but it cannot prove the order of events to an outside reader.
+  \item \emph{Changes to the plan.} Two exposures and the age-split models were added after the Part~1 results were seen, although before their own results. The change log lists these steps (Appendix~\ref{app:d_change_log}).
 \end{itemize}
 
 \section{Future Works}
@@ -56,10 +96,10 @@ For each limitation, the list gives the problem, the step this thesis took again
 
 \begin{enumerate}
   \item \textbf{Temporal validation on new cohorts.} The prediction models were tested on 2022--2023. When NCHS releases the next linked cohort file, the frozen models can be tested on it without any change, which is the strongest test of their stability over time.
-  \item \textbf{Calibration by group.} The under-prediction for AIAN births can be addressed by recalibrating the model within each group, or by a model that includes the group explicitly, followed by a check of whether this improves the decision curves for that group.
-  \item \textbf{Area-level context.} CDC WONDER publishes infant deaths by county in aggregated form. Combined with county data on health resources (the Area Health Resources Files) and on income and poverty (the American Community Survey), it would allow an ecological analysis of how the area adds to the maternal factors studied here. A stronger version would use the restricted-use files with geographic identifiers, which require an application to NCHS.
+  \item \textbf{Regular updating for small groups.} The model uses the mother's race, and still under-predicts the deaths of AIAN births in 2022--2023, probably in part because their death rate rose again after the last training years. A correction fitted on 2021 alone would have made this worse (Section~\ref{sec:res_agesplit}). A future study could update the model every year, estimate the correction of a small group from several years together, and report its calibration with an interval.
+  \item \textbf{Area-level context.} CDC WONDER publishes infant deaths in aggregated form for counties with at least 250{,}000 inhabitants. Combined with county data on health resources (the Area Health Resources Files) and on income and poverty (the American Community Survey), it would allow an ecological analysis of how the area adds to the maternal factors studied here. A stronger version would use the restricted-use files with geographic identifiers, which require an application to NCHS.
   \item \textbf{Validation of the certificate items.} No validation study of pre-pregnancy diabetes on the U.S. birth certificate was found. A validation study of this item, like those available for hypertension and smoking, would replace the assumptions of the bias analysis with measured values.
   \item \textbf{International comparison.} The Demographic and Health Surveys (DHS) and the Multiple Indicator Cluster Surveys (MICS) collect birth histories and maternal characteristics in many low- and middle-income countries. The same Part~2 design, with the same negative control and collider check, could show whether the associations found here hold in settings with different causes of infant death.
 \end{enumerate}
 
-The thesis shows that public birth-certificate data, used with a verified pipeline and an explicit plan, can answer both a prediction question and a causal question in a way that states its own limits. The answer to the first is modest; the answer to the second points to conditions that exist before pregnancy and can be treated.
+The thesis shows that public birth-certificate data, used with a verified pipeline and an explicit plan, can answer both a prediction question and a causal question in a way that states its own limits. Before delivery the prediction is modest, but it is several times better than a random choice of the families to support; the causal question points to conditions that exist before pregnancy and can be treated.

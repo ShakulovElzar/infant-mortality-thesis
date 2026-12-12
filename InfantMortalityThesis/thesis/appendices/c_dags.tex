@@ -1,9 +1,9 @@
 \chapter{Causal Diagrams}
 \label{app:c_dags}
-% Source: plan/dags/*.dagitty (committed with version 1.0 of the plan; edges into smoking added).
+% Source: plan/dags/*.dagitty (committed with version 1.0 of the plan; edges into smoking added later).
 % The figures in appendices/dags/ are generated from these files by appendices/dags/make_dags.py.
 
-This appendix gives the five causal diagrams of Part~2 (Section~\ref{sec:causal}). They were written in the \texttt{dagitty} syntax~\citep{textor2016} and are stored in \texttt{plan/dags/} of the repository. The figures are generated from these files, so they contain exactly the same arrows.
+This appendix gives the full diagrams of hypertension, diabetes, BMI and smoking, and the list of all arrows; the diagram of the interval is Figure~\ref{fig:dag_ipi} in Section~\ref{sec:dags}. All five were written in the \texttt{dagitty} syntax~\citep{textor2016} and are stored in \texttt{plan/dags/} of the repository. The figures are generated from these files, so they contain exactly the same arrows.
 
 \paragraph{How to read the figures.} The exposure and the outcome have thick borders. Grey boxes form the adjustment set of the exposure (Table~\ref{tab:adjsets}); white boxes are not adjusted for. Dashed boxes are unmeasured: U stands for unmeasured causes of preterm birth and death, and U$_\text{prior}$ for unmeasured causes shared by an earlier pregnancy and the current one. To keep the figures readable, the seven background variables (age, race and Hispanic origin, nativity, education, source of payment, birth order and cohort year) are drawn as one box. An arrow from this box means that at least one background variable causes the target. Table~\ref{tab:parents} lists every arrow exactly. All background variables are in every adjustment set; the cohort year is held constant because each model is fitted within one cohort.
 
@@ -61,11 +61,3 @@ Earlier preterm birth (I) & \emph{age, race}; U$_\text{prior}$ \\
   \caption[Causal diagram: smoking]{Causal diagram for smoking before pregnancy. Adjustment set: background only. BMI, hypertension and diabetes are mediators.}
   \label{fig:dag_smoke}
 \end{figure}
-
-\begin{sidewaysfigure}
-  \centering
-  \input{appendices/dags/dag_interval}
-  \caption[Causal diagram: interval since the last pregnancy]{Causal diagram for the interval since the last pregnancy (births with an earlier pregnancy only). Adjustment set: background, smoking before pregnancy, earlier fetal loss, earlier child now dead, earlier preterm birth. BMI, hypertension and diabetes are mediators.}
-  \label{fig:dag_ipi}
-\end{sidewaysfigure}
-
