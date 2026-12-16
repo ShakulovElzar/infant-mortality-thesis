@@ -1,0 +1,316 @@
+\chapter{International Comparison and External Validation}
+\label{ch:international}
+
+An adjustment fitted to one year of births in England and Wales predicted 2{,}756 infant deaths over the following two years. The Office for National Statistics (ONS) recorded 2{,}751. Yet the model underestimated deaths in every preterm group in both years.
+
+This chapter asks how that agreement arose. I test a U.S. score based on gestational week and compare two ways to update it locally. I then examine where the mortality rates differ. A separate comparison with Sweden illustrates how eligibility affects the associations studied in Part~2.
+
+All analyses in this chapter are exploratory\posthoc. A pilot on the same evaluation years preceded the decision to test the second update.
+
+\section{Comparable Birth Cohorts}
+\label{sec:int_cohorts}
+
+I followed live births by year of birth. A death in early 2024 can therefore count towards the 2023 cohort. The U.S. outcome covers days 0--364. ONS counts deaths before the first birthday~\citep{onscohorts,onsguide}. A leap day can affect this boundary.
+
+I included multiple births and required a known gestational age of at least 24 completed weeks. This follows the cutoff used by MacDorman et al.~\citep{macdorman2014}. Countries can differ in how they register signs of life at earlier gestations. The cutoff also removes many deaths. Table~\ref{tab:int_flow} shows the cost of making this comparison.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Eligibility for the international comparison]{Births and infant deaths in the 2022--2023 cohorts\posthoc. The starting counts cover U.S. residents and linked records in England and Wales (EW).}
+\label{tab:int_flow}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{United States} & \multicolumn{2}{c}{England and Wales}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& Births & Deaths & Births & Deaths\\
+\midrule
+Starting counts & 7,263,775 & 40,011 & 1,195,835 & 4,495\\
+Below 24 weeks & 15,222 & 11,023 & 1,685 & 1,387\\
+Inconsistent gestation & --- & --- & 339 & 313\\
+Unknown gestation & 5,313 & 382 & 3,230 & 44\\
+\midrule
+Eligible & 7,243,240 & 28,606 & 1,190,581 & 2,751\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The restrictions retain 99.7\% of U.S. births and 99.6\% of EW births. The corresponding shares of deaths are 71.5\% and 61.2\%. The estimates below describe mortality among eligible births. Applying them to all births would miss a large share of early deaths.
+
+\paragraph{Checking the sources.}
+I checked all nine gestation groups against CDC Documentation Table~3 in both cohort guides~\citep{nchs_linked}. I used the obstetric estimate in the U.S. files. ONS obtains gestation from birth notifications and includes nonresidents in the combined EW totals~\citep{onsguide}. Its 2022 and 2023 linked totals exclude a further 717 births and 20 deaths without a link.
+
+I compared the ONS weekly counts with the grouped tables in each workbook~\citep{onscohorts}. The 2021 weekly table included 666 more births and eight more deaths in its total than the linked table. All five eligible groups agreed exactly. I reconciled the difference outside those groups and kept every eligible weekly count unchanged. Appendix~\ref{app:b_variables} gives the coding rules.
+
+\section{A U.S. Risk Score in England and Wales}
+\label{sec:int_score}
+
+\subsection{What can be tested with published counts?}
+
+Consider two infants born in the same week of gestation. A model that also uses birth weight or maternal history can assign them different risks. The ONS weekly table cannot recover those individual predictions. It can evaluate a model that assigns the same probability to both infants.
+
+I therefore estimated a new score available at birth. It uses 19 groups, one for each week from 24 to 41 and one for 42 weeks or more. For group $j$, let $n_j$ be the number of births and $d_j$ the number of infant deaths. I estimated
+\[
+  p_{0j}=\frac{\sum_{y=2016}^{2020}d_{jy}^{\mathrm{US}}}
+                   {\sum_{y=2016}^{2020}n_{jy}^{\mathrm{US}}}.
+\]
+The training data contained 18{,}899{,}190 eligible births and 73{,}162 deaths. I left U.S. births in 2021 out of this analysis. I applied the same 19 probabilities to both populations in 2022 and 2023. Only this weekly score receives an external test. The models in Chapter~\ref{ch:results} require individual predictors that the ONS tables do not provide jointly.
+
+\subsection{Ranking and absolute risk}
+
+For an evaluation cohort the expected number of deaths is $E=\sum_j n_jp_{0j}$. I compare it with $O=\sum_jd_j$. A ratio $O/E$ below one indicates overprediction. For ranking, each week contributes $d_j$ deaths and $n_j-d_j$ survivors at the same score. I give half credit to tied pairs for ROC-AUC and group equal scores before computing average precision (AP).
+
+\begin{table}[htbp]
+\centering\small
+\caption[Unchanged U.S. weekly score in both populations]{Performance of the original weekly score\posthoc. The rate is observed deaths per 1,000 eligible births. Expected deaths are rounded after summation.}
+\label{tab:int_score}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& Birth year & Rate & $O$ & $E$ & $O/E$ & ROC-AUC & AP\\
+\midrule
+U.S. & 2022 & 3.99 & 14,585 & 14,394 & 1.013 & 0.762 & 0.074\\
+& 2023 & 3.91 & 14,021 & 14,172 & 0.989 & 0.768 & 0.073\\
+& Both & 3.95 & 28,606 & 28,567 & 1.001 & 0.765 & 0.073\\
+\addlinespace
+EW & 2022 & 2.35 & 1,415 & 2,066 & 0.685 & 0.825 & 0.091\\
+& 2023 & 2.27 & 1,336 & 2,026 & 0.660 & 0.819 & 0.096\\
+& Both & 2.31 & 2,751 & 4,092 & 0.672 & 0.823 & 0.093\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the U.S. cohorts the score predicted about 39 fewer deaths than observed. In EW it predicted about 1{,}341 more, an excess of 48.7\%. Yet ROC-AUC was higher in EW (Table~\ref{tab:int_score}). The ranking depends on how gestational weeks are distributed among deaths and survivors in each population. AP also depends on the prevalence of death. A model can separate these groups well while assigning probabilities that are too high~\citep{vancalster2019}.
+
+The largest error in counts occurred among infants born at 37 weeks or later. The score predicted 2{,}237 deaths against 1{,}119 observed. In contrast, it predicted 683 against 696 at 24--27 weeks. Lowering all the predictions together therefore risks worsening the estimate for the earliest births.
+
+\section{Updating the Score with One Local Cohort}
+\label{sec:int_update}
+
+\subsection{Two adjustments}
+
+I fitted both adjustments to the same 621{,}129 eligible EW births in 2021, including 1{,}404 infant deaths. Let $z_j=\log[p_{0j}/(1-p_{0j})]$ denote the original log odds. The two updates are
+\begin{align*}
+ \operatorname{logit}(p_{1j}) &= a+z_j,\\
+ \operatorname{logit}(p_{2j}) &= c+bz_j.
+\end{align*}
+The first update changes the intercept. I chose $a$ so that $\sum_j n_jp_{1j}$ equalled the 2021 death count. The fitted value was $-0.411$. This multiplies every week's odds by approximately 0.66. The second update also changes the slope. I fitted a binomial regression using the deaths and survivors in each week as the two outcome counts.
+
+The second fit gave $c=0.373$ and $b=1.170$ (95\% interval for $b$, 1.141--1.199). Both fits reproduced the 2021 total. The slope above one increases the distance between high and low log odds. Both transformations preserve the ordering of the 19 risks. ROC-AUC and AP therefore stay the same within each evaluation cohort.
+
+\subsection{How errors cancel}
+
+I applied both updates without further changes in 2022 and 2023. For each band I calculated the signed error as $100(E-O)/O$. Positive values mean that the model predicted too many deaths. The counts in Table~\ref{tab:int_cancel} show how a close total arose.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Predicted and observed deaths by gestational age]{Infant deaths in England and Wales, 2022--2023\posthoc. Update 1 changes the intercept. Update 2 changes both intercept and slope. Percentages use unrounded counts.}
+\label{tab:int_cancel}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Weeks & Observed & Original & Update 1 & Error 1 & Update 2 & Error 2\\
+\midrule
+24--27 & 696 & 682.5 & 488.3 & $-29.8\%$ & 751.3 & $+7.9\%$\\
+28--31 & 332 & 389.9 & 262.5 & $-20.9\%$ & 337.5 & $+1.7\%$\\
+32--36 & 604 & 781.9 & 520.5 & $-13.8\%$ & 532.1 & $-11.9\%$\\
+$\geq$37 & 1,119 & 2,237.2 & 1,484.5 & $+32.7\%$ & 1,153.1 & $+3.0\%$\\
+\midrule
+All & 2,751 & 4,091.5 & 2,755.8 & $+0.2\%$ & 2,774.0 & $+0.8\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the three preterm bands the first update predicted 360.7 fewer deaths than observed. At 37 weeks or later it predicted 365.5 more. Adding these signed errors leaves just 4.8 extra deaths. Adding their absolute values gives 726.1. The second update increased the signed total error to 23.0 deaths but reduced the sum of absolute errors to 166.7.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{part3_errors.png}
+\caption[Signed prediction errors after local updating]{Signed errors by gestational age in the two EW evaluation cohorts\posthoc. Each line shows a pointwise 95\% bootstrap interval. Zero indicates agreement with the observed count.}
+\label{fig:int_error}
+\end{figure}
+
+Figure~\ref{fig:int_error} separates the years. In 2022 the second update predicted 268 deaths at 32--36 weeks against 334 observed. In 2023 it predicted 264 against 270. The pooled error of $-11.9\%$ (95\% interval $-20.1\%$ to $-2.9\%$) thus came mainly from 2022. A single additional slope cannot correct every local departure from the U.S. pattern.
+
+\subsection{Comparing the updates}
+
+A decision based on the closest overall count would favor the first update. To compare the probabilities themselves, I used log loss per 1{,}000 births. For predictions $p_j$ and $N=\sum_j n_j$, this is
+\[
+ L(p)=-\frac{1{,}000}{N}\sum_j
+ \left[d_j\log(p_j)+(n_j-d_j)\log(1-p_j)\right].
+\]
+The loss penalizes confident predictions that disagree with the outcome. Lower values indicate better predictions. I also measured absolute group error $G=1{,}000\sum_g |E_g-O_g|/N$ over the four bands $g$. Unlike the overall count, $G$ prevents cancellation across bands. Opposite errors can still cancel within a band.
+
+I specified the comparison after seeing the pilot but before fitting the slope. I required $L(p_2)-L(p_1)$ to be negative in both years and its pooled 95\% interval to lie below zero. For $G$, I required a reduction in both years. These are exploratory criteria. The pilot had already used the evaluation cohorts.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Paired comparison of the two local updates]{Loss and absolute group error in EW per 1,000 eligible births\posthoc. The paired change subtracts the first update's loss from the second.}
+\label{tab:int_loss}
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Birth year & $L_1$ & $L_2$ & Change in loss (95\% CI) & $G_1$ & $G_2$\\
+\midrule
+2022 & 13.180 & 13.095 & $-0.085$ ($-0.122$, $-0.045$) & 0.637 & 0.212\\
+2023 & 12.699 & 12.596 & $-0.103$ ($-0.141$, $-0.064$) & 0.583 & 0.081\\
+Both & 12.942 & 12.848 & $-0.094$ ($-0.121$, $-0.065$) & 0.610 & 0.140\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both criteria held (Table~\ref{tab:int_loss}). The pooled reduction in absolute group error was 77\%. This percentage describes the reduction in the discrepancy between predicted and observed group counts. It says nothing about the number of deaths an intervention could prevent.
+
+\paragraph{Uncertainty.}
+I generated 2{,}000 bootstrap samples. I held each population's annual number of births fixed and resampled counts by week and outcome jointly. The three outcomes were death before day 28, later infant death and survival to age one. In each sample I estimated the U.S. risks again, refitted both updates on EW 2021 and evaluated all scores on the same later births.
+
+All fits converged. The intervals use the 2.5th and 97.5th percentiles. They represent variation under an independent-birth assumption. They omit correlation between siblings, differences in registration and errors in linking births and deaths. They also cannot remove uncertainty about choices made after the pilot.
+
+\section{Where the Mortality Gap Occurs}
+\label{sec:int_gap}
+
+The unchanged U.S. score overpredicted the EW total even though I applied it to the actual distribution of EW births. To examine this further, I compared the two populations in the same years. This comparison uses observed 2022--2023 rates in both countries. The score used earlier U.S. rates.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{part3_weeks.png}
+\caption[Infant mortality by completed week in the two populations]{Observed mortality in the 2022--2023 birth cohorts\posthoc. Each point uses births in that week. Equal vertical distances indicate equal rate ratios. The last point combines all weeks from 42 onwards.}
+\label{fig:int_weeks}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[Observed risks by gestational age in the two populations]{Infant mortality by gestational age, 2022--2023\posthoc. Rates use 1,000 live births in each band. The crude risk ratio divides the U.S. rate by the EW rate.}
+\label{tab:int_rates}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Weeks & U.S. deaths & EW deaths & U.S. rate & EW rate & Ratio (95\% CI)\\
+\midrule
+24--27 & 5,553 & 696 & 177.74 & 175.31 & 1.01 (0.95, 1.09)\\
+28--31 & 2,856 & 332 & 42.74 & 35.94 & 1.19 (1.07, 1.33)\\
+32--36 & 6,296 & 604 & 9.82 & 7.61 & 1.29 (1.19, 1.40)\\
+$\geq$37 & 13,901 & 1,119 & 2.14 & 1.02 & 2.10 (1.97, 2.23)\\
+\midrule
+All & 28,606 & 2,751 & 3.95 & 2.31 & 1.71 (1.64, 1.78)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 24--27 weeks the difference changed direction between years. The pooled interval includes one and leaves room for differences in either direction. At 37 weeks or later, the U.S. rate was 2.12 times the EW rate in 2022 and 2.07 times in 2023. The absolute difference there was 1.12 deaths per 1{,}000 births. Its impact on the overall gap depends on how many infants were born in these weeks.
+
+\subsection{Birth shares and rates at the same week}
+
+I used the symmetric Kitagawa decomposition~\citep{macdorman2014}. Let $s_{Uj}$ and $s_{Ej}$ be the shares of eligible births in week $j$ in the United States and EW. Let $r_{Uj}$ and $r_{Ej}$ be the corresponding infant death rates per 1{,}000. The U.S. rate minus the EW rate is
+\[
+ \underbrace{\sum_j(s_{Uj}-s_{Ej})\frac{r_{Uj}+r_{Ej}}{2}}_{\text{difference in birth shares}}
+ +
+ \underbrace{\sum_j(r_{Uj}-r_{Ej})\frac{s_{Uj}+s_{Ej}}{2}}_{\text{difference in rates within weeks}}.
+\]
+The first term assigns both populations the same average rate at each week. The second assigns them the same average birth share. I calculated both terms over the 19 weekly groups before summing them into the four bands. A negative contribution reduces the overall difference.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Contributions to the U.S. mortality excess]{Contributions per 1,000 eligible births in 2022--2023\posthoc. The last column is part of the within-week column. Totals use unrounded values.}
+\label{tab:int_decomp}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& & & & Within weeks,\\
+Weeks & Birth shares & Within weeks & Sum & from day 28\\
+\midrule
+24--27 & 0.196 & $-0.014$ & 0.182 & $-0.031$\\
+28--31 & 0.056 & 0.059 & 0.115 & 0.022\\
+32--36 & 0.194 & 0.168 & 0.362 & 0.142\\
+$\geq$37 & 0.047 & 0.933 & 0.979 & 0.722\\
+\midrule
+All & 0.493 & 1.146 & 1.639 & 0.855\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference was 1.639 deaths per 1{,}000 (95\% interval 1.542--1.737). Birth shares accounted for 30.1\%. Within-week rates accounted for 69.9\% (67.3--72.4\%). Their share was 70.1\% in 2022 and 69.9\% in 2023. The two components reproduced the observed difference within $10^{-10}$ per 1{,}000 in every bootstrap sample.
+
+The earliest band illustrates why the two tables answer different questions. The crude U.S. rate at 24--27 weeks was slightly higher (Table~\ref{tab:int_rates}). After giving the same weight to each population's distribution across those weeks, the within-week contribution was slightly negative (Table~\ref{tab:int_decomp}). Its interval ranged from $-0.061$ to $0.034$. The larger positive contribution came from the difference in birth shares.
+
+\subsection{Age at death and sensitivity to eligibility}
+
+Deaths from day 28 to the first birthday accounted for 1.029 per 1{,}000, or 62.8\% of the total gap (95\% interval 59.7--66.2\%). I kept all eligible live births in the denominator for both age periods. Their contributions therefore add to the infant mortality gap. The separate prediction task in Part~1 conditions on being alive at day 28 because it asks about risk at that point.
+
+Among births at 37 weeks or later, within-week differences contributed 0.933 per 1{,}000, or 56.9\% of the entire gap. Within that contribution, deaths from day 28 accounted for 0.722 per 1{,}000, or 44.1\% of the entire gap (41.2--47.1\%). These percentages overlap. This concentration of the gap among later deaths helps explain why a correction based only on the overall rate can leave large errors across gestational ages.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Sensitivity of the mortality gap to eligibility]{U.S. minus EW deaths per 1,000 eligible births\posthoc. Each alternative changes one rule of the main comparison.}
+\label{tab:int_sensitivity}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Eligibility & 2022 & 2023 & Pooled gap (95\% CI)\\
+\midrule
+Main, from 24 weeks & 1.637 & 1.641 & 1.639 (1.542, 1.737)\\
+Both from 28 weeks & 1.433 & 1.497 & 1.465 (1.378, 1.551)\\
+Include U.S. nonresidents & 1.633 & 1.637 & 1.635 (1.543, 1.738)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Including U.S. nonresidents added 17{,}028 eligible births and 40 deaths. The gap changed little. Starting at 28 weeks reduced the birth-share contribution from 0.493 to 0.300 per 1{,}000. The within-week contribution remained similar at 1.165. This pattern cannot distinguish differences in care, living conditions, registration or the health of infants born in the same week.
+
+\clearpage
+\section{A Separate Comparison with Sweden}
+\label{sec:int_sweden}
+
+The prediction analysis holds gestational age fixed when assigning risk. For a maternal exposure, restricting gestation can change the association itself. I examined this issue using maternal body mass index (BMI) and a published Swedish register study~\citep{johansson2014}. I used the counts in its Table~1. I had no individual Swedish records.
+
+The Swedish study followed 1{,}857{,}822 live singletons born from 22 completed weeks in 1992--2010. The published counts include 5{,}428 infant deaths. BMI was missing for 258{,}271 births, including 1{,}163 deaths. I kept all six recorded classes and used BMI 18.5--24.9 as the reference within each population.
+
+For the U.S. comparison I selected resident singletons in 2016--2023 from 22 weeks with recorded BMI and both reporting flags. I kept births missing unrelated adjustment variables. Among births from 22 weeks, 132{,}775 lacked the required reporting flags. A further 641{,}703 lacked BMI. This left 28{,}082{,}069 births and 115{,}266 deaths. The Swedish and U.S. rates both increased across the BMI categories above the reference (Table~\ref{tab:int_bmi}).
+
+\begin{table}[htbp]
+\centering\small
+\caption[Maternal BMI and mortality in Sweden and the United States]{Live singletons from 22 weeks with recorded BMI\posthoc. Rates are deaths per 1,000 births. RRs compare each class with the reference in that population. Swedish counts come from Johansson et al.~\citep{johansson2014}.}
+\label{tab:int_bmi}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Sweden, 1992--2010} & \multicolumn{3}{c}{U.S., 2016--2023}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+BMI & Deaths & Rate & RR & Deaths & Rate & RR\\
+\midrule
+$<18.5$ & 109 & 2.63 & 1.11 & 4,048 & 4.76 & 1.36\\
+18.5--24.9 & 2,393 & 2.36 & 1.00 & 40,285 & 3.51 & 1.00\\
+25--29.9 & 1,150 & 2.98 & 1.26 & 29,424 & 3.89 & 1.11\\
+30--34.9 & 384 & 3.36 & 1.42 & 20,297 & 4.60 & 1.31\\
+35--39.9 & 166 & 5.08 & 2.15 & 11,480 & 5.23 & 1.49\\
+$\geq40$ & 63 & 5.80 & 2.46 & 9,732 & 6.17 & 1.76\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At BMI 40 or more, the crude risk ratio was 2.46 in Sweden (95\% interval 1.92--3.16) and 1.76 in the United States (1.72--1.80). Only 63 Swedish deaths contributed to the highest category. I used log-scale intervals for risk ratios and independent binomial variances for risk differences. Repeated births to the same mother could affect these intervals.
+
+\clearpage
+\subsection{Why two estimates appeared to agree}
+
+The pilot found an excess of 3.45 deaths per 1{,}000 in Sweden and 3.49 in the original U.S. complete cases. Those samples differ in two respects. Part~2 includes births at all gestations and requires recorded adjustment variables. I added two intermediate U.S. samples after the pilot to examine the rules separately.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Effect of eligibility on the crude BMI comparison]{Crude difference per 1,000 live singletons for BMI $\geq40$ versus 18.5--24.9\posthoc. Each successive U.S. row changes one eligibility rule. The samples overlap.}
+\label{tab:int_rules}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Sample & Births with BMI & Difference (95\% CI)\\
+\midrule
+Sweden, from 22 weeks & 1,599,551 & 3.45 (2.01, 4.88)\\
+\addlinespace
+U.S., from 22 weeks & 28,082,069 & 2.66 (2.53, 2.79)\\
+Include earlier known weeks & 28,102,652 & 3.54 (3.40, 3.68)\\
+Include unknown gestation & 28,113,552 & 3.57 (3.43, 3.71)\\
+Require complete Part~2 data & 27,290,810 & 3.49 (3.35, 3.63)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest change in Table~\ref{tab:int_rules} occurred when I included births before 22 weeks. Among births with known gestation, these made up 0.146\% of the highest BMI group and 0.051\% of the reference group. In the first group 2{,}114 of the 2{,}313 infants born before 22 weeks died. In the reference group 5{,}226 of 5{,}810 died. Including these early births raised the overall rate more in the highest BMI group.
+
+The Swedish interval covers both U.S. estimates. Similar point estimates alone cannot establish equivalence. Sweden measured weight at the first antenatal visit, whereas the U.S. certificate reports weight before pregnancy. The study periods and gestational dating methods also differ. These crude comparisons cannot establish that the adjusted associations transfer between populations. The Swedish study reports adjusted odds ratios, while Part~2 estimates adjusted risk ratios.
+
+\section{Answer to RQ3}
+
+The U.S. weekly score ranked risk in EW but overpredicted deaths. One year of local data brought the overall count close to the observed total. Allowing the slope to change also reduced the errors across gestational groups in both years. The remaining discrepancy at 32--36 weeks warrants a check in a new cohort.
+
+The two comparisons show why the population definition matters. The first update came close to the total because errors cancelled. The original BMI estimates came close under different eligibility rules. Reporting the group counts and the exclusions made both patterns visible.

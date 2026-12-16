@@ -2,7 +2,7 @@
 \label{app:d_change_log}
 % Source: plan/analysis_plan.md, section "Change log" (condensed; the full wording is in the repository).
 
-Version~1.0 of the analysis plan was fixed before the data were built (Section~\ref{sec:plan}). Table~\ref{tab:changelog} condenses the 23 later entries of its change log; the entries are in order of time, and the full wording is in \texttt{plan/analysis\_plan.md} of the repository. The column ``Type'' uses the groups of Section~\ref{sec:plan}: (1) a detail fixed before the results it affects; (2) an addition made after other results, but before its own results; (3) a post-hoc analysis. Entries marked R only record the result of a run and change no method.
+Version~1.0 of the analysis plan was fixed before the data were built (Section~\ref{sec:plan}). Table~\ref{tab:changelog} condenses the 27 later entries of its change log; the entries are in order of time, and the full wording is in \texttt{plan/analysis\_plan.md} of the repository. The column ``Type'' uses the groups of Section~\ref{sec:plan}: (1) a detail fixed before the results it affects; (2) an addition made after other results, but before its own results; (3) a post-hoc analysis. Entries marked R only record the result of a run and change no method.
 
 {\footnotesize
 \begin{longtable}{@{}rcL{7.9cm}L{4.9cm}@{}}
@@ -39,6 +39,10 @@ No. & Type & Change & Reason \\
 19 & 3 & Audit sensitivities: narrower negative controls; obstetric gestational age; reading of the mediation proportions as too high; strict-2 model; two more boosting settings. & Review of the finished analysis (five issues). \\
 20 & 3 & Trend of the per-cohort RRs: weighted regression of the log RR on the cohort year for the 13 classes, Holm-adjusted. & The text said the RRs were stable, but Figure~\ref{fig:forest_cohort} showed trends for smoking and hypertension. Run after these trends were seen, so it describes and does not confirm. \\
 21 & R & Four classes change with the cohort year: smoking up, hypertension, diabetes and the interval under 6 months down. & Record of the run (Section~\ref{sec:res_robust}). \\
-22 & 3 & Extra analyses E7--E9: prediction at birth (Set~C), program view, and the gap to the published RRs of hypertension and diabetes, with their rules. & Show the practical use of the model, use the information at birth, and explain the larger published RRs. The main values of Set~C had been seen in a pilot before this entry. \\
-23 & R & Set~C: PR-AUC 0.457; better than Set~B also for postneonatal death. Hypertension RRs for perinatal death agree with the U.S. study of 2015--2018 within 20\%. The AIAN death rate by cohort was examined after its O/E of 1.15 had been seen. & Record of the run (Sections~\ref{sec:res_birth} and~\ref{sec:res_literature}). \\
+22 & 3 & E7--E9. Set~C, the program view and the comparison with published hypertension and diabetes RRs. & I had seen pilot results for Set~C before setting the rules. \\
+23 & R & Set~C PR-AUC 0.457. Both perinatal hypertension RRs agree within 20\%. I examined AIAN rates after seeing O/E of 1.15. & Record of the run (Sections~\ref{sec:res_birth} and~\ref{sec:res_literature}). \\
+24 & 3 & Part~3. Define the cohorts, weekly score and comparison of two local adjustments after a pilot. & The first adjustment concealed errors in opposite directions. \\
+25 & R & All eligible counts reconcile. Within-week rates account for 69.9\% of the mortality gap. & Record of the run (Section~\ref{sec:int_gap}). \\
+26 & R & The slope update reduced log loss and absolute group error in both years. & Record of the run (Section~\ref{sec:int_update}). \\
+27 & 3 & Compare Swedish BMI counts with U.S. samples. Add two intermediate eligibility checks after the pilot. & Separate the gestation rule from complete-case selection (Section~\ref{sec:int_sweden}). \\
 \end{longtable}}

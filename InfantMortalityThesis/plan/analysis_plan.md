@@ -65,7 +65,7 @@ Already computed before version 1.0: counts, join checks and per-year missing/po
 | Smoking before pregnancy | `CIG_0` 1–98 vs 0 cigarettes a day in the 3 months before pregnancy; valid only if `F_CIGS_0` = 1. Secondary: dose (`CIG0_R` 1–5, 6–10, 11–20, ≥21 vs 0). | maternal age, race/Hispanic origin, nativity, education, payment source, parity, cohort year. **Not** BMI, hypertension or diabetes, which smoking can change (mediators). |
 | Interval since the last pregnancy (IPI) | months = `ILP_R` − gestational age of this birth (`COMBGEST` weeks × 7 / 30.44, rounded). `ILP_R` counts months up to *this birth* (codes 000–003 = plural delivery), so the current pregnancy must be subtracted. Classes <6, 6–11, 12–17, 24–59, ≥60 vs **18–23**. Births with an earlier pregnancy only (`ILP_R` 4–300); negative or missing IPI excluded. | maternal age, race/Hispanic origin, nativity, education, payment source, parity, smoking before pregnancy, earlier fetal death/termination (`PRIORTERM` > 0), earlier child now dead (`PRIORDEAD` > 0), previous preterm birth (`RF_PPB`), cohort year. **Not** BMI, hypertension or diabetes (a short interval can change them). |
 
-- **DAG check:** a back-door test on the DAG files confirms that each planned set is valid, and that adding gestational age makes it invalid (first done with `networkx` for 3 DAGs; now in `notebooks/04_association.ipynb`, section 4, for all 5, PASS). The four all-birth DAGs share one model; the interval DAG adds the interval and the earlier-pregnancy items. Minimal valid sets are smaller (for example, diabetes: age, race, payment, BMI, year). The extra variables are kept for precision. A DAG is an assumption; the supervisor should review it.
+- **DAG check:** a back-door test on the DAG files confirms that each planned set is valid, and that adding gestational age makes it invalid (first done with `networkx` for 3 DAGs; now in `notebooks/04_association.ipynb`, section 4, for all 5, PASS). The four all-birth DAGs share one model; the interval DAG adds the interval and the earlier-pregnancy items. Minimal valid sets are smaller (for example, diabetes: age, race, payment, pre-pregnancy smoking, BMI, year). The extra variables are kept for precision. A DAG is an assumption; the supervisor should review it.
 - **Never adjusted for in the main models:** gestational age, birth weight, or anything after delivery. These are mediators, and adjusting for them opens a collider path.
 - **Not used:** marital status (California not released 2017+) and father's items (missing is linked to marital status).
 - **Note on the layout:** the guide prints `BMI_R` code 4 as "30.0–39.9", but code 5 is 35.0–39.9, so code 4 = 30.0–34.9.
@@ -106,6 +106,60 @@ Already computed before version 1.0: counts, join checks and per-year missing/po
 
 - **Extra research — post-hoc** (`06_extra_research`): cause-specific RRs, recording-bias analysis, stillbirth composite, mediation through gestational age, Part 1 decision curves, external BMI check. Details and thresholds in the change log.
 
+## 7. Part 3 — International comparison (post-hoc, entry 24)
+
+**Question.** How well do US risks by completed week of gestation predict infant deaths in England and Wales?
+Can a local update improve predictions across groups as well as the total?
+
+**What I already saw.** The pilot used the 2022–2023 outcomes. I saw the US and English and Welsh rates, the gap decomposition,
+the original score, the intercept update and the crude Swedish BMI comparison.
+The intercept update predicted about 2,756 deaths against 2,751 observed. It underpredicted deaths in each preterm band and overpredicted them at ≥37 weeks.
+I chose the slope comparison and rules below after seeing those results. All of Part 3 is exploratory.
+The original Part 1 PR-AUC and Part 2 adjusted associations remain the main analyses.
+
+### Cohorts and checks
+
+- Use US resident live births including multiples, the obstetric estimate (24–47 weeks), linked deaths at days 0–364 and no weights.
+  Use the ONS England and Wales birth cohorts, including nonresidents, with gestation from birth notifications and deaths before the first birthday.
+  Keep individual weeks 24–41 and combine 42+. Exclude unknown and inconsistent gestation and births below 24 weeks.
+- Check the US cohort counts against CDC Documentation Table 3 for 2022 and 2023 before exclusions.
+  Reconcile ONS Table 4 with Table 1 and the all-plurality groups in Table 8 (2021–2022) or Table 7 (2023).
+  Show linkage differences separately. Require all 19 weeks, positive births and exact integer reconciliation of births and deaths.
+- Report 2022 and 2023 separately and pooled from counts. Display 24–27, 28–31, 32–36 and ≥37 weeks.
+  Report deaths per 1,000 live births, US minus England and Wales differences and US divided by England and Wales risk ratios.
+
+### Mortality gap
+
+Use the symmetric Kitagawa decomposition. Within each week let s denote birth share and r deaths per 1,000 births.
+Sum the US minus England and Wales share difference times the mean rate for the birth mix component.
+Sum the rate difference times the mean share for the within-week component. Require both components to sum to the gap within 1e-10 per 1,000.
+Split deaths at day 28 using all live births for both denominators. Check additivity. Report signed contributions and identify overlapping subsets.
+Repeat from 28 weeks and separately with US nonresidents included at the original cutoff.
+
+### New score and proposed update
+
+1. Pool US births and deaths within week over 2016–2020. Assign the observed weekly risk p0 to both later populations.
+   The ONS tables cannot evaluate the original multivariable models. Leave US 2021 out.
+2. Fit two updates using England and Wales 2021 only. Match expected to observed deaths with `logit(p1) = a + logit(p0)`.
+   Estimate `logit(p2) = c + b logit(p0)` by grouped binomial regression on deaths and survivors.
+   Check convergence, finite probabilities strictly inside (0,1) and the fitted totals. Freeze both updates for 2022–2023.
+3. In England and Wales compare log loss per 1,000 births, `-1000 Σ[d log(p) + (n-d) log(1-p)] / Σn`, for deaths d and births n.
+   Use natural logs. Call the improvement consistent only if the upper paired 95% limit for pooled loss(p2) minus loss(p1) is negative
+   and both annual differences are negative.
+4. Report observed O, expected E, O/E and signed errors `100(E-O)/O` overall and by band. Leave ratios with zero denominators undefined.
+   Claim lower absolute group error only if `1000 Σ_bands |E-O| / Σn` falls in both years relative to p1.
+   Show ROC-AUC and average precision with event prevalence, weighting deaths and survivors within each week. A positive slope preserves ranking.
+
+**Uncertainty.** Use 2,000 paired multinomial bootstrap draws (seed 20261123). Fix each population-year's birth total.
+Resample the joint counts of week and outcome (neonatal death, postneonatal death, survival).
+Refit all three scores in each draw. Reuse evaluation counts across scores. Report percentile 95% intervals, valid draws and any failures.
+These intervals assume independent infants and omit registration and linkage error.
+
+**Separate descriptive comparison.** Compare published Swedish counts (Johansson et al., BMJ 2014, Table 1) with US resident singleton births in 2016–2023.
+Use ≥22 weeks, all six recorded BMI classes and both US reporting flags. Retain births missing unrelated covariates.
+Report crude differences and risk ratios versus BMI 18.5–24.9, with independent binomial and log-ratio intervals respectively.
+Show the US complete-case comparison alongside. Discuss timing of BMI measurement, different periods and eligibility. Avoid causal interpretations.
+
 ## Change log
 
 | No. | Change | Reason |
@@ -134,3 +188,7 @@ Already computed before version 1.0: counts, join checks and per-year missing/po
 | 21 | **Trend result.** Smoking RR 1.57 → 1.87 (p<0.001), hypertension 1.56 → 1.38 (p=0.009), diabetes 1.92 → 1.71 (p=0.007), interval <6 months 1.31 → 1.15 (p=0.046) change with the cohort year; no trend in the other nine classes. Output `reports/part2_cohort_trend.csv`. | Record of the run (`04_association` section 12b). |
 | 22 | **Post-hoc: prediction at birth, program view, and the gap to published RRs (`07_at_birth`). Rules written before this run.** A pilot on the same test years had been seen before this entry: PR-AUC, ROC-AUC, calibration and top-1%/top-10% shares of Set C for any infant death (0.457, 0.921), and the results of the weight-and-gestation model. These values are therefore not a blind test. The other results below had not been seen. **(E7) Set C** = Set B plus items known at birth: obstetric and combined gestational age, birth weight, sex, 5-minute Apgar score, method of delivery, presentation, and 12 congenital anomalies. Not used: NICU, ventilation and other treatment items. Same training births, weights and boosting setting as the best planned model; no tuning. Compared with Set B, with weight and gestational age alone, and with Set C without Apgar and anomalies (items that can be completed after an early death). Evaluated on any infant death, on infants alive after day 0, and on postneonatal death with an own model. Rules: calibration slope in 0.9–1.1; the own postneonatal Set C model is better than the postneonatal Set B model if the paired 95% interval of the PR-AUC difference excludes 0. O/E by race is reported. Set C answers another question (who needs follow-up after birth) and does not replace the main model. **(E8) Program view:** share of deaths and deaths per 1,000 births in the top 1, 5, 10, 15, 20, 25, 30 and 50% of births, for random choice, the age-and-race model, the strict model, the main model and Set C, and the share of births needed to reach half of the deaths. Descriptive. **(E9) Gap to published RRs:** RR of hypertension and diabetes for perinatal death (fetal death at ≥ 20 weeks or death before day 28, singletons), crude and adjusted as in E3. Rule: our result agrees with Grover et al. 2022 (hypertension, U.S. 2015–2018: crude 2.75, adjusted 2.05) if both RRs differ by at most 20%. | Purpose: show the practical use of the model, study data available at birth, and explain why the published RRs (4.2 and 4.18) are larger. |
 | 23 | **E7–E9 results.** E7: Set C PR-AUC 0.457 (0.452–0.462), ROC-AUC 0.921, slope 0.929 PASS; own postneonatal Set C − Set B 0.0251 (0.0230–0.0272) PASS; after day 0 PR-AUC 0.127; O/E by race 0.94–1.04. E8: top 10% of births hold 37.5% (main), 34.7% (strict), 20.7% (age and race) of deaths; half of the deaths in 17.5% of births (main), 0.6% (Set C). E9: hypertension perinatal RR 2.46 crude, 1.81 adjusted, both within 20% of Grover et al. 2022 (AGREES); diabetes 3.42 crude, 2.67 adjusted. Added after seeing the AIAN O/E of 1.15, without a rule: AIAN death rate and O/E by cohort (`reports/aian_by_cohort.csv`), descriptive only. | Record of the run (`07_at_birth`). |
+| 24 | **Part 3, post-hoc** (section 7). Document the pilot, verify US and ONS birth cohorts, and specify the intercept-plus-slope comparison and paired intervals before fitting that update. | The pilot's small total error concealed opposite group errors. |
+| 25 | **Part 3, Stages 1–2** (`08_international`). All 190 weekly rows reconcile. At ≥24 weeks in 2022–2023 the US excess was 1.639 per 1,000 (95% interval 1.542–1.737). Birth mix contributed 0.493 and within-week rates 1.146. The gap was 1.465 from 28 weeks and 1.635 including US nonresidents. All 2,000 draws passed the additivity checks. | Record the exploratory comparisons before the local score updates. |
+| 26 | **Part 3, Stage 3** (exploratory). The EW 2021 slope was 1.170. Relative to the intercept update, pooled 2022–2023 log loss changed by −0.09375 per 1,000 (paired 95% interval −0.12119 to −0.06471). Absolute group error fell from 0.610 to 0.140 per 1,000. Both measures fell in each year. All 2,000 refits succeeded. | Both rules in section 7 hold. The pooled total error rose from +0.17% to +0.84%. At 32–36 weeks the new score underpredicted deaths by 11.9%. |
+| 27 | **Part 3, Stage 4** (exploratory). Crude excess deaths per 1,000 for BMI ≥40 versus 18.5–24.9 were 3.45 in Sweden and 2.66 in the US at ≥22 weeks. Including earlier US births gave 3.54. Adding unknown gestation gave 3.57. Part 2 complete cases gave 3.49. See `reports/part3_bmi.csv`. | I added the two intermediate US samples after reviewing the pilot to separate gestation eligibility from complete-case selection. The differences depend on the order of restrictions. |

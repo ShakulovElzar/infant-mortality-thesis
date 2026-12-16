@@ -46,3 +46,29 @@ Public CDC individual records have no county identifiers; county sources can be 
 - **Howland RE, Mulready-Ward C, Madsen AM, et al.** Reliability of reported maternal smoking: comparing the birth certificate to maternal worksheets and prenatal and hospital medical records, New York City and Vermont, 2009. *Matern Child Health J* 19(9):1916–1924, 2015. Table 2 counts (smoking before pregnancy). Bias analysis (section 5).
 - **Dietz P, Bombard J, Mulready-Ward C, et al.** Validation of selected items on the 2003 U.S. Standard Certificate of Live Birth: New York City and Vermont. *Public Health Reports* 130(1):60–70, 2015. Read only in its text: pre-pregnancy diabetes and hypertension could not be evaluated (small numbers). No value used.
 - **Methods (not read in this session; standard references):** Lash TL, Fox MP, Fink AK, *Applying Quantitative Bias Analysis to Epidemiologic Data* (Springer); Vickers AJ, Elkin EB, Decision curve analysis, *Med Decis Making* 26:565–574, 2006.
+
+## ONS birth cohorts for Part 3
+
+Save the [Office for National Statistics birth cohort workbooks](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/infantmortalitybirthcohorttablesinenglandandwales) in `data/ons/`.
+Use the birth year editions below. Check [file sizes and SHA-256 hashes](DOWNLOADS.md#ons-birth-cohorts-for-part-3) before rebuilding.
+
+| Edition | Workbook | Correction log and coverage |
+|---|---|---|
+| 2021 | [2021birthcohortworkbook.xlsx](https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/infantmortalitybirthcohorttablesinenglandandwales/2021/2021birthcohortworkbook.xlsx) | No correction listed. Table 4 totals match all births and infant deaths in Table 1. |
+| 2022 | [cim2022birthcohort.xlsx](https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/infantmortalitybirthcohorttablesinenglandandwales/2022/cim2022birthcohort.xlsx) | Corrected rates in Tables 9, 10 and 12. Table 4 totals match linked records. |
+| 2023 | [cimbirthcohort2023.xlsx](https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/infantmortalitybirthcohorttablesinenglandandwales/2023/cimbirthcohort2023.xlsx) | Corrected Table 5 rows. Table 4 totals match linked records. |
+
+The [ONS methodology](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/methodologies/userguidetochildmortalitystatistics) describes birth notifications, residence and linkage.
+Count deaths before the first birthday by birth year. Combined totals include nonresidents.
+Use Table 4 counts and cross-check Table 1 and Table 8 (2021–2022) or Table 7 (2023).
+In 2021 the difference from the linked total falls outside the eligible gestational weeks.
+For the US use the cohort section of Documentation Table 3 in the [2022 guide](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/period-cohort-linked/23PE22CO_linkedUG.pdf)
+and [2023 guide](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/period-cohort-linked/24PE23CO_linkedUG.pdf).
+The [international comparison by MacDorman et al.](https://www.cdc.gov/nchs/data/nvsr/nvsr63/nvsr63_05.pdf) motivates the 24-week cutoff.
+
+## Swedish BMI comparison for Part 3
+
+Johansson S et al. [Maternal overweight and obesity in early pregnancy and risk of infant mortality: a population based cohort study in Sweden](https://doi.org/10.1136/bmj.g6572). BMJ 2014, 349, g6572.
+Notebook 08 transcribes live births and infant deaths from [Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4252825/#tbl1) for six BMI groups and missing BMI.
+The study covers Swedish live singletons from 22 completed weeks in 1992–2010. No Swedish microdata are required.
+For the US, use notebook 00 cohort files and the exposure counts and missingness reports from notebook 04.

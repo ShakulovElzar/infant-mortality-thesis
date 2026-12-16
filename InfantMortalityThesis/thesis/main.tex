@@ -33,10 +33,12 @@
 \begin{document}
 
 \pagenumbering{roman}
+\hypersetup{pageanchor=false}
 \input{frontmatter/titlepage}
+\hypersetup{pageanchor=true}
 \tableofcontents
 \listoffigures
-\listoftables
+{\linespread{0.95}\small\listoftables}
 \input{frontmatter/abstract}
 \input{frontmatter/acknowledgement}
 
@@ -46,10 +48,11 @@
 \input{chapters/02_state_of_the_art}
 \input{chapters/03_methods}
 \input{chapters/04_results}
+\input{chapters/05_international}
 \input{chapters/05_conclusion}
 
 \bibliographystyle{unsrtnat}
-\bibliography{references}
+{\raggedright\bibliography{references}}
 
 \appendix
 \input{appendices/a_checks}

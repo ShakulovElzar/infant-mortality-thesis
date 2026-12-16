@@ -46,3 +46,13 @@ NCHS fetal-death public files 2016–2023 from https://ftp.cdc.gov/pub/Health_St
 | `docs/fetal_guides/2021fetaluserguide.pdf` | 1,066,595 | `e1e79b25665730158747a3645fc01db908fb6c904ba743dda9701a009cfe6d3a` |
 | `docs/fetal_guides/2022fetaluserguide.pdf` | 1,092,157 | `d515813f89765af0ca2804afb7673f03e4efd4737f3de04e6939f9e7f43b20b3` |
 | `docs/fetal_guides/2023fetaluserguide.pdf` | 1,064,197 | `947042d892ea1cf584392f55dbc833c30b7ff68b7290f5958164fefaf58863aa` |
+
+## ONS birth cohorts for Part 3
+
+Use the [workbook links and edition notes](SOURCES.md#ons-birth-cohorts-for-part-3). Notebook 08 checks the hashes before reading counts.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `data/ons/2021birthcohortworkbook.xlsx` | 308,763 | `419e02349545387f346e1b9e8689eca34d008b91a08359b6d0b182c22aa8627f` |
+| `data/ons/cim2022birthcohort.xlsx` | 311,636 | `60ea6a1f110f8c2d5dac76bf67628537cc6d6e6e88f830ca7d5fafb3a956a209` |
+| `data/ons/cimbirthcohort2023.xlsx` | 426,799 | `7533e89249dc405f5c17ebbdcfe266c7b148dbc06661c5a6f36b47adb7e2e744` |

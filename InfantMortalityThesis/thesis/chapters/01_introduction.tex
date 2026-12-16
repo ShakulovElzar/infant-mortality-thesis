@@ -26,37 +26,45 @@ The second question is one of \emph{association}: by how much do treatable mater
 \section{Research Questions and Objectives}
 \label{sec:rq}
 
-This thesis addresses the two questions as two parts of one study, on the same population and with the same data pipeline.
+The first two questions share a U.S. data pipeline. I added a third question after examining how prediction errors varied across groups.
 
 \paragraph{Part 1: prediction.}
 \begin{quote}
 \textbf{RQ1.} How well can information known before delivery predict death before age one in later birth cohorts, and which items carry most of the predictive value?
 \end{quote}
-I train models on the cohorts 2016--2020, choose their settings on 2021, and test them once on 2022--2023, so that the evaluation imitates the use of a model on future births. Because only about 0.55\% of infants die, the main measure of performance is the area under the precision--recall curve (PR-AUC) rather than the more common ROC-AUC~\citep{saito2015}.
+I train the planned models on the cohorts 2016--2020, choose their settings on 2021, and test them on 2022--2023, so that the evaluation imitates the use of a model on future births. Because only about 0.55\% of infants die, the main measure of performance is the area under the precision--recall curve (PR-AUC) rather than the more common ROC-AUC~\citep{saito2015}.
 
 \paragraph{Part 2: association.}
 \begin{quote}
-\textbf{RQ2.} After adjustment for confounders, how much do pre-pregnancy hypertension, pre-pregnancy diabetes, pre-pregnancy body mass index, smoking before pregnancy and the interval since the last pregnancy change the risk of death before age one?
+\textbf{RQ2.} After adjustment for confounders, how strongly are pre-pregnancy hypertension, pre-pregnancy diabetes, pre-pregnancy body mass index, smoking before pregnancy and the interval since the last pregnancy associated with death before age one?
 \end{quote}
-I select the confounders for each factor from an explicit causal diagram~\citep{pearl2009}, never adjust for gestational age, and estimate adjusted risk ratios with modified Poisson regression~\citep{zou2004} in each cohort before pooling the eight cohorts.
+I select the confounders for each factor from an explicit causal diagram~\citep{pearl2009}, exclude gestational age from the main models, and estimate adjusted risk ratios with modified Poisson regression~\citep{zou2004} in each cohort before pooling the eight cohorts.
 
-\paragraph{Objectives.} To answer the two questions, the thesis sets out to:
+\paragraph{Part 3. International comparison\posthoc.}
+\begin{quote}
+\textbf{RQ3.} How well do U.S. infant mortality risks by gestational week predict deaths in England and Wales? Can a local adjustment improve predictions across groups as well as the total?
+\end{quote}
+I use a separate score available at birth. Published counts let me compare its predictions with observed deaths at each gestational week. I also examine how eligibility affects a comparison of maternal BMI with Swedish data.
+
+\paragraph{Objectives.}
 \begin{enumerate}
-  \item build a reproducible pipeline that turns the raw fixed-width CDC files into analysis tables, and check it against the counts published by CDC;
-  \item compare prediction models of increasing flexibility under a strict time split, and measure how much of their performance comes from items that leak the length of the pregnancy;
-  \item estimate adjusted risk ratios and risk differences for the five maternal factors, and test them with checks fixed in advance: consistency across cohorts, a negative-control outcome, a demonstration of collider bias, and multiple imputation of missing values;
-  \item fix every method and every pass/fail rule in a written analysis plan before the results, and record each later change with its reason.
+  \item Rebuild the linked files and verify the counts against CDC tables.
+  \item Compare prediction models over time and measure how much pregnancy duration affects performance.
+  \item Estimate adjusted associations for five maternal factors and check their stability across cohorts and adjustment choices.
+  \item Record the original methods and checks in a written plan and explain subsequent changes.
+  \item Test the weekly score abroad and separate the contributions of birth timing and mortality within weeks.
 \end{enumerate}
 
 \paragraph{Main contributions.}
 \begin{itemize}
   \item A data pipeline for the U.S. linked birth/infant death cohort files 2016--2023 (29.9 million births), which reproduces all death counts, seven of the eight birth counts and most of the documentation tables published by CDC.
   \item A realistic estimate of how predictable infant death is before delivery: the best model reaches a PR-AUC of 0.038, about seven times the base rate, but only 0.0275--0.030 once the items that depend on pregnancy length are removed. A comparison with a prediction made at birth, and a table that shows what both mean for a program with limited places, put this value in context.
-  \item Adjusted risk ratios, pooled over eight cohorts, for pre-pregnancy diabetes (1.84), smoking before pregnancy (1.68), severe obesity (1.53), pre-pregnancy hypertension (1.50) and an interval below six months since the last pregnancy (1.22), together with evidence on which of them are likely to be inflated by social confounding.
+  \item Adjusted risk ratios, pooled over eight cohorts, for pre-pregnancy diabetes (1.84), smoking before pregnancy (1.68), severe obesity (1.53), pre-pregnancy hypertension (1.50) and an interval below six months since the last pregnancy (1.22), together with checks for possible residual confounding.
+  \item An external comparison\posthoc{} that quantifies how much error remains in gestational groups when the predicted total is close.
   \item A written analysis plan with a change log, so that the reader can separate the analyses planned in advance from those added after the results were known.
 \end{itemize}
 
 \section{Thesis Structure}
 \label{sec:structure}
 
-Chapter~\ref{ch:sota} reviews how infant mortality is measured, the evidence on the five maternal factors, and the methods for predicting rare outcomes and for estimating effects from observational data. Chapter~\ref{ch:methods} describes the data, the pipeline and its validation, the analysis plan, and the methods of the two parts. Chapter~\ref{ch:results} presents and discusses the results: the validation against CDC, the prediction models, the adjusted associations and the checks of their robustness. Chapter~\ref{ch:conclusion} summarizes the findings, explains what they mean in practice, discusses the limitations of the study, and proposes directions for future work.
+Chapter~\ref{ch:sota} reviews how infant mortality is measured, the evidence on the five maternal factors, and the methods for predicting rare outcomes and for estimating effects from observational data. Chapter~\ref{ch:methods} describes the data, the pipeline and its validation, the analysis plan, and the methods of Parts~1 and~2. Chapter~\ref{ch:results} presents and discusses the results: the validation against CDC, the prediction models, the adjusted associations and the checks of their robustness. Chapter~\ref{ch:international} tests the weekly score in England and Wales and compares BMI patterns with Sweden. Chapter~\ref{ch:conclusion} summarizes the findings, explains what they mean in practice, discusses the limitations of the study, and proposes directions for future work.

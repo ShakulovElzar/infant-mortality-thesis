@@ -7,7 +7,8 @@ Code, analysis plan and results of a Bachelor's thesis (University of Messina, L
 **Questions**
 
 1. How well does information known before delivery predict death before age one?
-2. How much do five maternal factors present before pregnancy change the risk?
+2. How strongly are five maternal factors associated with infant death?
+3. How well does a U.S. gestational-week score predict deaths in England and Wales after local updating? (Exploratory)
 
 ## Main results
 
@@ -43,12 +44,21 @@ The risk ratios are associations. A negative-control outcome suggests that those
 | `05_checks` | All pass/fail checks in one table |
 | `06_extra_research` | Post-hoc: causes of death, recording bias, stillbirths, mediation, decision curves |
 | `07_at_birth` | Post-hoc: prediction at birth, program view, comparison with published risk ratios |
+| `08_international` | Part 3 (post-hoc), Compare US and England and Wales mortality, test a weekly score and check the Swedish BMI pattern. Run after 00 and 04 with the [ONS workbooks](InfantMortalityThesis/SOURCES.md#ons-birth-cohorts-for-part-3) or view saved results. |
 
 ## How to run
 
 1. Install Python 3.12 and the packages: `pip install -r requirements.lock`.
 2. Register the kernel: `python -m ipykernel install --user --name infant-mortality`.
 3. Run `jupyter lab` from the root of the repository and open `main.ipynb`. It needs no raw data.
-4. To repeat the full analysis, download the files listed in `SOURCES.md` to `InfantMortalityThesis/data/`. Then run the notebooks from `00` to `07` with `REBUILD = True`, and `05_checks` last. This takes several hours; 16 GB of memory was enough.
+4. To repeat the full analysis, download the files listed in [SOURCES.md](InfantMortalityThesis/SOURCES.md) to `InfantMortalityThesis/data/`. Then run notebooks `00`–`04` and `06`–`08` in order with `REBUILD = True` where available. Run `05_checks` last. This takes several hours; 16 GB of memory was enough.
 
 The raw CDC files and all tables with one row per birth are not in this repository. They are public and can be downloaded from NCHS.
+
+## International comparison (exploratory)
+
+Notebook 08 uses a separate score based on gestational week. The [international chapter](InfantMortalityThesis/thesis/chapters/05_international.tex) explains the population restrictions, local updates and Swedish comparison. The ONS tables lack the joint inputs for the original prediction models.
+
+In England and Wales, an intercept update predicted 2,756 deaths against 2,751 observed. An additional slope reduced absolute group error by 77% despite a larger total error. Both updates used 2021 births and the same 2022–2023 evaluation cohorts.
+
+The eight tables use the prefix `reports/part3_`. The two charts are in `reports/figures/`. Use the default mode to read saved results. A rebuild needs the cohort Parquet files, the ONS workbooks and the Part 2 reports. The notebook includes the published Swedish counts.

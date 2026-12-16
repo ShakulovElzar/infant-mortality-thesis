@@ -26,7 +26,7 @@ Infant death & linked numerator record & death before age one (0--364 days) & Al
 Age at death & \texttt{AGEDX} & days; $<$28 neonatal, 28--364 postneonatal & Outcomes \\
 Underlying cause & \texttt{UCODR130} & 130-cause recode; accidents 141--145 and 148--151 (negative control); cause groups of E1 & Part~2 checks, E1 \\
 Gestational age & \texttt{COMBGEST} & weeks; seven classes $<$28, 28--31, 32--33, 34--36, 37--38, \textbf{39--40}, $\geq$41 & Interval computation, collider check, E4; Set~C\posthoc; never an input before delivery \\
-Gestational age, obstetric estimate & \texttt{OEGest\_Comb} & weeks; same classes & Audit sensitivities\posthoc; Set~C\posthoc \\
+Gestational age, obstetric estimate & \texttt{OEGest\_Comb} & weeks, grouped by analysis & Audit, Set~C and Part~3\posthoc \\
 \addlinespace
 \multicolumn{4}{@{}l}{\textbf{Mother and family}}\\*
 Mother's age & \texttt{MAGER}; \texttt{MAGER9} & years (Part~1); $<$20, 20--24, \textbf{25--29}, 30--34, 35--39, $\geq$40 (Part~2) & Set~A; Part~2 core \\
@@ -76,3 +76,9 @@ Congenital anomalies & \texttt{CA\_ANEN}, \texttt{CA\_MNSB}, \texttt{CA\_CCHD}, 
 \end{longtable}}
 
 \paragraph{Excluded by design.} The following items are not inputs of the models before delivery, because they are recorded at or after delivery or depend on the length of the pregnancy: the number of prenatal visits (\texttt{PREVIS}), cigarettes in the second and third trimesters (\texttt{CIG\_2}, \texttt{CIG\_3}), gestational age, birth weight, the Apgar score, admission to intensive care, congenital anomalies, eclampsia, the characteristics of labor and delivery, and all fields of the death record except those listed above.
+
+\paragraph{International cohorts\posthoc.}
+For RQ3, I used \texttt{OEGest\_Comb} from 24 to 47 weeks and excluded code 99 before grouping weeks 42 and above. In ONS Table~4 I used live births and infant deaths by completed week. I excluded stillbirths, unstated weeks and the separate category for births before 22 weeks weighing at least 1,000~g. I reconciled Table~1 linkage totals with Table~8 in 2021--2022 and Table~7 in 2023. Only the residence sensitivity includes \texttt{RESTATUS} code 4.
+
+\paragraph{Swedish comparison\posthoc.}
+I used \texttt{DPLURAL} code 1, weeks 22--47, \texttt{BMI\_R} codes 1--6 and both \texttt{F\_M\_HT} and \texttt{F\_PWGT} equal to 1. Code 2 is the reference. Table~\ref{tab:int_rules} varies the eligibility rules.

@@ -98,6 +98,12 @@ where the weight $p_t/(1-p_t)$ expresses how many false alarms one is willing to
 
 \paragraph{Gap.} Published models report mostly ROC-AUC, which looks high for rare outcomes, and seldom report calibration, a time split and the effect of leakage together. Part~1 restricts the inputs to items known before delivery, tests on later cohorts, reports PR-AUC, calibration and net benefit, and measures how much performance is lost when the items that depend on the length of the pregnancy are removed.
 
+\subsection{Comparing predictions across populations}
+
+A prediction can lose calibration when the population changes~\citep{finlayson2021,vancalster2019}. In infant mortality, two populations can differ in the proportion of babies born early and in survival at a given gestational week. MacDorman et al.~\citep{macdorman2014} separated these contributions for the United States and Sweden. I apply the same principle to more recent cohorts in England and Wales and the United States. The ONS tables give the births and deaths needed to test a score based on gestational week alone~\citep{onscohorts}.
+
+Eligibility also matters for studies of maternal health. Johansson et al.~\citep{johansson2014} reported mortality by early-pregnancy BMI among Swedish singleton births from 22 weeks. Their descriptive table includes mothers with recorded BMI even when other covariates are missing. Chapter~\ref{ch:international} examines how each eligibility rule changes the corresponding U.S. estimate.
+
 \section{Causal Inference from Observational Data}
 \label{sec:causal}
 
@@ -117,7 +123,7 @@ Software such as \texttt{dagitty} finds the valid adjustment sets for a given DA
   \mathrm{NDE} &= E\bigl[Y(1, M(0))\bigr] - E\bigl[Y(0, M(0))\bigr], \\
   \mathrm{NIE} &= E\bigl[Y(1, M(1))\bigr] - E\bigl[Y(1, M(0))\bigr],
 \end{align}
-and the proportion mediated is $\mathrm{NIE}/(\mathrm{NDE} + \mathrm{NIE})$. These effects are identified only if, in addition to the usual assumptions, there is no unmeasured confounding of the mediator and the outcome~\citep{vanderweele2016}. For gestational age this assumption is doubtful for the same reason that makes it a collider, so the proportions mediated in this thesis are read as probable overestimates (Section~\ref{sec:methods_extra}).
+and the proportion mediated is $\mathrm{NIE}/(\mathrm{NDE} + \mathrm{NIE})$. These effects are identified only if, in addition to the usual assumptions, there is no unmeasured confounding of the mediator and the outcome~\citep{vanderweele2016}. For gestational age this assumption is doubtful for the same reason that makes it a collider, so the proportions mediated in this thesis are treated as exploratory estimates that may be too high (Section~\ref{sec:methods_extra}).
 
 \paragraph{Gap.} Many studies of maternal factors and infant death adjust for gestational age or birth weight, or choose confounders without a stated causal model. Part~2 selects confounders from explicit DAGs, shows the effect of collider adjustment on the same data, and tests residual confounding with a negative-control outcome.
 
